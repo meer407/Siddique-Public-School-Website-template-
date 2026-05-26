@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrance Test - 49 | Siddeeq Public School</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-green: #006838;
+      --accent-green: #00843d;
+      --light-green: #e8f5e9;
+      --dark-green: #004d2b;
+      --gold: #c9a961;
+      --cream: #f8f6f3;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-gray: #4a4a4a;
+      --border-light: #e0e0e0;
+      --red: #dc3545;
+      --orange: #fd7e14;
+      --blue: #0d6efd;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+    
+    /* ── HEADER ── */
+    .header {
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.6s ease-out;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 90px;
+    }
+    .logo-section { display: flex; align-items: center; gap: 20px; }
+    .logo-circle {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .logo-circle img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .school-name h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 700;
+      color: var(--primary-green);
+      letter-spacing: -0.5px; margin-bottom: 2px;
+    }
+    .school-name p {
+      font-size: 13px; color: var(--text-gray);
+      font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+    .nav-links a {
+      color: var(--text-dark); text-decoration: none;
+      font-weight: 600; font-size: 15px; letter-spacing: 0.3px;
+      transition: all 0.3s ease; position: relative; padding: 8px 0;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 3px;
+      background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--primary-green); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .menu-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; padding: 10px; }
+    .menu-toggle span { width: 28px; height: 3px; background: var(--primary-green); border-radius: 3px; transition: all 0.3s ease; }
+
+    /* ── HERO ── */
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-green) 100%);
+      padding: 80px 0; text-align: center; position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>') 50px 50px;
+      opacity: 0.3;
+    }
+    .page-hero-content { max-width: 1400px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 900;
+      color: var(--white); margin-bottom: 15px; text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .page-hero p { font-size: 20px; color: rgba(255,255,255,0.95); max-width: 800px; margin: 0 auto; }
+    .entry-badge {
+      display: inline-block; background: var(--gold); color: var(--white);
+      padding: 12px 30px; border-radius: 30px; font-size: 18px; font-weight: 700;
+      margin-top: 20px; letter-spacing: 1px; box-shadow: 0 5px 20px rgba(201,169,97,0.4);
+    }
+
+    /* ── MAIN ── */
+    .main-content { max-width: 1200px; margin: 0 auto; padding: 80px 40px; }
+
+    /* ── DATES ── */
+    .dates-section {
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      padding: 50px; border-radius: 20px; margin-bottom: 60px;
+      box-shadow: 0 15px 50px rgba(0,104,56,0.3);
+    }
+    .dates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .date-card {
+      background: var(--white); padding: 25px; border-radius: 15px;
+      text-align: center; border-left: 5px solid var(--gold); transition: all 0.3s ease;
+    }
+    .date-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    .date-icon { font-size: 40px; margin-bottom: 15px; }
+    .date-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--primary-green); margin-bottom: 10px; font-weight: 700; }
+    .date-card p { font-size: 16px; color: var(--text-dark); font-weight: 600; margin-bottom: 5px; }
+    .date-card small { font-size: 13px; color: var(--text-gray); }
+
+    /* ── STEPS ── */
+    .procedure-section { margin-bottom: 60px; }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: 42px;
+      color: var(--primary-green); text-align: center; margin-bottom: 50px; font-weight: 900;
+    }
+    .step-card {
+      background: var(--white); padding: 35px; border-radius: 15px; margin-bottom: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid var(--primary-green);
+      position: relative; transition: all 0.3s ease;
+    }
+    .step-card:hover { transform: translateX(5px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+    .step-number {
+      position: absolute; top: -15px; left: 30px;
+      width: 45px; height: 45px;
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      color: var(--white); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700; box-shadow: 0 5px 15px rgba(0,104,56,0.3);
+    }
+    .step-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 24px;
+      color: var(--primary-green); margin-bottom: 15px; margin-top: 10px; font-weight: 700;
+    }
+    .step-card p, .step-card li { font-size: 16px; line-height: 1.8; color: var(--text-gray); margin-bottom: 12px; }
+    .step-card ul { margin-left: 25px; margin-top: 15px; }
+
+    /* ── BOXES ── */
+    .highlight-box {
+      background: var(--light-green); border-left: 4px solid var(--primary-green);
+      padding: 20px 25px; margin: 20px 0; border-radius: 10px;
+    }
+    .highlight-box h4 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--primary-green); margin-bottom: 12px; font-weight: 700; }
+    .highlight-box p { font-size: 15px; line-height: 1.7; color: var(--text-gray); margin-bottom: 8px; }
+    .warning-box {
+      background: #fff3cd; border-left: 4px solid var(--orange);
+      padding: 20px 25px; margin: 25px 0; border-radius: 10px;
+    }
+    .warning-box strong { color: #856404; font-size: 17px; display: block; margin-bottom: 10px; }
+    .warning-box p { color: #856404; font-size: 15px; line-height: 1.7; }
+
+    /* ── CHECKLIST ── */
+    .checklist { background: var(--white); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin: 30px 0; }
+    .checklist h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--primary-green); margin-bottom: 25px; font-weight: 700; text-align: center; }
+    .checklist-item { display: flex; align-items: start; gap: 15px; padding: 15px; margin-bottom: 12px; background: var(--light-green); border-radius: 10px; transition: all 0.3s ease; }
+    .checklist-item:hover { background: #c8e6c9; transform: translateX(5px); }
+    .checklist-icon { font-size: 24px; flex-shrink: 0; }
+    .checklist-text { font-size: 15px; line-height: 1.7; color: var(--text-dark); }
+
+    /* ── TABLE ── */
+    .test-schedule { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin: 30px 0; }
+    .test-schedule table { width: 100%; border-collapse: collapse; }
+    .test-schedule th { background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: var(--white); padding: 20px; text-align: left; font-size: 16px; font-weight: 700; }
+    .test-schedule td { padding: 20px; border-bottom: 1px solid var(--border-light); font-size: 15px; color: var(--text-gray); }
+    .test-schedule tr:hover { background: var(--light-green); }
+
+    /* ── CTA ── */
+    .cta-section { text-align: center; margin: 60px 0; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .cta-button {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      color: var(--white); padding: 18px 40px; border-radius: 50px;
+      font-size: 18px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0,104,56,0.3); transition: all 0.4s ease;
+    }
+    .cta-button:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,104,56,0.4); }
+    .cta-button.secondary {
+      background: linear-gradient(135deg, var(--gold), #d4b879);
+      box-shadow: 0 10px 30px rgba(201,169,97,0.3);
+    }
+    .cta-button.secondary:hover { box-shadow: 0 15px 40px rgba(201,169,97,0.4); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+      color: var(--white); padding: 40px 0 25px; text-align: center;
+    }
+    .footer-content { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+    footer p { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 10px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-container { min-height: 70px; padding: 0 20px; }
+      .logo-circle { width: 55px; height: 55px; }
+      .school-name h1 { font-size: 20px; }
+      .school-name p { font-size: 11px; }
+      .nav-links {
+        position: fixed; top: 70px; left: -100%;
+        width: 100%; height: calc(100vh - 70px);
+        background: var(--white); flex-direction: column;
+        justify-content: flex-start; padding: 40px 20px; gap: 25px;
+        transition: left 0.4s ease; box-shadow: 0 10px 40px rgba(0,0,0,0.1); z-index: 999;
+      }
+      .nav-links.active { left: 0; }
+      .nav-links a { font-size: 18px; width: 100%; padding: 15px 20px; border-radius: 10px; background: var(--light-green); text-align: center; }
+      .menu-toggle { display: flex; }
+      .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+      .menu-toggle.active span:nth-child(2) { opacity: 0; }
+      .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+      .page-hero { padding: 60px 0; }
+      .page-hero h1 { font-size: 36px; }
+      .page-hero p { font-size: 16px; }
+      .main-content { padding: 40px 20px; }
+      .section-title { font-size: 30px; }
+      .dates-section { padding: 25px 20px; }
+      .dates-grid { grid-template-columns: 1fr; }
+      .step-card { padding: 28px 20px; }
+      .step-card h3 { font-size: 20px; }
+      .checklist { padding: 20px 15px; }
+      .test-schedule th, .test-schedule td { padding: 12px 10px; font-size: 13px; }
+      .cta-section { flex-direction: column; align-items: center; }
+      .cta-button { width: 100%; max-width: 300px; justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .page-hero h1 { font-size: 28px; }
+      .section-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <nav class="nav-container">
+    <div class="logo-section">
+      <div class="logo-circle">
+        <img src="image/logo.webp" alt="Siddeeq Public School Logo">
+      </div>
+      <div class="school-name">
+        <h1>SIDDEEQ PUBLIC SCHOOL</h1>
+        <p>Excellence in Education</p>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="AdmissionPoliciy.html">Admission Policy</a></li>
+      <li><a href="To Do List.html" class="active">To Do List</a></li>
+      <li><a href="index.html">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ── HERO ── -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <h1>Entrance Test - 49</h1>
+    <p>Complete Procedure & Guidelines for Admission</p>
+    <div class="entry-badge">ENTRY TEST - 49</div>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main class="main-content">
+
+  <!-- Important Dates -->
+  <section class="dates-section">
+    <div class="dates-grid">
+      <div class="date-card">
+        <div class="date-icon">📝</div>
+        <h3>Registration Period</h3>
+        <p>01 Feb - 14 Feb 2026</p>
+        <small>Sunday to Saturday</small>
+      </div>
+      <div class="date-card">
+        <div class="date-icon">👨‍🏫</div>
+        <h3>Online Sessions</h3>
+        <p>16 Feb - 19 Feb 2026</p>
+        <small>Monday to Thursday (Evening)</small>
+      </div>
+      <div class="date-card">
+        <div class="date-icon">📄</div>
+        <h3>Entrance Test</h3>
+        <p>22 February 2026</p>
+        <small>Sunday | 10:00 AM</small>
+      </div>
+      <div class="date-card">
+        <div class="date-icon">🎯</div>
+        <h3>Result Declaration</h3>
+        <p>03 March 2026</p>
+        <small>Tuesday (Afternoon)</small>
+      </div>
+      <div class="date-card">
+        <div class="date-icon">📋</div>
+        <h3>Collect Forms</h3>
+        <p>04 - 05 March 2026</p>
+        <small>Wednesday - Thursday</small>
+      </div>
+      <div class="date-card">
+        <div class="date-icon">✅</div>
+        <h3>Form Submission</h3>
+        <p>05 - 06 March 2026</p>
+        <small>Thursday - Friday</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="procedure-section">
+    <h2 class="section-title">TO DO LIST - Complete Procedure</h2>
+
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <h3>Online Application Form Submission</h3>
+      <p>Parents who intend to get their child(ren) admitted to Siddeeq Public School are requested to follow the prescribed procedure for the submission of Online Application Form for Entry Test-49.</p>
+      <div class="highlight-box">
+        <h4>Required Information:</h4>
+        <ul>
+          <li>Name of the Student</li>
+          <li>Father's Name</li>
+          <li>CNIC No of the student</li>
+          <li>Campus & Class/Grade to which admission is required</li>
+          <li>Contact Numbers</li>
+          <li>Email Address</li>
+        </ul>
+      </div>
+      <p><strong>Website:</strong> <a href="http://www.siddeeqeen.edu.pk" target="_blank" style="color:var(--primary-green);font-weight:700;">www.siddeeqeen.edu.pk</a></p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <h3>Proofread & Print Permission Slip</h3>
+      <p>On completing the process of data entry, at the next step, all entered particulars are to be proofread with great care and then the computer-generated Permission Slip (Roll No. for Entry Test) is to be printed.</p>
+      <div class="highlight-box">
+        <h4>Registration Period for Entry Test:</h4>
+        <p><strong>01 February 2026 (Sunday) to 14 February 2026 (Saturday)</strong></p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <h3>Students Facilitation Desk (SFD)</h3>
+      <p>The SFD (Students Facilitation Desk), set up separately in each campus of the School, can be approached in case some erroneous data is entered or any intricate problem is faced to get the Permission Slip downloaded.</p>
+      <div class="highlight-box">
+        <h4>Service Hours at Students Facilitation Desk:</h4>
+        <p><strong>Monday to Thursday & Saturday:</strong> 09:00 AM to 05:00 PM</p>
+        <p style="margin-top:10px;"><em>Available during the Entry Test Registration Phase</em></p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">4</div>
+      <h3>Required Documents</h3>
+      <p>The following documents must be attached with the Permission Slip:</p>
+      <ul>
+        <li><strong>FRC or CRC Photocopy:</strong> A photocopy of FRC (Family Registration Certificate) or CRC (Children Registration Certificate / commonly known as B-Form) issued by NADRA is to be annexed with the Permission Slip.</li>
+        <li><strong>Photograph:</strong> One recent colour photograph of the student is to be stapled with the Permission Slip.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">5</div>
+      <h3>Keep Permission Slip Safe</h3>
+      <p>The Permission Slip is to be kept in safe custody as it is required at the time of:</p>
+      <ul>
+        <li>Appearing in the Test</li>
+        <li>Receiving the Admission Form</li>
+      </ul>
+      <div class="warning-box">
+        <strong>⚠️ Important Notice:</strong>
+        <p>Without the Permission Slip, you will not be allowed to appear in the test or receive the admission form. Please keep it safe!</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">6</div>
+      <h3>Preparation Kit</h3>
+      <p>It is pertinently advised that the uploaded Preparation Kit, which contains the following, may be observed meticulously to get the child relatively well-prepared for the upcoming Entry Test:</p>
+      <ul>
+        <li>📖 <strong>Outline of Syllabus</strong> for the Test</li>
+        <li>📝 <strong>Model Papers</strong> of the respective Class/Grade</li>
+        <li>📄 <strong>Entry Test Papers</strong> (Grade 6 to 8) of the previous years</li>
+      </ul>
+      <div class="highlight-box">
+        <h4>Download Preparation Kit:</h4>
+        <p>Access the complete preparation materials from our website to help your child prepare effectively.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">7</div>
+      <h3>Free Online Interactive Sessions</h3>
+      <p>Aspiring candidates are provided an opportunity to join the Online Interactive Sessions as guideline for the Entrance Test. The gratis virtual classes will be arranged:</p>
+      <div class="highlight-box">
+        <h4>Session Schedule:</h4>
+        <p><strong>16 to 19 February 2026 (Monday to Thursday)</strong></p>
+        <p><strong>Time:</strong> Evening Session</p>
+        <p style="margin-top:10px;"><em>These free online sessions will help prepare students for the entrance test.</em></p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">8</div>
+      <h3>Test Day Requirements</h3>
+      <p>On the scheduled test day, the student must bring all items mentioned in the check list.</p>
+      <div class="test-schedule">
+        <table>
+          <thead>
+            <tr><th>Grade</th><th>Date</th><th>Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Grade 6</strong></td><td>22 February 2026 (Sunday)</td><td>10:00 AM to 12:00 PM</td></tr>
+            <tr><td><strong>Grade 7</strong></td><td>22 February 2026 (Sunday)</td><td>10:00 AM to 01:00 PM</td></tr>
+            <tr><td><strong>Grade 8</strong></td><td>22 February 2026 (Sunday)</td><td>10:00 AM to 01:00 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="checklist">
+        <h3>✓ Check List - Bring These Items</h3>
+        <div class="checklist-item">
+          <div class="checklist-icon">📄</div>
+          <div class="checklist-text"><strong>Online system generated Permission Slip</strong><br>(Roll No Slip for Entry Test)</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">🆔</div>
+          <div class="checklist-text"><strong>One photocopy of FRC or CRC</strong><br>(Family Registration Certificate or Children Registration Certificate / B-Form issued by NADRA) - to be enclosed with Permission Slip</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">📸</div>
+          <div class="checklist-text"><strong>One recent colour photograph</strong><br>of the student/candidate - to be attached with the Permission Slip</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">📋</div>
+          <div class="checklist-text"><strong>Clipboard (Exam-board)</strong></div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✒️</div>
+          <div class="checklist-text"><strong>Stationery</strong><br>Fountain Pen / Ink Pen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">9</div>
+      <h3>Result Declaration</h3>
+      <p>The Result of the Entrance Test will be uploaded on the School website in the afternoon on <strong>03 March 2026 (Tuesday)</strong>.</p>
+      <p style="margin-top:15px;">Check results at: <a href="http://www.siddeeqeen.edu.pk" target="_blank" style="color:var(--primary-green);font-weight:700;">www.siddeeqeen.edu.pk</a></p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">10</div>
+      <h3>Answer Sheets via WhatsApp</h3>
+      <p>The marked Response Sheets/Answer Papers attempted by the candidates will be WhatsApped to the respective students in the subsequent week of the result declaration.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">11</div>
+      <h3>Collect Admission Forms</h3>
+      <p>Parents of the selected students will have to visit the School to collect the Admission Form(s) of their child(ren) any time on <strong>04 / 05 March 2026 (Wednesday / Thursday)</strong> during school office hours.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">12</div>
+      <h3>Submit Admission Form</h3>
+      <p>The Admission Form, complete in all respects, is to be filed by the last date. On furnishing the Admission Form, School Enrollment Number is allotted by the Front Office of the School.</p>
+      <div class="highlight-box">
+        <h4>Submission of Admission Form:</h4>
+        <p><strong>05 / 06 March 2026 (Thursday / Friday)</strong></p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">13</div>
+      <h3>Important Notice - Seat Allocation</h3>
+      <div class="warning-box">
+        <strong>⚠️ Critical Information:</strong>
+        <p>In case the said procedure is not followed accordingly within the specified time span, the allocated seat will be considered as vacant and the School management reserves the right to offer it to the candidate who stands next in the waiting list.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">14</div>
+      <h3>Waiting List Consideration</h3>
+      <p>The students who miss the merit to qualify for admission by one/two marks may be considered for admission if the School finds some seat(s) vacant after the expiry of time period for the submission of admission forms.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">15</div>
+      <h3>Classes Commencement</h3>
+      <div class="highlight-box">
+        <h4>Teaching Work for Entry-49:</h4>
+        <p><strong>Saturday, 07 March 2026 at 07:15 AM</strong></p>
+        <p style="margin-top:10px;font-style:italic;">In sha ALLAH</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">16</div>
+      <h3>Fee Payment</h3>
+      <p>School dues (Admission Fee) are to be deposited after attending the observatory classes.</p>
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <a href="http://www.siddeeqeen.edu.pk" target="_blank" class="cta-button">
+      <span>Apply Online Now</span><span>→</span>
+    </a>
+    <a href="#" class="cta-button secondary">
+      <span>Download Preparation Kit</span><span>📥</span>
+    </a>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-content">
+    <p>© 2026 Siddeeq Public School. All Rights Reserved</p>
+    <p>For queries, contact: admissions@siddeeqeen.edu.pk | +92 51 4841494-98</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile Menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks   = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Animate on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+  document.querySelectorAll('.step-card, .date-card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

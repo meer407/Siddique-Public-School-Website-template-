@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Applications - Siddeeq Public School Admin</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <link rel="stylesheet" href="/css/admin.css">
+  <style>
+    /* ── CV Viewer ── */
+    .cv-viewer { max-width: 900px; margin: 0 auto; }
+    .cv-header { background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: white; padding: 40px; border-radius: 15px 15px 0 0; text-align: center; }
+    .cv-photo { width: 120px; height: 120px; border-radius: 50%; border: 5px solid white; margin: 0 auto 20px; overflow: hidden; background: white; display: flex; align-items: center; justify-content: center; font-size: 48px; color: var(--primary-green); }
+    .cv-name { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+    .cv-position { font-size: 18px; opacity: 0.9; }
+    .cv-section { padding: 30px; border-bottom: 2px solid var(--border-light); }
+    .cv-section:last-child { border-bottom: none; }
+    .cv-section-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--primary-green); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid var(--light-green); display: flex; align-items: center; gap: 10px; }
+    .cv-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px; }
+    .cv-info-item { display: flex; flex-direction: column; gap: 5px; }
+    .cv-info-label { font-size: 12px; color: var(--text-gray); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .cv-info-value { font-size: 15px; color: var(--text-dark); font-weight: 500; }
+    .cv-actions { display: flex; gap: 10px; justify-content: center; padding: 20px; background: var(--cream); border-radius: 0 0 15px 15px; flex-wrap: wrap; }
+
+    /* ── Bulk Toolbar ── */
+    .bulk-actions-toolbar { display:none; background:linear-gradient(135deg,#f59e0b,#d97706); padding:15px 25px; border-radius:12px; margin-bottom:20px; align-items:center; justify-content:space-between; box-shadow:0 4px 15px rgba(245,158,11,.3); }
+    .bulk-actions-toolbar.active { display:flex; }
+    .bulk-info { color:white; font-weight:600; font-size:15px; }
+    .bulk-actions-buttons { display:flex; gap:10px; }
+    .btn-bulk { padding:10px 20px; border:none; border-radius:8px; font-weight:600; cursor:pointer; transition:all .3s; font-size:14px; }
+    .btn-bulk-delete { background:#dc2626; color:white; }
+    .btn-bulk-delete:hover { background:#b91c1c; }
+    .btn-bulk-cancel { background:white; color:#666; }
+    .select-checkbox, #selectAll { width:20px; height:20px; cursor:pointer; accent-color:var(--primary-green); }
+
+    /* ── Status Option Cards ── */
+    .status-option { display:flex; align-items:center; gap:8px; padding:10px 14px; border:2px solid #e5e7eb; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600; transition:all .15s; background:white; }
+    .status-option:hover { border-color:#7c3aed; background:#f5f3ff; }
+    .status-option input[type="radio"] { accent-color:#7c3aed; }
+    .status-option.active-opt { border-color:#7c3aed; background:#f5f3ff; }
+
+    /* ── Edit Form Inputs ── */
+    .edit-input { width:100%; padding:10px 12px; border:2px solid #e5e7eb; border-radius:8px; font-size:14px; font-family:inherit; transition:border-color .15s; outline:none; box-sizing:border-box; }
+    .edit-input:focus { border-color:#006838; box-shadow:0 0 0 3px rgba(0,104,56,.08); }
+    textarea.edit-input { resize:vertical; }
+    select.edit-input { background:white; cursor:pointer; }
+    .edit-section { background:#f9fafb; border-radius:12px; padding:20px; margin-bottom:18px; }
+    .edit-section-title { font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#9ca3af; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e5e7eb; }
+    .edit-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .edit-field label { display:block; font-size:12px; font-weight:700; color:#374151; margin-bottom:5px; }
+    .edit-field.full { grid-column: 1 / -1; }
+
+    /* ── Status Buttons in Edit Modal ── */
+    .est-btn { padding:8px 14px; border:2px solid #e5e7eb; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; background:white; transition:all .15s; white-space:nowrap; }
+    .est-btn:hover { border-color:#7c3aed; background:#f5f3ff; color:#7c3aed; }
+    .est-btn.active { border-color:#7c3aed; background:#7c3aed; color:white; }
+
+    @media print {
+      .modal-header, .cv-actions, .sidebar, .topbar { display:none !important; }
+      .modal-content { box-shadow:none; border-radius:0; max-width:100%; }
+      body { background:white; }
+    }
+  </style>
+</head>
+<body>
+<div class="admin-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><img src="/image/logo.webp" alt="Siddeeq Public School"></div>
+      <div class="sidebar-title">Admin Panel</div>
+      <div class="sidebar-subtitle">Management System</div>
+    </div>
+    <nav class="sidebar-menu">
+      <div class="menu-section">
+        <div class="menu-section-title">Main Menu</div>
+        <a href="/admin/dashboard" class="menu-item"><span class="menu-item-icon">📊</span><span class="menu-item-text">Dashboard</span></a>
+        <a href="/admin/admission" class="menu-item"><span class="menu-item-icon">📝</span><span class="menu-item-text">Admissions</span></a>
+        <a href="/admin/hiring" class="menu-item active"><span class="menu-item-icon">💼</span><span class="menu-item-text">Job Applications</span></a>
+        <a href="/admin/alumni" class="menu-item"><span class="menu-item-icon">🎓</span><span class="menu-item-text">Alumni</span></a>
+      </div>
+      <div class="menu-section">
+        <div class="menu-section-title">Administration</div>
+        <a href="/admin/super-admin" class="menu-item" id="superAdminLink"><span class="menu-item-icon">👑</span><span class="menu-item-text">Super Admin</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-details">
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-role" id="userRole">Admin</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="AdminUtils.logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <button class="sidebar-toggle">☰</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1>💼 Job Applications</h1>
+        <div class="breadcrumb">Home / Hiring</div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn primary" onclick="exportFilteredExcel()">📥 Export Excel</button>
+        <button class="topbar-btn" onclick="loadApplications()">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <div class="content-area">
+      <div class="bulk-actions-toolbar" id="bulkToolbar">
+        <div class="bulk-info"><span id="selectedCount">0</span> applications selected</div>
+        <div class="bulk-actions-buttons">
+          <button class="btn-bulk btn-bulk-delete" onclick="bulkDelete()">🗑️ Delete Selected</button>
+          <button class="btn-bulk btn-bulk-cancel" onclick="clearSelection()">✕ Cancel</button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <div class="table-title">All Job Applications</div>
+          <div class="table-actions">
+            <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search name, email, ID...">
+            <select class="filter-select" id="positionFilter">
+              <option value="">All Positions</option>
+              <option value="Primary Teacher">Primary Teacher</option>
+              <option value="Secondary Teacher">Secondary Teacher</option>
+              <option value="Senior Teacher">Senior Teacher</option>
+              <option value="Subject Specialist">Subject Specialist</option>
+              <option value="Administrative Staff">Administrative Staff</option>
+              <option value="IT Support">IT Support</option>
+              <option value="Lab Assistant">Lab Assistant</option>
+              <option value="Librarian">Librarian</option>
+            </select>
+            <select class="filter-select" id="statusFilter">
+              <option value="">All Status</option>
+              <option value="pending">⏳ Pending</option>
+              <option value="reviewed">📋 Reviewed</option>
+              <option value="shortlisted">⭐ Shortlisted</option>
+              <option value="screening">✏️ Screening Test</option>
+              <option value="interview">🎙️ Interview</option>
+              <option value="selected">✅ Selected</option>
+              <option value="hired">🎉 Hired</option>
+              <option value="rejected">❌ Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
+              <th>App ID</th>
+              <th>Name</th>
+              <th>Position</th>
+              <th>Qualification</th>
+              <th>Experience</th>
+              <th>Mobile</th>
+              <th>Status</th>
+              <th>Applied On</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="applicationsTableBody">
+            <tr><td colspan="10" style="text-align:center;padding:40px;"><div class="spinner"></div><div style="margin-top:10px;">Loading...</div></td></tr>
+          </tbody>
+        </table>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- CV VIEWER MODAL -->
+<div class="modal" id="cvModal">
+  <div class="modal-content" style="max-width:1000px;">
+    <div class="modal-header" style="background:var(--primary-green);">
+      <h2>📄 Curriculum Vitae</h2>
+      <button class="modal-close" onclick="closeModal('cvModal')">&times;</button>
+    </div>
+    <div class="modal-body" style="padding:0;" id="cvViewerBody"></div>
+  </div>
+</div>
+
+<!-- STATUS UPDATE MODAL -->
+<div class="modal" id="statusModal">
+  <div class="modal-content" style="max-width:460px;">
+    <div class="modal-header" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">
+      <h2 style="color:white;">🔄 Update Status</h2>
+      <button class="modal-close" onclick="closeModal('statusModal')" style="color:white;">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:#666;margin-bottom:18px;">Application: <strong id="statusAppName"></strong></p>
+      <form id="statusForm">
+        <input type="hidden" id="statusAppId">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label class="status-option" data-val="pending"><input type="radio" name="statusRadio" value="pending"> ⏳ Pending</label>
+          <label class="status-option" data-val="reviewed"><input type="radio" name="statusRadio" value="reviewed"> 📋 Reviewed</label>
+          <label class="status-option" data-val="shortlisted"><input type="radio" name="statusRadio" value="shortlisted"> ⭐ Shortlisted</label>
+          <label class="status-option" data-val="screening"><input type="radio" name="statusRadio" value="screening"> ✏️ Screening Test</label>
+          <label class="status-option" data-val="interview"><input type="radio" name="statusRadio" value="interview"> 🎙️ Interview</label>
+          <label class="status-option" data-val="selected"><input type="radio" name="statusRadio" value="selected"> ✅ Selected</label>
+          <label class="status-option" data-val="hired"><input type="radio" name="statusRadio" value="hired"> 🎉 Hired</label>
+          <label class="status-option" data-val="rejected"><input type="radio" name="statusRadio" value="rejected"> ❌ Rejected</label>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('statusModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);border:none;">💾 Save Status</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FULL EDIT MODAL -->
+<div class="modal" id="editModal">
+  <div class="modal-content" style="max-width:800px;max-height:92vh;overflow-y:auto;">
+    <div class="modal-header" style="background:linear-gradient(135deg,#006838,#00a855);position:sticky;top:0;z-index:10;">
+      <h2 style="color:white;">✏️ Edit Application</h2>
+      <button class="modal-close" onclick="closeModal('editModal')" style="color:white;">&times;</button>
+    </div>
+    <div class="modal-body" style="padding:24px;">
+      <form id="editForm">
+        <input type="hidden" id="editAppId">
+        <div class="edit-section" style="background:#f5f3ff;border:2px solid #c4b5fd;">
+          <div class="edit-section-title" style="color:#7c3aed;">Application Status</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="estBtns">
+            <button type="button" class="est-btn" data-val="pending"     onclick="setEditStatus('pending')">⏳ Pending</button>
+            <button type="button" class="est-btn" data-val="reviewed"    onclick="setEditStatus('reviewed')">📋 Reviewed</button>
+            <button type="button" class="est-btn" data-val="shortlisted" onclick="setEditStatus('shortlisted')">⭐ Shortlisted</button>
+            <button type="button" class="est-btn" data-val="screening"   onclick="setEditStatus('screening')">✏️ Screening</button>
+            <button type="button" class="est-btn" data-val="interview"   onclick="setEditStatus('interview')">🎙️ Interview</button>
+            <button type="button" class="est-btn" data-val="selected"    onclick="setEditStatus('selected')">✅ Selected</button>
+            <button type="button" class="est-btn" data-val="hired"       onclick="setEditStatus('hired')">🎉 Hired</button>
+            <button type="button" class="est-btn" data-val="rejected"    onclick="setEditStatus('rejected')">❌ Rejected</button>
+          </div>
+          <input type="hidden" id="editStatus">
+        </div>
+        <div class="edit-section">
+          <div class="edit-section-title">Position Details</div>
+          <div class="edit-grid">
+            <div class="edit-field">
+              <label>Position Applied</label>
+              <select id="editPosition" class="edit-input">
+                <option value="Primary Teacher">Primary Teacher</option>
+                <option value="Secondary Teacher">Secondary Teacher</option>
+                <option value="Senior Teacher">Senior Teacher</option>
+                <option value="Subject Specialist">Subject Specialist</option>
+                <option value="Administrative Staff">Administrative Staff</option>
+                <option value="IT Support">IT Support</option>
+                <option value="Lab Assistant">Lab Assistant</option>
+                <option value="Librarian">Librarian</option>
+              </select>
+            </div>
+            <div class="edit-field">
+              <label>Subject / Department</label>
+              <input type="text" id="editSubject" class="edit-input" placeholder="e.g. Mathematics">
+            </div>
+            <div class="edit-field full">
+              <label>Preferred Campus</label>
+              <input type="text" id="editCampus" class="edit-input">
+            </div>
+          </div>
+        </div>
+        <div class="edit-section">
+          <div class="edit-section-title">Personal Information</div>
+          <div class="edit-grid">
+            <div class="edit-field"><label>Full Name</label><input type="text" id="editFullName" class="edit-input"></div>
+            <div class="edit-field"><label>Father's Name</label><input type="text" id="editFatherName" class="edit-input"></div>
+            <div class="edit-field"><label>CNIC</label><input type="text" id="editCnic" class="edit-input"></div>
+            <div class="edit-field"><label>Date of Birth</label><input type="date" id="editDob" class="edit-input"></div>
+            <div class="edit-field"><label>Gender</label><select id="editGender" class="edit-input"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+            <div class="edit-field"><label>Marital Status</label><select id="editMarital" class="edit-input"><option value="Single">Single</option><option value="Married">Married</option></select></div>
+            <div class="edit-field full"><label>Address</label><textarea id="editAddress" class="edit-input" rows="2"></textarea></div>
+          </div>
+        </div>
+        <div class="edit-section">
+          <div class="edit-section-title">Contact Information</div>
+          <div class="edit-grid">
+            <div class="edit-field"><label>Mobile</label><input type="text" id="editMobile" class="edit-input"></div>
+            <div class="edit-field"><label>WhatsApp</label><input type="text" id="editWhatsapp" class="edit-input"></div>
+            <div class="edit-field full"><label>Email</label><input type="email" id="editEmail" class="edit-input"></div>
+          </div>
+        </div>
+        <div class="edit-section">
+          <div class="edit-section-title">Education & Experience</div>
+          <div class="edit-grid">
+            <div class="edit-field"><label>Highest Qualification</label><select id="editQualification" class="edit-input"><option value="Matriculation">Matriculation</option><option value="Intermediate">Intermediate</option><option value="Bachelor's Degree">Bachelor's Degree</option><option value="Master's Degree">Master's Degree</option><option value="M.Phil">M.Phil</option><option value="PhD">PhD</option></select></div>
+            <div class="edit-field"><label>Major / Specialization</label><input type="text" id="editMajor" class="edit-input"></div>
+            <div class="edit-field"><label>Institution / University</label><input type="text" id="editInstitution" class="edit-input"></div>
+            <div class="edit-field"><label>Year of Completion</label><input type="text" id="editYear" class="edit-input"></div>
+            <div class="edit-field"><label>CGPA / Percentage</label><input type="text" id="editCgpa" class="edit-input"></div>
+            <div class="edit-field"><label>Total Experience</label><select id="editExperience" class="edit-input"><option value="Fresh Graduate">Fresh Graduate</option><option value="Less than 1 year">Less than 1 year</option><option value="1-2 years">1-2 years</option><option value="3-5 years">3-5 years</option><option value="5-10 years">5-10 years</option><option value="More than 10 years">More than 10 years</option></select></div>
+            <div class="edit-field"><label>Previous Institution</label><input type="text" id="editPrevInstitution" class="edit-input"></div>
+            <div class="edit-field"><label>Designation Held</label><input type="text" id="editDesignation" class="edit-input"></div>
+            <div class="edit-field full"><label>Responsibilities</label><textarea id="editResponsibilities" class="edit-input" rows="2"></textarea></div>
+          </div>
+        </div>
+        <div class="edit-section">
+          <div class="edit-section-title">Additional Information</div>
+          <div class="edit-grid">
+            <div class="edit-field"><label>Expected Salary</label><input type="text" id="editSalary" class="edit-input"></div>
+            <div class="edit-field"><label>Available From</label><input type="date" id="editAvailableFrom" class="edit-input"></div>
+            <div class="edit-field full"><label>Comments / Notes</label><textarea id="editComments" class="edit-input" rows="2"></textarea></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;padding-top:8px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="background:linear-gradient(135deg,#006838,#008a4a);border:none;padding:12px 30px;font-size:15px;">💾 Save All Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin-utils.js"></script>
+<script>
+  let currentPage = 1, totalPages = 1, selectedIds = new Set();
+  let currentUserRole = ''; // ✅ Global role store
+
+  const STATUS_LABELS = {
+    pending:'⏳ Pending', new:'⏳ Pending', reviewed:'📋 Reviewed',
+    shortlisted:'⭐ Shortlisted', screening:'✏️ Screening Test',
+    interview:'🎙️ Interview', selected:'✅ Selected',
+    hired:'🎉 Hired', rejected:'❌ Rejected'
+  };
+  const BADGE_STYLES = {
+    pending:'background:#fef3c7;color:#92400e', new:'background:#fef3c7;color:#92400e',
+    reviewed:'background:#f3f4f6;color:#374151', shortlisted:'background:#dbeafe;color:#1e40af',
+    screening:'background:#fef9c3;color:#854d0e', interview:'background:#ede9fe;color:#5b21b6',
+    selected:'background:#dcfce7;color:#166534', hired:'background:#d1fae5;color:#065f46',
+    rejected:'background:#fee2e2;color:#991b1b'
+  };
+
+  function renderBadge(status) {
+    const s = (status||'').toLowerCase().trim();
+    const label = STATUS_LABELS[s] || s || '—';
+    const style = BADGE_STYLES[s] || 'background:#f3f4f6;color:#374151';
+    return `<span style="${style};padding:5px 14px;border-radius:100px;font-size:12px;font-weight:700;display:inline-block;white-space:nowrap;line-height:1.4;">${label}</span>`;
+  }
+
+  // ══════════════════════════════════════════════════
+  // LOAD & DISPLAY
+  // ══════════════════════════════════════════════════
+  async function loadApplications(page = 1) {
+    try {
+      AdminUtils.showLoading();
+      const search   = document.getElementById('searchBox').value;
+      const position = document.getElementById('positionFilter').value;
+      const status   = document.getElementById('statusFilter').value;
+      const params   = new URLSearchParams({ page, limit: 50, search, position, status });
+      const result   = await AdminUtils.apiCall(`/api/hiring?${params}`);
+      if (result.success) {
+        displayApplications(result.data);
+        currentPage = result.pagination.page;
+        totalPages  = result.pagination.totalPages;
+        AdminUtils.createPagination(document.getElementById('pagination'), currentPage, totalPages, loadApplications);
+        clearSelection();
+      }
+      AdminUtils.hideLoading();
+    } catch(e) { AdminUtils.hideLoading(); AdminUtils.showAlert('Failed to load', 'error'); }
+  }
+
+  function displayApplications(apps) {
+    const tbody = document.getElementById('applicationsTableBody');
+    const isSuperAdmin = currentUserRole === 'super_admin';
+
+    if (!apps.length) {
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:40px;color:#999;">No applications found</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = apps.map(app => `
+      <tr>
+        <td>${isSuperAdmin ? `<input type="checkbox" class="select-checkbox" data-id="${app.id}" onchange="toggleSelection(${app.id})">` : ''}</td>
+        <td><strong style="font-family:monospace;color:#7c3aed;font-size:13px;">${app.application_id || '—'}</strong></td>
+        <td>${app.full_name}</td>
+        <td>${app.position}</td>
+        <td>${app.highest_qualification}</td>
+        <td>${app.experience}</td>
+        <td>${app.mobile}</td>
+        <td>${renderBadge(app.status)}</td>
+        <td>${AdminUtils.formatDate(app.created_at)}</td>
+        <td>
+          <div class="action-buttons">
+            <button class="btn-icon view"     onclick="viewCV(${app.id})" title="View CV">👁️</button>
+            <button class="btn-icon download" onclick="downloadOriginalCV(${app.id},'${app.cv_filename}')" title="Download CV">📥</button>
+            <button class="btn-icon edit"     onclick="openEditModal(${app.id})" title="Edit Application">✏️</button>
+            ${isSuperAdmin ? `<button class="btn-icon delete" onclick="deleteApplication(${app.id},'${app.full_name}')" title="Delete">🗑️</button>` : ''}
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  // ══════════════════════════════════════════════════
+  // STATUS MODAL
+  // ══════════════════════════════════════════════════
+  function openStatusModal(id, currentStatus, name) {
+    document.getElementById('statusAppId').value = id;
+    document.getElementById('statusAppName').textContent = name || '';
+    document.querySelectorAll('input[name="statusRadio"]').forEach(r => { r.checked = r.value === currentStatus; });
+    document.querySelectorAll('.status-option').forEach(o => {
+      o.classList.toggle('active-opt', o.dataset.val === currentStatus);
+    });
+    document.getElementById('statusModal').classList.add('active');
+  }
+
+  document.querySelectorAll('.status-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.status-option').forEach(o => o.classList.remove('active-opt'));
+      opt.classList.add('active-opt');
+    });
+  });
+
+  document.getElementById('statusForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id     = document.getElementById('statusAppId').value;
+    const status = document.querySelector('input[name="statusRadio"]:checked')?.value;
+    if (!status) { AdminUtils.showAlert('Pehle status choose karein', 'error'); return; }
+    try {
+      AdminUtils.showLoading();
+      const result = await AdminUtils.apiCall(`/api/hiring/${id}`, 'PUT', { status, statusOnly: true });
+      AdminUtils.hideLoading();
+      if (result.success) {
+        AdminUtils.showAlert(`Status updated: ${STATUS_LABELS[status] || status}`, 'success');
+        closeModal('statusModal');
+        closeModal('cvModal');
+        loadApplications(currentPage);
+      } else {
+        AdminUtils.showAlert(result.error || 'Update failed', 'error');
+      }
+    } catch(e) { AdminUtils.hideLoading(); AdminUtils.showAlert('Failed to update status', 'error'); }
+  });
+
+  // ══════════════════════════════════════════════════
+  // FULL EDIT MODAL
+  // ══════════════════════════════════════════════════
+  function setEditStatus(val) {
+    document.getElementById('editStatus').value = val;
+    document.querySelectorAll('.est-btn').forEach(b => b.classList.toggle('active', b.dataset.val === val));
+  }
+
+  async function openEditModal(id) {
+    try {
+      AdminUtils.showLoading();
+      const result = await AdminUtils.apiCall(`/api/hiring/${id}`);
+      AdminUtils.hideLoading();
+      if (!result.success) { AdminUtils.showAlert('Failed to load application', 'error'); return; }
+      const a = result.data;
+      document.getElementById('editAppId').value            = a.id;
+      document.getElementById('editPosition').value         = a.position || '';
+      document.getElementById('editSubject').value          = a.subject_department || '';
+      document.getElementById('editCampus').value           = a.preferred_campus || '';
+      document.getElementById('editFullName').value         = a.full_name || '';
+      document.getElementById('editFatherName').value       = a.father_name || '';
+      document.getElementById('editCnic').value             = a.cnic || '';
+      document.getElementById('editDob').value              = a.dob ? a.dob.substring(0, 10) : '';
+      document.getElementById('editGender').value           = a.gender || 'Male';
+      document.getElementById('editMarital').value          = a.marital_status || 'Single';
+      document.getElementById('editAddress').value          = a.address || '';
+      document.getElementById('editMobile').value           = a.mobile || '';
+      document.getElementById('editWhatsapp').value         = a.whatsapp || '';
+      document.getElementById('editEmail').value            = a.email || '';
+      document.getElementById('editQualification').value    = a.highest_qualification || '';
+      document.getElementById('editMajor').value            = a.major_specialization || '';
+      document.getElementById('editInstitution').value      = a.institution || '';
+      document.getElementById('editYear').value             = a.year_completion || '';
+      document.getElementById('editCgpa').value             = a.cgpa_percentage || '';
+      document.getElementById('editExperience').value       = a.experience || 'Fresh Graduate';
+      document.getElementById('editPrevInstitution').value  = a.previous_institution || '';
+      document.getElementById('editDesignation').value      = a.designation || '';
+      document.getElementById('editResponsibilities').value = a.responsibilities || '';
+      document.getElementById('editSalary').value           = a.salary_expectation || '';
+      document.getElementById('editAvailableFrom').value    = a.available_from ? a.available_from.substring(0, 10) : '';
+      document.getElementById('editComments').value         = a.comments || '';
+      setEditStatus(a.status || 'pending');
+      document.getElementById('editModal').classList.add('active');
+    } catch(e) {
+      AdminUtils.hideLoading();
+      AdminUtils.showAlert('Failed to load application', 'error');
+    }
+  }
+
+  document.getElementById('editForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('editAppId').value;
+    const payload = {
+      position: document.getElementById('editPosition').value,
+      subject_department: document.getElementById('editSubject').value,
+      preferred_campus: document.getElementById('editCampus').value,
+      full_name: document.getElementById('editFullName').value,
+      father_name: document.getElementById('editFatherName').value,
+      cnic: document.getElementById('editCnic').value,
+      dob: document.getElementById('editDob').value,
+      gender: document.getElementById('editGender').value,
+      marital_status: document.getElementById('editMarital').value,
+      address: document.getElementById('editAddress').value,
+      mobile: document.getElementById('editMobile').value,
+      whatsapp: document.getElementById('editWhatsapp').value,
+      email: document.getElementById('editEmail').value,
+      highest_qualification: document.getElementById('editQualification').value,
+      major_specialization: document.getElementById('editMajor').value,
+      institution: document.getElementById('editInstitution').value,
+      year_completion: document.getElementById('editYear').value,
+      cgpa_percentage: document.getElementById('editCgpa').value,
+      experience: document.getElementById('editExperience').value,
+      previous_institution: document.getElementById('editPrevInstitution').value,
+      designation: document.getElementById('editDesignation').value,
+      responsibilities: document.getElementById('editResponsibilities').value,
+      salary_expectation: document.getElementById('editSalary').value,
+      available_from: document.getElementById('editAvailableFrom').value,
+      comments: document.getElementById('editComments').value,
+      status: document.getElementById('editStatus').value,
+    };
+    try {
+      AdminUtils.showLoading();
+      const result = await AdminUtils.apiCall(`/api/hiring/${id}`, 'PUT', payload);
+      AdminUtils.hideLoading();
+      if (result.success) {
+        AdminUtils.showAlert('Application updated successfully!', 'success');
+        closeModal('editModal');
+        loadApplications(currentPage);
+      } else {
+        AdminUtils.showAlert(result.error || 'Update failed', 'error');
+      }
+    } catch(err) { AdminUtils.hideLoading(); AdminUtils.showAlert('Failed to save changes', 'error'); }
+  });
+
+  // ══════════════════════════════════════════════════
+  // CV VIEWER
+  // ══════════════════════════════════════════════════
+  async function viewCV(id) {
+    try {
+      AdminUtils.showLoading();
+      const result = await AdminUtils.apiCall(`/api/hiring/${id}`);
+      AdminUtils.hideLoading();
+      if (!result.success) return;
+      const app = result.data;
+      const isSuperAdmin = currentUserRole === 'super_admin';
+      document.getElementById('cvViewerBody').innerHTML = `
+        <div class="cv-viewer">
+          <div class="cv-header">
+            <div class="cv-photo">${app.full_name.charAt(0).toUpperCase()}</div>
+            <div class="cv-name">${app.full_name}</div>
+            <div class="cv-position">${app.position} — ${app.subject_department || ''}</div>
+            <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              ${renderBadge(app.status)}
+              <span style="background:rgba(255,255,255,0.2);color:white;padding:5px 14px;border-radius:100px;font-size:12px;font-weight:700;">${app.application_id || ''}</span>
+            </div>
+          </div>
+          <div class="cv-section">
+            <div class="cv-section-title">📞 Contact Information</div>
+            <div class="cv-info-grid">
+              <div class="cv-info-item"><div class="cv-info-label">Email</div><div class="cv-info-value">${app.email}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">Mobile</div><div class="cv-info-value">${app.mobile}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">WhatsApp</div><div class="cv-info-value">${app.whatsapp || '—'}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">CNIC</div><div class="cv-info-value">${app.cnic}</div></div>
+            </div>
+            <div class="cv-info-item"><div class="cv-info-label">Address</div><div class="cv-info-value">${app.address}</div></div>
+          </div>
+          <div class="cv-section">
+            <div class="cv-section-title">👤 Personal Information</div>
+            <div class="cv-info-grid">
+              <div class="cv-info-item"><div class="cv-info-label">Father's Name</div><div class="cv-info-value">${app.father_name}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">Date of Birth</div><div class="cv-info-value">${AdminUtils.formatDate(app.dob)}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">Gender</div><div class="cv-info-value">${app.gender}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">Marital Status</div><div class="cv-info-value">${app.marital_status}</div></div>
+            </div>
+          </div>
+          <div class="cv-section">
+            <div class="cv-section-title">🎓 Education</div>
+            <div class="cv-info-grid">
+              <div class="cv-info-item"><div class="cv-info-label">Qualification</div><div class="cv-info-value">${app.highest_qualification}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">Major</div><div class="cv-info-value">${app.major_specialization || '—'}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">Institution</div><div class="cv-info-value">${app.institution || '—'}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">Year / CGPA</div><div class="cv-info-value">${app.year_completion || '—'} / ${app.cgpa_percentage || '—'}</div></div>
+            </div>
+          </div>
+          <div class="cv-section">
+            <div class="cv-section-title">💼 Experience</div>
+            <div class="cv-info-grid">
+              <div class="cv-info-item"><div class="cv-info-label">Total Experience</div><div class="cv-info-value">${app.experience}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">Previous Institution</div><div class="cv-info-value">${app.previous_institution || '—'}</div></div>
+              <div class="cv-info-item"><div class="cv-info-label">Designation</div><div class="cv-info-value">${app.designation || '—'}</div></div>
+            </div>
+            ${app.responsibilities ? `<div class="cv-info-item" style="margin-top:12px;"><div class="cv-info-label">Responsibilities</div><div class="cv-info-value">${app.responsibilities}</div></div>` : ''}
+          </div>
+          ${app.cover_letter ? `<div class="cv-section"><div class="cv-section-title">📝 Cover Letter</div><p style="line-height:1.8;color:#444;">${app.cover_letter}</p></div>` : ''}
+          <div class="cv-actions">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Print / PDF</button>
+            <button class="btn btn-primary" onclick="downloadOriginalCV(${app.id},'${app.cv_filename}')">📥 Download Original CV</button>
+            <button class="btn btn-secondary" onclick="openEditModal(${app.id}); closeModal('cvModal');">✏️ Edit Application</button>
+            <button class="btn btn-secondary" onclick="openStatusModal(${app.id},'${app.status}','${app.full_name}'); closeModal('cvModal');">🔄 Update Status</button>
+            ${isSuperAdmin ? `<button class="btn btn-danger" onclick="deleteApplication(${app.id},'${app.full_name}'); closeModal('cvModal');">🗑️ Delete</button>` : ''}
+            <button class="btn btn-secondary" onclick="closeModal('cvModal')">✕ Close</button>
+          </div>
+        </div>`;
+      document.getElementById('cvModal').classList.add('active');
+    } catch(e) {
+      AdminUtils.hideLoading();
+      AdminUtils.showAlert('Failed to load CV', 'error');
+    }
+  }
+
+  function downloadOriginalCV(id, filename) { AdminUtils.downloadFile(`/api/hiring/${id}/cv`, filename); }
+
+  // ══════════════════════════════════════════════════
+  // BULK & SELECTION - Super Admin Only
+  // ══════════════════════════════════════════════════
+  function toggleSelectAll() {
+    const all = document.getElementById('selectAll').checked;
+    document.querySelectorAll('.select-checkbox').forEach(cb => {
+      cb.checked = all;
+      all ? selectedIds.add(parseInt(cb.dataset.id)) : selectedIds.delete(parseInt(cb.dataset.id));
+    });
+    updateBulkToolbar();
+  }
+  function toggleSelection(id) { selectedIds.has(id) ? selectedIds.delete(id) : selectedIds.add(id); updateBulkToolbar(); }
+  function updateBulkToolbar() {
+    document.getElementById('selectedCount').textContent = selectedIds.size;
+    document.getElementById('bulkToolbar').classList.toggle('active', selectedIds.size > 0);
+    if (!selectedIds.size) document.getElementById('selectAll').checked = false;
+  }
+  function clearSelection() {
+    selectedIds.clear();
+    document.querySelectorAll('.select-checkbox').forEach(cb => cb.checked = false);
+    document.getElementById('selectAll').checked = false;
+    updateBulkToolbar();
+  }
+
+  async function bulkDelete() {
+    if (!selectedIds.size) return;
+    // ✅ FIX: confirm pehle, loading baad mein
+    const ok = await AdminUtils.confirm(`<strong>${selectedIds.size}</strong> applications delete hongi?<br>CV files bhi delete ho jayengi۔`, 'Bulk Delete');
+    if (!ok) return;
+    AdminUtils.showLoading();
+    try {
+      await Promise.all(Array.from(selectedIds).map(id => AdminUtils.apiCall(`/api/hiring/${id}`, 'DELETE')));
+      AdminUtils.showAlert(`${selectedIds.size} applications deleted`, 'success');
+      clearSelection();
+      loadApplications(currentPage);
+    } catch(e) {
+      AdminUtils.showAlert('Failed to delete some applications', 'error');
+    }
+    AdminUtils.hideLoading();
+  }
+
+  // ══════════════════════════════════════════════════
+  // DELETE - ✅ FIXED: confirm pehle, loading baad mein
+  // ══════════════════════════════════════════════════
+  async function deleteApplication(id, name) {
+    // ✅ FIX: Pehle confirm karo - loading nahi
+    const ok = await AdminUtils.confirm(
+      `<strong>${name}</strong> ki application delete karni hai?<br>CV file bhi delete ho jaegi۔`,
+      'Delete Application'
+    );
+    if (!ok) return; // Cancel pe kuch nahi hoga, loading bhi nahi
+
+    // ✅ Sirf confirm ke baad loading show karo
+    AdminUtils.showLoading();
+    try {
+      const result = await AdminUtils.apiCall(`/api/hiring/${id}`, 'DELETE');
+      if (result.success) {
+        AdminUtils.showAlert('Application deleted successfully', 'success');
+        loadApplications(currentPage);
+      } else {
+        AdminUtils.showAlert(result.error || 'Failed to delete', 'error');
+      }
+    } catch(e) {
+      AdminUtils.showAlert('Failed to delete application', 'error');
+    }
+    AdminUtils.hideLoading();
+  }
+
+  // ══════════════════════════════════════════════════
+  // EXCEL EXPORT
+  // ══════════════════════════════════════════════════
+  function exportFilteredExcel() {
+    const search   = document.getElementById('searchBox').value;
+    const position = document.getElementById('positionFilter').value;
+    const status   = document.getElementById('statusFilter').value;
+    AdminUtils.downloadFile(`/api/hiring/export/excel?${new URLSearchParams({search, position, status})}`, `job_applications_${Date.now()}.xlsx`);
+  }
+
+  // ══════════════════════════════════════════════════
+  // UTILITIES
+  // ══════════════════════════════════════════════════
+  function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+  });
+
+  const debounced = AdminUtils.debounce(() => loadApplications(1), 500);
+  document.getElementById('searchBox').addEventListener('input', debounced);
+  document.getElementById('positionFilter').addEventListener('change', () => loadApplications(1));
+  document.getElementById('statusFilter').addEventListener('change', () => loadApplications(1));
+
+  // ══════════════════════════════════════════════════
+  // INIT
+  // ══════════════════════════════════════════════════
+  async function init() {
+    const admin = await AdminUtils.checkAuth();
+    if (!admin) return;
+
+    currentUserRole = admin.role; // ✅ Role store karo
+
+    document.getElementById('userName').textContent   = admin.name;
+    document.getElementById('userRole').textContent   = admin.role.replace('_', ' ').toUpperCase();
+    document.getElementById('userAvatar').textContent = admin.name.charAt(0).toUpperCase();
+
+    // ✅ Super Admin nahi hai to delete aur bulk toolbar chupao
+    if (admin.role !== 'super_admin') {
+      document.getElementById('bulkToolbar').style.display = 'none';
+      document.getElementById('superAdminLink').style.display = 'none';
+      // SelectAll checkbox chupao
+      const selectAllTh = document.getElementById('selectAll');
+      if (selectAllTh) selectAllTh.style.display = 'none';
+    }
+
+    loadApplications();
+  }
+  init();
+</script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers - Siddeeq Public School</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-green: #006838;
+      --accent-green: #00843d;
+      --light-green: #e8f5e9;
+      --dark-green: #004d2b;
+      --cream: #f8f6f3;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-gray: #4a4a4a;
+      --border-light: #e0e0e0;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Raleway',sans-serif; color:var(--text-dark); background:var(--cream); overflow-x:hidden; }
+
+    /* ── HEADER ── */
+    .header { background:var(--white); box-shadow:0 4px 20px rgba(0,0,0,0.08); position:sticky; top:0; z-index:1000; }
+    .nav-container { max-width:1400px; margin:0 auto; padding:0 40px; display:flex; justify-content:space-between; align-items:center; min-height:90px; }
+    .logo-section { display:flex; align-items:center; gap:20px; }
+    .logo-circle { width:70px; height:70px; border-radius:50%; overflow:hidden; background:transparent; flex-shrink:0; }
+    .logo-circle img { width:100%; height:100%; object-fit:contain; }
+    .school-name h1 { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:var(--primary-green); margin-bottom:2px; }
+    .school-name p { font-size:13px; color:var(--text-gray); font-weight:500; letter-spacing:1px; text-transform:uppercase; }
+    .nav-links { display:flex; list-style:none; gap:35px; align-items:center; }
+    .nav-links a { color:var(--text-dark); text-decoration:none; font-weight:600; font-size:15px; transition:all .3s; padding:8px 0; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:3px; background:linear-gradient(90deg,var(--primary-green),var(--accent-green)); transition:width .3s; }
+    .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+    .nav-links a:hover { color:var(--primary-green); }
+    .menu-toggle { display:none; flex-direction:column; gap:6px; cursor:pointer; padding:10px; }
+    .menu-toggle span { width:28px; height:3px; background:var(--primary-green); border-radius:3px; transition:all .3s; }
+
+    /* ── HERO ── */
+    .page-hero { background:linear-gradient(135deg,var(--primary-green),var(--accent-green)); padding:80px 0; text-align:center; position:relative; overflow:hidden; }
+    .page-hero::before { content:''; position:absolute; inset:0; background:url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>') 50px 50px; opacity:.3; }
+    .page-hero-content { max-width:1400px; margin:0 auto; padding:0 40px; position:relative; z-index:1; }
+    .page-hero h1 { font-family:'Playfair Display',serif; font-size:52px; font-weight:900; color:var(--white); margin-bottom:15px; text-shadow:0 2px 10px rgba(0,0,0,0.2); }
+    .page-hero p { font-size:20px; color:rgba(255,255,255,.95); max-width:700px; margin:0 auto; }
+
+    /* ── FORM ── */
+    .main-content { max-width:1000px; margin:0 auto; padding:60px 40px 80px; }
+    .form-section { background:var(--white); border-radius:20px; padding:40px; box-shadow:0 10px 40px rgba(0,0,0,0.08); margin-bottom:30px; }
+    .section-title { font-family:'Playfair Display',serif; font-size:28px; color:var(--primary-green); margin-bottom:25px; padding-bottom:15px; border-bottom:3px solid var(--light-green); position:relative; }
+    .section-title::after { content:''; position:absolute; bottom:-3px; left:0; width:100px; height:3px; background:linear-gradient(90deg,var(--primary-green),var(--accent-green)); }
+    .form-group { margin-bottom:25px; }
+    .form-label { display:block; font-weight:600; color:var(--text-dark); margin-bottom:8px; font-size:15px; }
+    .required { color:#e74c3c; margin-left:3px; }
+    .form-control { width:100%; padding:12px 15px; border:2px solid var(--border-light); border-radius:10px; font-size:15px; transition:all .3s; font-family:'Raleway',sans-serif; background:white; }
+    .form-control:focus { outline:none; border-color:var(--primary-green); box-shadow:0 0 0 3px rgba(0,104,56,0.1); }
+    .form-control:hover { border-color:var(--accent-green); }
+    select.form-control { cursor:pointer; }
+    textarea.form-control { resize:vertical; min-height:100px; }
+    .form-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .info-text { font-size:13px; color:var(--text-gray); margin-top:5px; font-style:italic; }
+
+    /* ── FILE UPLOAD ── */
+    .file-upload-wrapper { position:relative; border:2px dashed var(--border-light); border-radius:10px; padding:30px; text-align:center; transition:all .3s; cursor:pointer; background:var(--cream); }
+    .file-upload-wrapper:hover { border-color:var(--primary-green); background:var(--light-green); }
+    .file-upload-wrapper input[type="file"] { position:absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+    .file-upload-icon { font-size:48px; color:var(--primary-green); margin-bottom:10px; }
+    .file-upload-text { font-size:16px; color:var(--text-dark); font-weight:600; margin-bottom:5px; }
+    .file-upload-hint { font-size:13px; color:var(--text-gray); }
+    .file-name { margin-top:15px; padding:10px 15px; background:var(--white); border-radius:8px; font-size:14px; color:var(--primary-green); font-weight:600; display:none; }
+    .file-name.show { display:block; }
+
+    /* ── CHECKBOX ── */
+    .checkbox-group { display:flex; flex-wrap:wrap; gap:15px; }
+    .checkbox-item { display:flex; align-items:center; gap:8px; cursor:pointer; }
+    .checkbox-item input { width:20px; height:20px; cursor:pointer; accent-color:var(--primary-green); }
+    .checkbox-item label { cursor:pointer; font-size:15px; }
+
+    /* ── SUBMIT ── */
+    .submit-section { text-align:center; margin-top:40px; }
+    .btn-submit { background:linear-gradient(135deg,var(--primary-green),var(--accent-green)); color:var(--white); padding:18px 50px; border:none; border-radius:50px; font-size:18px; font-weight:700; cursor:pointer; transition:all .4s; box-shadow:0 10px 30px rgba(0,104,56,0.3); font-family:'Raleway',sans-serif; }
+    .btn-submit:hover { transform:translateY(-3px); box-shadow:0 15px 40px rgba(0,104,56,0.4); }
+    .btn-submit:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+
+    /* ── MODAL ── */
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:10000; justify-content:center; align-items:center; padding:20px; }
+    .modal.active { display:flex; }
+    .modal-content { background:var(--white); border-radius:20px; padding:50px; max-width:520px; width:100%; text-align:center; animation:modalPop .4s ease-out; }
+    @keyframes modalPop { 0%{transform:scale(.8);opacity:0} 100%{transform:scale(1);opacity:1} }
+    .modal-icon { font-size:70px; margin-bottom:15px; }
+    .modal-title { font-family:'Playfair Display',serif; font-size:28px; color:var(--primary-green); margin-bottom:12px; }
+    .modal-text { font-size:15px; color:var(--text-gray); line-height:1.7; margin-bottom:25px; }
+    .modal-btn { background:var(--primary-green); color:var(--white); padding:12px 35px; border:none; border-radius:25px; font-size:16px; font-weight:600; cursor:pointer; transition:all .3s; }
+    .modal-btn:hover { background:var(--accent-green); transform:translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer { background:linear-gradient(135deg,var(--dark-green),var(--primary-green)); color:var(--white); padding:40px 0 25px; text-align:center; }
+    footer p { font-size:14px; color:rgba(255,255,255,.85); margin-bottom:8px; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px) {
+      .nav-container { min-height:70px; padding:0 20px; }
+      .logo-circle { width:55px; height:55px; }
+      .school-name h1 { font-size:20px; }
+      .nav-links { position:fixed; top:70px; left:-100%; width:100%; height:calc(100vh - 70px); background:var(--white); flex-direction:column; justify-content:flex-start; padding:40px 20px; gap:25px; transition:left .4s; box-shadow:0 10px 40px rgba(0,0,0,0.1); z-index:999; }
+      .nav-links.active { left:0; }
+      .nav-links a { font-size:18px; width:100%; padding:15px 20px; border-radius:10px; background:var(--light-green); text-align:center; }
+      .menu-toggle { display:flex; }
+      .menu-toggle.active span:nth-child(1) { transform:rotate(45deg) translate(8px,8px); }
+      .menu-toggle.active span:nth-child(2) { opacity:0; }
+      .menu-toggle.active span:nth-child(3) { transform:rotate(-45deg) translate(7px,-7px); }
+      .page-hero h1 { font-size:36px; }
+      .main-content { padding:40px 20px 60px; }
+      .form-section { padding:25px 18px; }
+      .section-title { font-size:22px; }
+      .form-row { grid-template-columns:1fr; }
+      .modal-content { padding:30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <nav class="nav-container">
+    <div class="logo-section">
+      <div class="logo-circle">
+        <img src="image/logo.webp" alt="Siddeeq Public School Logo">
+      </div>
+      <div class="school-name">
+        <h1>SIDDEEQ PUBLIC SCHOOL</h1>
+        <p>Excellence in Education</p>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="home.html">About Us</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="careers.html" class="active">Careers</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ── HERO ── -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <h1>Join Our Team</h1>
+    <p>Be part of our mission to shape future leaders</p>
+  </div>
+</section>
+
+<!-- ── FORM ── -->
+<main class="main-content">
+  <form id="applicationForm" novalidate>
+
+    <!-- Position Details -->
+    <div class="form-section">
+      <h2 class="section-title">Position Details</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Applying For <span class="required">*</span></label>
+          <select class="form-control" id="position">
+            <option value="">Select Position</option>
+            <option value="Primary Teacher">Primary Teacher</option>
+            <option value="Secondary Teacher">Secondary Teacher</option>
+            <option value="Senior Teacher">Senior Teacher (O/A Levels)</option>
+            <option value="Subject Specialist">Subject Specialist</option>
+            <option value="Administrative Staff">Administrative Staff</option>
+            <option value="IT Support">IT Support</option>
+            <option value="Lab Assistant">Lab Assistant</option>
+            <option value="Librarian">Librarian</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject/Department <span class="required">*</span></label>
+          <input type="text" class="form-control" id="subject" placeholder="e.g. Mathematics, English, Science">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Campus</label>
+        <div class="checkbox-group">
+          <div class="checkbox-item"><input type="checkbox" id="c1" name="campus" value="Main Campus"><label for="c1">Main Campus</label></div>
+          <div class="checkbox-item"><input type="checkbox" id="c2" name="campus" value="Girls Campus"><label for="c2">Girls Campus</label></div>
+          <div class="checkbox-item"><input type="checkbox" id="c3" name="campus" value="Boys Campus"><label for="c3">Boys Campus</label></div>
+          <div class="checkbox-item"><input type="checkbox" id="c4" name="campus" value="Any"><label for="c4">Any Campus</label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Information -->
+    <div class="form-section">
+      <h2 class="section-title">Personal Information</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="required">*</span></label>
+          <input type="text" class="form-control" id="fullName" placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Father's Name <span class="required">*</span></label>
+          <input type="text" class="form-control" id="fatherName" placeholder="Enter father's name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">CNIC <span class="required">*</span></label>
+          <input type="text" class="form-control" id="cnic" placeholder="12345-1234567-1">
+          <p class="info-text">Format: 12345-1234567-1</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth <span class="required">*</span></label>
+          <input type="date" class="form-control" id="dob">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Gender <span class="required">*</span></label>
+          <select class="form-control" id="gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Marital Status <span class="required">*</span></label>
+          <select class="form-control" id="maritalStatus">
+            <option value="">Select Status</option>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Residential Address <span class="required">*</span></label>
+        <textarea class="form-control" id="address" placeholder="Enter your complete address"></textarea>
+      </div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="form-section">
+      <h2 class="section-title">Contact Information</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Mobile Number <span class="required">*</span></label>
+          <input type="tel" class="form-control" id="mobile" placeholder="03XX-XXXXXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">WhatsApp Number</label>
+          <input type="tel" class="form-control" id="whatsapp" placeholder="03XX-XXXXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address <span class="required">*</span></label>
+        <input type="email" class="form-control" id="email" placeholder="your.email@example.com">
+      </div>
+    </div>
+
+    <!-- Educational Qualifications -->
+    <div class="form-section">
+      <h2 class="section-title">Educational Qualifications</h2>
+      <div class="form-group">
+        <label class="form-label">Highest Qualification <span class="required">*</span></label>
+        <select class="form-control" id="highestQualification">
+          <option value="">Select Qualification</option>
+          <option value="Matriculation">Matriculation</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Bachelor's Degree">Bachelor's Degree</option>
+          <option value="Master's Degree">Master's Degree</option>
+          <option value="M.Phil">M.Phil</option>
+          <option value="PhD">PhD</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Major/Specialization <span class="required">*</span></label>
+          <input type="text" class="form-control" id="major" placeholder="e.g. Mathematics, Physics">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Institution/University <span class="required">*</span></label>
+          <input type="text" class="form-control" id="institution" placeholder="Name of institution">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Year of Completion <span class="required">*</span></label>
+          <input type="number" class="form-control" id="yearCompletion" placeholder="2020" min="1980" max="2026">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CGPA/Percentage <span class="required">*</span></label>
+          <input type="text" class="form-control" id="cgpa" placeholder="3.5 or 85%">
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Experience -->
+    <div class="form-section">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="form-group">
+        <label class="form-label">Total Years of Experience <span class="required">*</span></label>
+        <select class="form-control" id="experience">
+          <option value="">Select Experience</option>
+          <option value="Fresh Graduate">Fresh Graduate (No Experience)</option>
+          <option value="Less than 1 year">Less than 1 year</option>
+          <option value="1-2 years">1-2 years</option>
+          <option value="3-5 years">3-5 years</option>
+          <option value="5-10 years">5-10 years</option>
+          <option value="More than 10 years">More than 10 years</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Previous/Current Institution</label>
+        <input type="text" class="form-control" id="previousInstitution" placeholder="Name of school/institution">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Designation/Position Held</label>
+        <input type="text" class="form-control" id="designation" placeholder="e.g. Senior Teacher, Subject Specialist">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Brief Description of Responsibilities</label>
+        <textarea class="form-control" id="responsibilities" placeholder="Describe your key responsibilities and achievements"></textarea>
+      </div>
+    </div>
+
+    <!-- Upload CV -->
+    <div class="form-section">
+      <h2 class="section-title">Upload CV/Resume</h2>
+      <div class="form-group">
+        <label class="form-label">Upload Your CV <span class="required">*</span></label>
+        <div class="file-upload-wrapper" id="uploadArea">
+          <input type="file" id="cvFile" accept=".pdf,.doc,.docx">
+          <div class="file-upload-icon">📄</div>
+          <div class="file-upload-text">Click to Upload CV/Resume</div>
+          <div class="file-upload-hint">Accepted: PDF, DOC, DOCX (Max 5MB)</div>
+          <div class="file-name" id="fileName"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cover Letter (Optional)</label>
+        <textarea class="form-control" id="coverLetter" placeholder="Write a brief cover letter..." rows="5"></textarea>
+      </div>
+    </div>
+
+    <!-- Additional Information -->
+    <div class="form-section">
+      <h2 class="section-title">Additional Information</h2>
+      <div class="form-group">
+        <label class="form-label">How did you hear about this position?</label>
+        <select class="form-control" id="source">
+          <option value="">Select Source</option>
+          <option value="School Website">School Website</option>
+          <option value="Job Portal">Job Portal</option>
+          <option value="Newspaper">Newspaper</option>
+          <option value="Referral">Referral from Friend/Colleague</option>
+          <option value="Social Media">Social Media</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Expected Salary Range</label>
+        <input type="text" class="form-control" id="salaryExpectation" placeholder="e.g. 50,000 - 60,000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">When can you start?</label>
+        <input type="date" class="form-control" id="availableFrom">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Additional Comments/Notes</label>
+        <textarea class="form-control" id="comments" placeholder="Any additional information you'd like to share"></textarea>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-section">
+      <button type="submit" class="btn-submit" id="submitBtn">Submit Application</button>
+    </div>
+
+  </form>
+</main>
+
+<!-- ── SUCCESS MODAL ── -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <div class="modal-icon" id="modalIcon">✅</div>
+    <h2 class="modal-title" id="modalTitle">Application Submitted!</h2>
+    <div class="modal-text" id="modalText">Your application has been submitted successfully.</div>
+    <button class="modal-btn" id="modalBtn" onclick="closeModal()">Okay, Got it!</button>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-content">
+    <p>© 2026 Siddeeq Public School. All Rights Reserved</p>
+    <p>Designed with ❤️ for Excellence in Education</p>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════
+// Mobile Menu
+// ══════════════════════════════════════════════
+const menuToggle = document.getElementById('menuToggle');
+const navLinks   = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  menuToggle.classList.toggle('active');
+  navLinks.classList.toggle('active');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    menuToggle.classList.remove('active');
+    navLinks.classList.remove('active');
+  });
+});
+
+// ══════════════════════════════════════════════
+// File Upload Preview
+// ══════════════════════════════════════════════
+const cvInput   = document.getElementById('cvFile');
+const fileLabel = document.getElementById('fileName');
+
+cvInput.addEventListener('change', function () {
+  const file = this.files[0];
+  if (!file) { fileLabel.classList.remove('show'); return; }
+  if (file.size > 5 * 1024 * 1024) {
+    alert('File size should not exceed 5MB');
+    this.value = '';
+    fileLabel.classList.remove('show');
+    return;
+  }
+  fileLabel.textContent = '📎 ' + file.name;
+  fileLabel.classList.add('show');
+});
+
+// ══════════════════════════════════════════════
+// Modal
+// ══════════════════════════════════════════════
+function showModal(icon, title, text, btnText) {
+  document.getElementById('modalIcon').textContent  = icon;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').innerHTML    = text;
+  document.getElementById('modalBtn').textContent   = btnText || 'Okay';
+  document.getElementById('successModal').classList.add('active');
+}
+function closeModal() {
+  document.getElementById('successModal').classList.remove('active');
+}
+document.getElementById('successModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ══════════════════════════════════════════════
+// Validation helper
+// ══════════════════════════════════════════════
+function val(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+function validate() {
+  const errors = [];
+  if (!val('position'))            errors.push('Position select karein');
+  if (!val('subject'))             errors.push('Subject/Department darj karein');
+  if (!val('fullName'))            errors.push('Apna naam darj karein');
+  if (!val('fatherName'))          errors.push("Father's name darj karein");
+  if (!val('cnic'))                errors.push('CNIC darj karein');
+  if (!val('dob'))                 errors.push('Date of birth darj karein');
+  if (!val('gender'))              errors.push('Gender select karein');
+  if (!val('maritalStatus'))       errors.push('Marital status select karein');
+  if (!val('address'))             errors.push('Address darj karein');
+  if (!val('mobile'))              errors.push('Mobile number darj karein');
+  if (!val('email'))               errors.push('Email darj karein');
+  if (!val('highestQualification'))errors.push('Qualification select karein');
+  if (!val('major'))               errors.push('Major/Specialization darj karein');
+  if (!val('institution'))         errors.push('Institution darj karein');
+  if (!val('yearCompletion'))      errors.push('Year of completion darj karein');
+  if (!val('cgpa'))                errors.push('CGPA/Percentage darj karein');
+  if (!val('experience'))          errors.push('Experience select karein');
+  if (!cvInput.files[0])           errors.push('CV/Resume upload karein');
+  return errors;
+}
+
+// ══════════════════════════════════════════════
+// FORM SUBMIT — SINGLE HANDLER
+// ══════════════════════════════════════════════
+document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  // Validate
+  const errors = validate();
+  if (errors.length) {
+    showModal('⚠️', 'Form Incomplete', errors.map(er => `• ${er}`).join('<br>'), 'Fix Karein');
+    return;
+  }
+
+  // Loading
+  const btn = document.getElementById('submitBtn');
+  btn.disabled  = true;
+  btn.textContent = '⏳ Submitting...';
+
+  // Build FormData
+  const fd = new FormData();
+  fd.append('position',              val('position'));
+  fd.append('subject',               val('subject'));
+  fd.append('campuses', Array.from(document.querySelectorAll('input[name="campus"]:checked')).map(cb => cb.value).join(', ') || 'Not specified');
+  fd.append('fullName',              val('fullName'));
+  fd.append('fatherName',            val('fatherName'));
+  fd.append('cnic',                  val('cnic'));
+  fd.append('dob',                   val('dob'));
+  fd.append('gender',                val('gender'));
+  fd.append('maritalStatus',         val('maritalStatus'));
+  fd.append('address',               val('address'));
+  fd.append('mobile',                val('mobile'));
+  fd.append('whatsapp',              val('whatsapp'));
+  fd.append('email',                 val('email'));
+  fd.append('highestQualification',  val('highestQualification'));
+  fd.append('major',                 val('major'));
+  fd.append('institution',           val('institution'));
+  fd.append('yearCompletion',        val('yearCompletion'));
+  fd.append('cgpa',                  val('cgpa'));
+  fd.append('experience',            val('experience'));
+  fd.append('previousInstitution',   val('previousInstitution'));
+  fd.append('designation',           val('designation'));
+  fd.append('responsibilities',      val('responsibilities'));
+  fd.append('cv',                    cvInput.files[0]);
+  fd.append('coverLetter',           val('coverLetter'));
+  fd.append('source',                val('source'));
+  fd.append('salaryExpectation',     val('salaryExpectation'));
+  fd.append('availableFrom',         val('availableFrom'));
+  fd.append('comments',              val('comments'));
+
+  try {
+    const res    = await fetch('/api/careers/submit', { method:'POST', body:fd, credentials:'include' });
+    const result = await res.json();
+
+    if (result.success) {
+      showModal(
+        '✅',
+        'Application Submitted! 🎉',
+        `<strong>Your Application ID:</strong>
+         <div style="color:#006838;font-size:24px;font-weight:800;margin:10px 0;letter-spacing:1px">${result.applicationId}</div>
+         <div style="background:#e8f5e9;padding:12px;border-radius:8px;margin:12px 0;font-size:14px;text-align:left">
+           📧 Confirmation email aapke email address par bheja gaya hai.<br>
+           📌 Yeh ID save kar lein apne records ke liye.
+         </div>
+         <div style="font-size:14px;text-align:left;line-height:2">
+           ✔ HR team 7–10 business days mein review karegi<br>
+           ✔ Shortlist hone par email/call aayega<br>
+           ✔ Spam folder bhi check karein
+         </div>`,
+        'Okay, Got it!'
+      );
+      this.reset();
+      fileLabel.classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      showModal('❌', 'Submission Failed', `Error: ${result.error || 'Unknown error'}<br><br>📧 hr@siddeeqeen.edu.pk<br>📞 +92 51 4841494-98`, 'Try Again');
+    }
+  } catch(err) {
+    showModal('⚠️', 'Connection Error', 'Server se connect nahi ho saka۔ Check karein ke server chal raha hai۔<br><br>📧 hr@siddeeqeen.edu.pk', 'Close');
+  } finally {
+    btn.disabled    = false;
+    btn.textContent = 'Submit Application';
+  }
+});
+</script>
+
+</body>
+</html>

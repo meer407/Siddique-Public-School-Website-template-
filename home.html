@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - Siddeeq Public School</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-green: #006838;
+      --accent-green: #00843d;
+      --light-green: #e8f5e9;
+      --dark-green: #004d2b;
+      --gold: #c9a961;
+      --cream: #f8f6f3;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-gray: #4a4a4a;
+      --border-light: #e0e0e0;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+    
+    /* Navigation */
+    .header {
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.6s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 90px;
+    }
+    
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .logo-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    
+    .school-name {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .school-name h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-green);
+      letter-spacing: -0.5px;
+      margin-bottom: 2px;
+    }
+    
+    .school-name p {
+      font-size: 13px;
+      color: var(--text-gray);
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 8px 0;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary-green);
+    }
+    
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 10px;
+    }
+    
+    .menu-toggle span {
+      width: 28px;
+      height: 3px;
+      background: var(--primary-green);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    
+    /* Hero Section */
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-green) 100%);
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+      background-size: 50px 50px;
+      opacity: 0.3;
+    }
+    
+    .page-hero-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      animation: fadeInUp 0.8s ease-out;
+    }
+    
+    .page-hero p {
+      font-size: 22px;
+      color: rgba(255,255,255,0.95);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Main Content */
+    .main-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    
+    .section {
+      margin-bottom: 80px;
+    }
+    
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--primary-green);
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: 900;
+    }
+    
+    .section-subtitle {
+      text-align: center;
+      font-size: 18px;
+      color: var(--text-gray);
+      margin-bottom: 50px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    /* Introduction Section */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+    
+    .intro-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: var(--primary-green);
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+    
+    .intro-content p {
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--text-gray);
+      margin-bottom: 20px;
+    }
+    
+    .intro-image {
+      width: 100%;
+      height: 450px;
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      box-shadow: 0 15px 50px rgba(0, 104, 56, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .intro-image::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      top: -50px;
+      right: -50px;
+    }
+    
+    /* Vision Mission Cards */
+    .vision-mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 50px;
+    }
+    
+    .vm-card {
+      background: var(--white);
+      padding: 45px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      border-left: 5px solid var(--primary-green);
+      transition: all 0.4s ease;
+    }
+    
+    .vm-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    
+    .vm-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--light-green), #c8e6c9);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-bottom: 25px;
+    }
+    
+    .vm-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--primary-green);
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    
+    .vm-card p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-gray);
+    }
+    
+    .vm-card ul {
+      margin-top: 20px;
+      margin-left: 20px;
+    }
+    
+    .vm-card li {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--text-gray);
+      margin-bottom: 10px;
+    }
+    
+    /* Core Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    
+    .value-card {
+      background: var(--white);
+      padding: 35px 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      border: 2px solid transparent;
+    }
+    
+    .value-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary-green);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+    }
+    
+    .value-icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+    
+    .value-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--primary-green);
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    
+    .value-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-gray);
+    }
+    
+    /* Facilities Section */
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 35px;
+      margin-top: 50px;
+    }
+    
+    .facility-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+    }
+    
+    .facility-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    
+    .facility-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .facility-image::before {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      top: -50px;
+      right: -30px;
+    }
+    
+    .facility-content {
+      padding: 30px;
+    }
+    
+    .facility-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--primary-green);
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    
+    .facility-content p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-gray);
+    }
+    
+    /* Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 50px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      height: 280px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    }
+    
+    .gallery-image {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+      position: relative;
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      padding: 25px 20px 20px;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+    
+    .gallery-overlay h4 {
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .gallery-overlay p {
+      color: rgba(255,255,255,0.9);
+      font-size: 13px;
+    }
+    
+    /* Statistics Section */
+    .stats-section {
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      padding: 80px 40px;
+      border-radius: 30px;
+      margin: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+      background-size: 50px 50px;
+      opacity: 0.5;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .stat-card {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .stat-label {
+      font-size: 18px;
+      color: rgba(255,255,255,0.95);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    
+    /* Achievements Section */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    
+    .achievement-card {
+      background: var(--white);
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border-left: 5px solid var(--gold);
+      transition: all 0.4s ease;
+    }
+    
+    .achievement-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+    }
+    
+    .achievement-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--gold), #d4b879);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      margin-bottom: 20px;
+    }
+    
+    .achievement-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--primary-green);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    
+    .achievement-card p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-gray);
+    }
+    
+    /* Message from Principal */
+    .principal-section {
+      margin-top: 50px;
+    }
+    
+    .principal-message {
+      background: var(--cream);
+      padding: 60px;
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+    
+    .principal-image-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .principal-image {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 40px rgba(0, 104, 56, 0.3);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .principal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .principal-image-placeholder {
+      font-size: 80px;
+    }
+    
+    .principal-info {
+      text-align: center;
+      margin-top: 20px;
+    }
+    
+    .principal-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--primary-green);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    
+    .principal-info p {
+      font-size: 14px;
+      color: var(--text-gray);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .principal-content p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text-gray);
+      margin-bottom: 20px;
+    }
+    
+    .principal-signature {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--primary-green);
+      font-style: italic;
+      margin-top: 30px;
+    }
+    
+    /* CTA Button */
+    .cta-section {
+      text-align: center;
+      margin: 80px 0;
+    }
+    
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      color: var(--white);
+      padding: 22px 50px;
+      border-radius: 50px;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 104, 56, 0.3);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .cta-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(0, 104, 56, 0.4);
+    }
+    
+    .cta-button span {
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+      color: var(--white);
+      padding: 60px 0 30px;
+      text-align: center;
+    }
+    
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    
+    footer p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 10px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .intro-grid,
+      .vision-mission-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .principal-message {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .principal-image-wrapper {
+        margin: 0 auto;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-container {
+        min-height: 70px;
+        padding: 0 20px;
+      }
+      
+      .logo-circle {
+        width: 55px;
+        height: 55px;
+      }
+      
+      .school-name h1 {
+        font-size: 20px;
+      }
+      
+      .school-name p {
+        font-size: 11px;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--white);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 40px 20px;
+        gap: 25px;
+        transition: left 0.4s ease;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .nav-links a {
+        font-size: 18px;
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 10px;
+        background: var(--light-green);
+        text-align: center;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+      }
+      
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+      
+      .page-hero {
+        padding: 70px 0;
+      }
+      
+      .page-hero h1 {
+        font-size: 40px;
+      }
+      
+      .page-hero p {
+        font-size: 18px;
+      }
+      
+      .main-content {
+        padding: 60px 20px;
+      }
+      
+      .section-title {
+        font-size: 36px;
+      }
+      
+      .intro-content h3 {
+        font-size: 28px;
+      }
+      
+      .principal-message {
+        padding: 40px 30px;
+      }
+      
+      .principal-info h3 {
+        font-size: 24px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      
+      .stats-section {
+        padding: 60px 30px;
+      }
+      
+      .gallery-grid,
+      .facilities-grid,
+      .achievements-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .page-hero h1 {
+        font-size: 32px;
+      }
+      
+      .section-title {
+        font-size: 30px;
+      }
+      
+      .principal-message {
+        padding: 30px 20px;
+      }
+      
+      .principal-image {
+        width: 200px;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav-container">
+      <div class="logo-section">
+        <div class="logo-circle">
+          <img src="image/logo.webp" alt="Siddeeq Public School Logo">
+        </div>
+        <div class="school-name">
+          <h1>SIDDEEQ PUBLIC SCHOOL</h1>
+          <p>Excellence in Education</p>
+        </div>
+      </div>
+      
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="AdmissionPolicy.html">Admission Policy</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <h1>About Siddeeq Public School</h1>
+      <p>Nurturing Excellence, Building Character, Inspiring Future Leaders</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Introduction Section -->
+    <section class="section">
+      <div class="intro-grid">
+        <div class="intro-content">
+          <h3>Welcome to Siddeeq Public School</h3>
+          <p>Since our establishment, Siddeeq Public School has been committed to providing world-class education rooted in Islamic values. We believe in nurturing young minds to become future leaders with strong character, knowledge, and skills.</p>
+          <p>Our school stands as a beacon of academic excellence in Islamabad, offering a comprehensive educational experience that balances traditional values with modern teaching methodologies. We pride ourselves on creating an environment where every student can thrive academically, socially, and spiritually.</p>
+          <p>At Siddeeq Public School, we understand that education is not just about academics—it's about building character, fostering creativity, and developing well-rounded individuals who can contribute positively to society.</p>
+        </div>
+        <div class="intro-image">
+          🏫
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="section">
+      <h2 class="section-title">Our Vision & Mission</h2>
+      <p class="section-subtitle">Guided by our commitment to excellence and Islamic principles</p>
+      
+      <div class="vision-mission-grid">
+        <div class="vm-card">
+          <div class="vm-icon">🎯</div>
+          <h3>Our Vision</h3>
+          <p>To be the leading educational institution in Pakistan, recognized for academic excellence, character building, and Islamic values, producing future leaders who make a positive impact on society.</p>
+          <ul>
+            <li>Foster a love for learning and knowledge</li>
+            <li>Develop critical thinking and problem-solving skills</li>
+            <li>Instill strong Islamic values and ethics</li>
+            <li>Prepare students for global citizenship</li>
+          </ul>
+        </div>
+        
+        <div class="vm-card">
+          <div class="vm-icon">🌟</div>
+          <h3>Our Mission</h3>
+          <p>To provide quality education that empowers students with knowledge, skills, and values needed to excel in their personal, academic, and professional lives while remaining rooted in Islamic principles.</p>
+          <ul>
+            <li>Deliver innovative and engaging curriculum</li>
+            <li>Create a safe and supportive learning environment</li>
+            <li>Encourage holistic development of students</li>
+            <li>Build strong partnerships with parents and community</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="section">
+      <h2 class="section-title">Our Core Values</h2>
+      <p class="section-subtitle">The principles that guide everything we do</p>
+      
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">📖</div>
+          <h4>Islamic Values</h4>
+          <p>We integrate Islamic teachings into all aspects of education, fostering spiritual growth alongside academic excellence.</p>
+        </div>
+        
+        <div class="value-card">
+          <div class="value-icon">💡</div>
+          <h4>Excellence</h4>
+          <p>We strive for excellence in teaching, learning, and all school activities, encouraging students to reach their full potential.</p>
+        </div>
+        
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h4>Integrity</h4>
+          <p>We promote honesty, transparency, and ethical behavior in all interactions and decisions.</p>
+        </div>
+        
+        <div class="value-card">
+          <div class="value-icon">❤️</div>
+          <h4>Respect</h4>
+          <p>We value diversity, treat everyone with dignity, and create an inclusive environment for all.</p>
+        </div>
+        
+        <div class="value-card">
+          <div class="value-icon">🌱</div>
+          <h4>Growth</h4>
+          <p>We believe in continuous improvement and lifelong learning for students, teachers, and staff.</p>
+        </div>
+        
+        <div class="value-card">
+          <div class="value-icon">👥</div>
+          <h4>Community</h4>
+          <p>We build strong relationships with parents, alumni, and the wider community to support student success.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <div class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-number">2000+</div>
+          <div class="stat-label">Students Enrolled</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">Qualified Teachers</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Facilities Section -->
+    <section class="section">
+      <h2 class="section-title">World-Class Facilities</h2>
+      <p class="section-subtitle">Modern infrastructure designed to enhance learning and development</p>
+      
+      <div class="facilities-grid">
+        <div class="facility-card">
+          <div class="facility-image">💻</div>
+          <div class="facility-content">
+            <h3>Smart Classrooms</h3>
+            <p>State-of-the-art classrooms equipped with interactive whiteboards, projectors, and modern teaching aids to create an engaging learning environment.</p>
+          </div>
+        </div>
+        
+        <div class="facility-card">
+          <div class="facility-image">🔬</div>
+          <div class="facility-content">
+            <h3>Science Laboratories</h3>
+            <p>Well-equipped physics, chemistry, and biology labs with modern instruments allowing students to conduct hands-on experiments.</p>
+          </div>
+        </div>
+        
+        <div class="facility-card">
+          <div class="facility-image">📚</div>
+          <div class="facility-content">
+            <h3>Library</h3>
+            <p>Extensive collection of books, journals, and digital resources covering diverse subjects to support research and independent learning.</p>
+          </div>
+        </div>
+        
+        <div class="facility-card">
+          <div class="facility-image">⚽</div>
+          <div class="facility-content">
+            <h3>Sports Complex</h3>
+            <p>Modern sports facilities including playgrounds, indoor sports hall, and courts for cricket, football, basketball, and badminton.</p>
+          </div>
+        </div>
+        
+        <!-- <div class="facility-card">
+          <div class="facility-image">🎨</div>
+          <div class="facility-content">
+            <h3>Arts & Music Room</h3>
+            <p>Dedicated spaces for creative expression through visual arts, music, and performing arts programs.</p>
+          </div>
+        </div> -->
+        
+        <div class="facility-card">
+          <div class="facility-image">🕌</div>
+          <div class="facility-content">
+            <h3>Prayer Hall</h3>
+            <p>Beautiful prayer facility for students and staff to perform daily prayers and strengthen their spiritual connection.</p>
+          </div>
+        </div>
+<!--         
+        <div class="facility-card">
+          <div class="facility-image">🍽️</div>
+          <div class="facility-content">
+            <h3>Cafeteria</h3>
+            <p>Hygienic cafeteria serving nutritious meals and snacks in a comfortable dining environment.</p>
+          </div> 
+        </div>-->
+        
+        <!-- <div class="facility-card">
+          <div class="facility-image">🚌</div>
+          <div class="facility-content">
+            <h3>Transport Facility</h3>
+            <p>Safe and reliable transportation service covering major areas of Islamabad with GPS-enabled buses.</p>
+          </div> -->
+        <!-- </div> -->
+        
+        <div class="facility-card">
+          <div class="facility-image">🏥</div>
+          <div class="facility-content">
+            <h3>Medical Room</h3>
+            <p>Fully equipped medical room with trained staff to handle emergencies and provide first aid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section">
+      <h2 class="section-title">Campus Gallery</h2>
+      <p class="section-subtitle">A glimpse of our beautiful campus and vibrant school life</p>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="gallery-image">🏛️</div>
+          <div class="gallery-overlay">
+            <h4>Main Building</h4>
+            <p>Our iconic school building</p>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <div class="gallery-image">👨‍🏫</div>
+          <div class="gallery-overlay">
+            <h4>Classroom Learning</h4>
+            <p>Interactive teaching sessions</p>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <div class="gallery-image">⚗️</div>
+          <div class="gallery-overlay">
+            <h4>Science Lab</h4>
+            <p>Students conducting experiments</p>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <div class="gallery-image">🏃</div>
+          <div class="gallery-overlay">
+            <h4>Sports Day</h4>
+            <p>Annual sports competitions</p>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <div class="gallery-image">🎭</div>
+          <div class="gallery-overlay">
+            <h4>Cultural Event</h4>
+            <p>Student performances</p>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <div class="gallery-image">📖</div>
+          <div class="gallery-overlay">
+            <h4>Library</h4>
+            <p>Reading and research area</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section">
+      <h2 class="section-title">Our Achievements</h2>
+      <p class="section-subtitle">Celebrating our students' and institution's success</p>
+      
+      <div class="achievements-grid">
+        <div class="achievement-card">
+          <div class="achievement-icon">🏆</div>
+          <h4>Academic Excellence</h4>
+          <p>Consistent top rankings in board examinations with 98% success rate and numerous position holders every year.</p>
+        </div>
+        
+        <div class="achievement-card">
+          <div class="achievement-icon">🥇</div>
+          <h4>Sports Championships</h4>
+          <p>Multiple district and national level championships in cricket, football, basketball, and athletics.</p>
+        </div>
+        
+        <div class="achievement-card">
+          <div class="achievement-icon">🎨</div>
+          <h4>Cultural Excellence</h4>
+          <p>First prizes in inter-school competitions for drama, debate, art, and music performances.</p>
+        </div>
+        
+        <div class="achievement-card">
+          <div class="achievement-icon">🔬</div>
+          <h4>Science Olympiads</h4>
+          <p>Outstanding performance in national and international science, mathematics, and technology olympiads.</p>
+        </div>
+        
+        <div class="achievement-card">
+          <div class="achievement-icon">🌍</div>
+          <h4>Community Service</h4>
+          <p>Recognized for exceptional community service initiatives and social welfare programs by students.</p>
+        </div>
+        
+        <div class="achievement-card">
+          <div class="achievement-icon">📜</div>
+          <h4>Accreditations</h4>
+          <p>Accredited by leading educational boards and recipient of excellence awards from education authorities.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Principal's Message Section -->
+    <section class="section principal-section">
+      <h2 class="section-title">Message from the Principal</h2>
+      
+      <div class="principal-message">
+        <div class="principal-image-wrapper">
+          <div class="principal-image">
+            <img src="image/sirRashid.jpg" alt="Rashid Cheema" onerror="this.style.display='none'; this.parentElement.querySelector('.principal-image-placeholder').style.display='flex';">
+            <div class="principal-image-placeholder" style="display: none;">👨‍💼</div>
+          </div>
+          <div class="principal-info">
+            <h3>Mr.Muhammad Rashid Cheema</h3>
+            <p><p ><b>Principal</b><br></p>Siddeeq Public School</p>
+          </div>
+        </div>
+        
+        <div class="principal-content">
+          <p>Dear Students, Parents, and Well-wishers,</p>
+          <p>It is my great honor to welcome you to Siddeeq Public School, where we are committed to providing an educational experience that combines academic excellence with strong Islamic values.</p>
+          <p>Our mission is to nurture each student's potential, foster critical thinking, and develop well-rounded individuals who will become responsible citizens and future leaders. We believe that education is not just about acquiring knowledge, but about building character, developing skills, and instilling values that will guide our students throughout their lives.</p>
+          <p>At Siddeeq Public School, we provide a supportive and challenging environment where students can explore their interests, develop their talents, and achieve their dreams. Our dedicated faculty, modern facilities, and comprehensive curriculum ensure that every student receives the best possible education.</p>
+          <p>I invite you to join our school community and experience the Siddeeq difference. Together, we can shape a brighter future for our children.</p>
+          <p class="principal-signature">— Muhammad Rashid Cheema</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <a href="AdmissionPolicy.html" class="cta-button">
+        <span>Join Our Community</span>
+        <span>→</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2026 Siddeeq Public School. All Rights Reserved</p>
+      <p>Designed with ❤️ for Excellence in Education</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Smooth scroll animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.facility-card, .value-card, .achievement-card, .gallery-item').forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+</html>

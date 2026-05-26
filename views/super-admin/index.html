@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin - Siddeeq Public School Admin</title>
+  <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <link rel="stylesheet" href="/css/admin.css">
+  <style>
+    /* ── Notifications Section ── */
+    .notif-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .notif-panel {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .notif-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 2px solid #e8f5e9;
+    }
+
+    .notif-panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #006838;
+    }
+
+    .notif-add-btn {
+      background: #006838;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .notif-add-btn:hover { background: #004d2b; }
+
+    .notif-list { padding: 14px; min-height: 80px; }
+
+    .notif-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8f9fa;
+      margin-bottom: 10px;
+      border-left: 4px solid #006838;
+      transition: all 0.2s;
+    }
+
+    .notif-item.inactive {
+      opacity: 0.5;
+      border-left-color: #ccc;
+    }
+
+    .notif-item-info { flex: 1; }
+
+    .notif-item-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #1a1a1a;
+      margin-bottom: 3px;
+    }
+
+    .notif-item-body {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .notif-item-actions {
+      display: flex;
+      gap: 8px;
+      margin-left: 12px;
+    }
+
+    .notif-toggle-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .notif-toggle-btn.active-btn {
+      background: #e8f5e9;
+      color: #006838;
+    }
+
+    .notif-toggle-btn.inactive-btn {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .notif-toggle-btn:hover { opacity: 0.8; }
+
+    .notif-delete-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: none;
+      background: #fde8e8;
+      color: #dc3545;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .notif-delete-btn:hover { background: #f8b4b4; }
+
+    .notif-empty {
+      text-align: center;
+      color: #999;
+      font-size: 14px;
+      padding: 20px;
+    }
+
+    /* Add Notification Modal */
+    .notif-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notif-modal.active { display: flex; }
+
+    .notif-modal-box {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .notif-modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #006838;
+      margin-bottom: 20px;
+    }
+
+    .notif-form-group {
+      margin-bottom: 16px;
+    }
+
+    .notif-form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .notif-form-group input,
+    .notif-form-group select,
+    .notif-form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .notif-form-group input:focus,
+    .notif-form-group select:focus,
+    .notif-form-group textarea:focus {
+      outline: none;
+      border-color: #006838;
+    }
+
+    .notif-modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .notif-cancel-btn {
+      padding: 10px 24px;
+      border: 2px solid #006838;
+      background: #fff;
+      color: #006838;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .notif-save-btn {
+      padding: 10px 24px;
+      background: #006838;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .notif-save-btn:hover { background: #004d2b; }
+
+    .live-count-badge {
+      display: inline-block;
+      background: #006838;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="/image/logo.webp" alt="SPS Logo">
+        </div>
+        <div class="sidebar-title">Admin Panel</div>
+        <div class="sidebar-subtitle">Management System</div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-section">
+          <div class="menu-section-title">Main Menu</div>
+          <a href="/admin/dashboard" class="menu-item">
+            <span class="menu-item-icon">📊</span>
+            <span class="menu-item-text">Dashboard</span>
+          </a>
+          <a href="/admin/admission" class="menu-item">
+            <span class="menu-item-icon">📝</span>
+            <span class="menu-item-text">Admissions</span>
+          </a>
+          <a href="/admin/hiring" class="menu-item">
+            <span class="menu-item-icon">💼</span>
+            <span class="menu-item-text">Job Applications</span>
+          </a>
+          <a href="/admin/alumni" class="menu-item">
+            <span class="menu-item-icon">🎓</span>
+            <span class="menu-item-text">Alumni</span>
+          </a>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-section-title">Administration</div>
+          <a href="/admin/super-admin" class="menu-item active">
+            <span class="menu-item-icon">👑</span>
+            <span class="menu-item-text">Super Admin</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Loading...</div>
+            <div class="user-role" id="userRole">Admin</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="AdminUtils.logout()">
+          🚪 Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-toggle">☰</button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <h1>👑 Super Admin Panel</h1>
+          <div class="breadcrumb">Home / Super Admin</div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-btn primary" onclick="openCreateModal()">
+            ➕ Create Admin
+          </button>
+          <button class="topbar-btn" onclick="loadAdmins()">
+            🔄 Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="content-area">
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <div>
+                <div class="stat-value" id="totalAdmins">0</div>
+                <div class="stat-label">Total Admins</div>
+              </div>
+              <div class="stat-icon">👥</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <div>
+                <div class="stat-value" id="activeAdmins">0</div>
+                <div class="stat-label">Active Admins</div>
+              </div>
+              <div class="stat-icon">✅</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <div>
+                <div class="stat-value" id="superAdmins">0</div>
+                <div class="stat-label">Super Admins</div>
+              </div>
+              <div class="stat-icon">👑</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════ -->
+        <!-- NOTIFICATIONS MANAGEMENT SECTION       -->
+        <!-- ══════════════════════════════════════ -->
+        <div class="table-container" style="margin-bottom: 30px;">
+          <div class="table-header">
+            <div class="table-title">
+              🔔 Notifications Management
+              <span class="live-count-badge" id="totalNotifCount">0</span>
+            </div>
+            <div class="table-actions">
+              <small style="color:#666; font-size:12px;">
+                Ye notifications website pe bell aur message mein show hongi
+              </small>
+            </div>
+          </div>
+
+          <div style="padding: 20px;">
+            <div class="notif-grid">
+
+              <!-- Bell Notifications -->
+              <div class="notif-panel">
+                <div class="notif-panel-header">
+                  <span class="notif-panel-title">🔔 Bell Notifications</span>
+                  <button class="notif-add-btn" onclick="openNotifModal('bell')">+ Add</button>
+                </div>
+                <div class="notif-list" id="bellList">
+                  <div class="notif-empty">Loading...</div>
+                </div>
+              </div>
+
+              <!-- Message Notifications -->
+              <div class="notif-panel">
+                <div class="notif-panel-header">
+                  <span class="notif-panel-title">✉️ Message Notifications</span>
+                  <button class="notif-add-btn" onclick="openNotifModal('message')">+ Add</button>
+                </div>
+                <div class="notif-list" id="messageList">
+                  <div class="notif-empty">Loading...</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <!-- ══════════════════════════════════════ -->
+
+        <!-- Admin Management Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <div class="table-title">All Administrators</div>
+            <div class="table-actions">
+              <input
+                type="text"
+                class="search-box"
+                id="searchBox"
+                placeholder="🔍 Search by name, username, email..."
+              >
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Last Login</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminsTableBody">
+              <tr>
+                <td colspan="9" style="text-align:center; padding:40px;">
+                  <div class="spinner"></div>
+                  <div style="margin-top:10px;">Loading administrators...</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Activity Logs -->
+        <div class="table-container">
+          <div class="table-header">
+            <div class="table-title">📋 Recent Activity Logs</div>
+            <div class="table-actions">
+              <select class="filter-select" id="moduleFilter">
+                <option value="">All Modules</option>
+                <option value="admission">Admission</option>
+                <option value="hiring">Hiring</option>
+                <option value="alumni">Alumni</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Admin</th>
+                <th>Action</th>
+                <th>Module</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody">
+              <tr>
+                <td colspan="5" style="text-align:center; padding:40px;">
+                  <div class="spinner"></div>
+                  <div style="margin-top:10px;">Loading activity logs...</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- ADD NOTIFICATION MODAL                 -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="notif-modal" id="notifModal">
+    <div class="notif-modal-box">
+      <div class="notif-modal-title" id="notifModalTitle">🔔 Add Bell Notification</div>
+
+      <div class="notif-form-group">
+        <label>Type</label>
+        <select id="notifType">
+          <option value="bell">🔔 Bell</option>
+          <option value="message">✉️ Message</option>
+        </select>
+      </div>
+
+      <div class="notif-form-group">
+        <label>Title <span style="color:red">*</span></label>
+        <input type="text" id="notifTitle" placeholder="e.g. Fee Reminder">
+      </div>
+
+      <div class="notif-form-group">
+        <label>Body (Optional)</label>
+        <textarea id="notifBody" rows="3" placeholder="Extra details..."></textarea>
+      </div>
+
+      <div class="notif-modal-actions">
+        <button class="notif-cancel-btn" onclick="closeNotifModal()">Cancel</button>
+        <button class="notif-save-btn" onclick="saveNotification()">✅ Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Admin Modal -->
+  <div class="modal" id="createModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>➕ Create New Admin</h2>
+        <button class="modal-close" onclick="closeModal('createModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="createForm">
+          <div class="form-group">
+            <label class="form-label">Username <span style="color:red;">*</span></label>
+            <input type="text" class="form-control" id="createUsername" required>
+            <small style="color:#666;font-size:12px;">Unique username for login</small>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Name <span style="color:red;">*</span></label>
+            <input type="text" class="form-control" id="createFullName" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email <span style="color:red;">*</span></label>
+            <input type="email" class="form-control" id="createEmail" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password <span style="color:red;">*</span></label>
+            <input type="text" class="form-control" id="createPassword" required>
+            <small style="color:#666;font-size:12px;">Plain text password</small>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role <span style="color:red;">*</span></label>
+            <select class="form-control" id="createRole" required>
+              <option value="teacher">👨‍🏫 Teacher</option>
+              <option value="committee">🏛️ Committee</option>
+              <option value="super_admin">👑 Super Admin</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('createModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">➕ Create Admin</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Admin Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>✏️ Edit Administrator</h2>
+        <button class="modal-close" onclick="closeModal('editModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editForm">
+          <input type="hidden" id="editId">
+          <div class="form-group">
+            <label class="form-label">Username <span style="color:red;">*</span></label>
+            <input type="text" class="form-control" id="editUsername" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Name <span style="color:red;">*</span></label>
+            <input type="text" class="form-control" id="editFullName" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email <span style="color:red;">*</span></label>
+            <input type="email" class="form-control" id="editEmail" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role <span style="color:red;">*</span></label>
+            <select class="form-control" id="editRole" required>
+              <option value="teacher">👨‍🏫 Teacher</option>
+              <option value="committee">🏛️ Committee</option>
+              <option value="super_admin">👑 Super Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status <span style="color:red;">*</span></label>
+            <select class="form-control" id="editStatus" required>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Password Modal -->
+  <div class="modal" id="passwordModal">
+    <div class="modal-content" style="max-width:500px;">
+      <div class="modal-header">
+        <h2>🔒 Reset Password</h2>
+        <button class="modal-close" onclick="closeModal('passwordModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="passwordForm">
+          <input type="hidden" id="passwordAdminId">
+          <p style="margin-bottom:20px;color:#666;">
+            Reset password for: <strong id="passwordAdminName"></strong>
+          </p>
+          <div class="form-group">
+            <label class="form-label">New Password <span style="color:red;">*</span></label>
+            <input type="text" class="form-control" id="newPassword" required>
+            <small style="color:#666;font-size:12px;">Plain text password</small>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('passwordModal')">Cancel</button>
+            <button type="submit" class="btn btn-danger">🔒 Reset Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin-utils.js"></script>
+  <script>
+    let currentAdmin = null;
+
+    // ══════════════════════════════════════
+    // NOTIFICATIONS FUNCTIONS
+    // ══════════════════════════════════════
+
+    async function loadNotifications() {
+      try {
+        const result = await AdminUtils.apiCall('/api/notifications/all');
+        if (!result.success) return;
+
+        const bell    = result.data.filter(n => n.type === 'bell');
+        const message = result.data.filter(n => n.type === 'message');
+
+        renderNotifList('bellList',    bell);
+        renderNotifList('messageList', message);
+
+        document.getElementById('totalNotifCount').textContent =
+          result.data.filter(n => n.is_active).length + ' active';
+
+      } catch (err) {
+        console.error('Load notifications error:', err);
+      }
+    }
+
+    function renderNotifList(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!items.length) {
+        el.innerHTML = '<div class="notif-empty">Koi notification nahi hai</div>';
+        return;
+      }
+      el.innerHTML = items.map(n => `
+        <div class="notif-item ${n.is_active ? '' : 'inactive'}" id="notif-item-${n.id}">
+          <div class="notif-item-info">
+            <div class="notif-item-title">${n.title}</div>
+            ${n.body ? `<div class="notif-item-body">${n.body}</div>` : ''}
+          </div>
+          <div class="notif-item-actions">
+            <button
+              class="notif-toggle-btn ${n.is_active ? 'active-btn' : 'inactive-btn'}"
+              onclick="toggleNotification(${n.id})"
+              title="${n.is_active ? 'Deactivate' : 'Activate'}"
+            >
+              ${n.is_active ? '✅ Active' : '⏸ Inactive'}
+            </button>
+            <button
+              class="notif-delete-btn"
+              onclick="deleteNotification(${n.id})"
+              title="Delete"
+            >🗑</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openNotifModal(type) {
+      document.getElementById('notifType').value  = type;
+      document.getElementById('notifTitle').value = '';
+      document.getElementById('notifBody').value  = '';
+      document.getElementById('notifModalTitle').textContent =
+        type === 'bell' ? '🔔 Add Bell Notification' : '✉️ Add Message Notification';
+      document.getElementById('notifModal').classList.add('active');
+    }
+
+    function closeNotifModal() {
+      document.getElementById('notifModal').classList.remove('active');
+    }
+
+    async function saveNotification() {
+      const type  = document.getElementById('notifType').value;
+      const title = document.getElementById('notifTitle').value.trim();
+      const body  = document.getElementById('notifBody').value.trim();
+
+      if (!title) {
+        AdminUtils.showAlert('Title required hai!', 'error');
+        return;
+      }
+
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall('/api/notifications', 'POST', { type, title, body });
+        AdminUtils.hideLoading();
+
+        if (result.success) {
+          AdminUtils.showAlert('Notification add ho gayi! ✅', 'success');
+          closeNotifModal();
+          loadNotifications();
+        }
+      } catch (err) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to add notification', 'error');
+      }
+    }
+
+    async function toggleNotification(id) {
+      try {
+        const result = await AdminUtils.apiCall(`/api/notifications/${id}/toggle`, 'POST');
+        if (result.success) {
+          AdminUtils.showAlert(result.message, 'success');
+          loadNotifications();
+        }
+      } catch (err) {
+        AdminUtils.showAlert('Toggle failed', 'error');
+      }
+    }
+
+    async function deleteNotification(id) {
+      const confirmed = await AdminUtils.confirm(
+        'Kya aap ye notification delete karna chahte hain?',
+        'Delete Notification'
+      );
+      if (!confirmed) return;
+
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall(`/api/notifications/${id}`, 'DELETE');
+        AdminUtils.hideLoading();
+        if (result.success) {
+          AdminUtils.showAlert('Notification delete ho gayi!', 'success');
+          loadNotifications();
+        }
+      } catch (err) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Delete failed', 'error');
+      }
+    }
+
+    // Close notif modal on outside click
+    document.getElementById('notifModal').addEventListener('click', function(e) {
+      if (e.target === this) closeNotifModal();
+    });
+
+    // ══════════════════════════════════════
+    // ADMIN MANAGEMENT FUNCTIONS
+    // ══════════════════════════════════════
+
+    function getRoleBadge(role) {
+      if (role === 'super_admin') return { class: 'approved', label: '👑 Super Admin' };
+      if (role === 'committee')   return { class: 'new',      label: '🏛️ Committee' };
+      return { class: 'pending', label: '👨‍🏫 Teacher' };
+    }
+
+    async function loadAdmins() {
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall('/api/admin');
+        if (result.success) {
+          displayAdmins(result.data);
+          updateStats(result.data);
+        }
+        AdminUtils.hideLoading();
+      } catch (error) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to load admins', 'error');
+      }
+    }
+
+    function updateStats(admins) {
+      document.getElementById('totalAdmins').textContent  = admins.length;
+      document.getElementById('activeAdmins').textContent = admins.filter(a => a.status === 'active').length;
+      document.getElementById('superAdmins').textContent  = admins.filter(a => a.role === 'super_admin').length;
+    }
+
+    function displayAdmins(admins) {
+      const tbody = document.getElementById('adminsTableBody');
+      if (!admins.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:40px;color:#999;">No administrators found</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = admins.map(admin => {
+        const roleBadge = getRoleBadge(admin.role);
+        return `
+          <tr>
+            <td><strong>${admin.id}</strong></td>
+            <td>
+              ${admin.username}
+              ${admin.id === currentAdmin.id ? '<span style="color:var(--primary-green);font-weight:600;"> (You)</span>' : ''}
+            </td>
+            <td>${admin.full_name}</td>
+            <td>${admin.email}</td>
+            <td><span class="status-badge ${roleBadge.class}">${roleBadge.label}</span></td>
+            <td><span class="status-badge ${admin.status === 'active' ? 'approved' : 'rejected'}">${admin.status}</span></td>
+            <td>${admin.last_login ? AdminUtils.formatDateTime(admin.last_login) : 'Never'}</td>
+            <td>${AdminUtils.formatDate(admin.created_at)}</td>
+            <td>
+              <div class="action-buttons">
+                <button class="btn-icon edit" onclick="editAdmin(${admin.id})" title="Edit">✏️</button>
+                <button class="btn-icon" style="border-color:var(--warning);color:var(--warning);"
+                  onclick="resetPassword(${admin.id}, '${admin.full_name}')" title="Reset Password">🔒</button>
+                ${admin.id !== currentAdmin.id ? `
+                  <button class="btn-icon delete" onclick="deleteAdmin(${admin.id}, '${admin.username}')" title="Delete">🗑️</button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openCreateModal() {
+      document.getElementById('createForm').reset();
+      document.getElementById('createModal').classList.add('active');
+    }
+
+    document.getElementById('createForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        AdminUtils.showLoading();
+        const data = {
+          username: document.getElementById('createUsername').value,
+          fullName: document.getElementById('createFullName').value,
+          email:    document.getElementById('createEmail').value,
+          password: document.getElementById('createPassword').value,
+          role:     document.getElementById('createRole').value
+        };
+        const result = await AdminUtils.apiCall('/api/admin', 'POST', data);
+        if (result.success) {
+          AdminUtils.showAlert('Admin created successfully!', 'success');
+          closeModal('createModal');
+          loadAdmins();
+        }
+        AdminUtils.hideLoading();
+      } catch (error) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert(error.message || 'Failed to create admin', 'error');
+      }
+    });
+
+    async function editAdmin(id) {
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall(`/api/admin/${id}`);
+        if (result.success) {
+          const admin = result.data;
+          document.getElementById('editId').value       = admin.id;
+          document.getElementById('editUsername').value = admin.username;
+          document.getElementById('editFullName').value = admin.full_name;
+          document.getElementById('editEmail').value    = admin.email;
+          document.getElementById('editRole').value     = admin.role;
+          document.getElementById('editStatus').value   = admin.status;
+          document.getElementById('editModal').classList.add('active');
+        }
+        AdminUtils.hideLoading();
+      } catch (error) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to load admin', 'error');
+      }
+    }
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        AdminUtils.showLoading();
+        const id   = document.getElementById('editId').value;
+        const data = {
+          username: document.getElementById('editUsername').value,
+          fullName: document.getElementById('editFullName').value,
+          email:    document.getElementById('editEmail').value,
+          role:     document.getElementById('editRole').value,
+          status:   document.getElementById('editStatus').value
+        };
+        const result = await AdminUtils.apiCall(`/api/admin/${id}`, 'PUT', data);
+        if (result.success) {
+          AdminUtils.showAlert('Admin updated successfully!', 'success');
+          closeModal('editModal');
+          loadAdmins();
+        }
+        AdminUtils.hideLoading();
+      } catch (error) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert(error.message || 'Failed to update admin', 'error');
+      }
+    });
+
+    function resetPassword(id, name) {
+      document.getElementById('passwordAdminId').value    = id;
+      document.getElementById('passwordAdminName').textContent = name;
+      document.getElementById('newPassword').value        = '';
+      document.getElementById('passwordModal').classList.add('active');
+    }
+
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        AdminUtils.showLoading();
+        const id          = document.getElementById('passwordAdminId').value;
+        const newPassword = document.getElementById('newPassword').value;
+        const result = await AdminUtils.apiCall(`/api/admin/${id}/reset-password`, 'POST', { newPassword });
+        if (result.success) {
+          AdminUtils.showAlert('Password reset successfully!', 'success');
+          closeModal('passwordModal');
+        }
+        AdminUtils.hideLoading();
+      } catch (error) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to reset password', 'error');
+      }
+    });
+
+    async function deleteAdmin(id, username) {
+      const confirmed = await AdminUtils.confirm(
+        `Are you sure you want to delete admin <strong>${username}</strong>?<br><br>This action cannot be undone.`,
+        'Delete Administrator'
+      );
+      if (!confirmed) return;
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall(`/api/admin/${id}`, 'DELETE');
+        if (result.success) {
+          AdminUtils.showAlert('Admin deleted successfully', 'success');
+          loadAdmins();
+        }
+        AdminUtils.hideLoading();
+      } catch (error) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert(error.message || 'Failed to delete admin', 'error');
+      }
+    }
+
+    async function loadLogs() {
+      try {
+        const module = document.getElementById('moduleFilter').value;
+        const params = new URLSearchParams({ module });
+        const result = await AdminUtils.apiCall(`/api/admin/logs/activity?${params}`);
+        if (result.success) displayLogs(result.data);
+      } catch (error) {
+        console.error('Load logs error:', error);
+      }
+    }
+
+    function displayLogs(logs) {
+      const tbody = document.getElementById('logsTableBody');
+      if (!logs.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:40px;color:#999;">No activity logs found</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = logs.map(log => `
+        <tr>
+          <td>${AdminUtils.formatDateTime(log.created_at)}</td>
+          <td>${log.full_name || log.username}</td>
+          <td><span class="status-badge ${getActionClass(log.action)}">${log.action}</span></td>
+          <td>${log.module}</td>
+          <td>${log.description}</td>
+        </tr>
+      `).join('');
+    }
+
+    function getActionClass(action) {
+      const classes = { create: 'new', update: 'pending', delete: 'rejected', approve: 'approved', login: 'approved' };
+      return classes[action] || 'pending';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    document.getElementById('moduleFilter').addEventListener('change', loadLogs);
+
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+    });
+
+    // ══════════════════════════════════════
+    // INIT
+    // ══════════════════════════════════════
+    async function init() {
+      currentAdmin = await AdminUtils.checkAuth();
+      if (!currentAdmin) return;
+
+      if (currentAdmin.role !== 'super_admin') {
+        AdminUtils.showAlert('Access denied. Super admin only.', 'error');
+        setTimeout(() => { window.location.href = '/admin/dashboard'; }, 2000);
+        return;
+      }
+
+      document.getElementById('userName').textContent  = currentAdmin.name;
+      document.getElementById('userRole').textContent  = currentAdmin.role.replace('_', ' ').toUpperCase();
+      document.getElementById('userAvatar').textContent = currentAdmin.name.charAt(0).toUpperCase();
+
+      loadAdmins();
+      loadLogs();
+      loadNotifications();
+    }
+
+    init();
+  </script>
+
+</body>
+</html>

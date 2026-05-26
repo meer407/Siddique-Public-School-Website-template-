@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Siddeeq Public School Admin</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <div class="admin-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+  <img src="/image/logo.webp" alt="Siddeeq Public School">
+</div>
+        <div class="sidebar-title">Admin Panel</div>
+        <div class="sidebar-subtitle">Management System</div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <div class="menu-section">
+          <div class="menu-section-title">Main Menu</div>
+          <a href="/admin/dashboard" class="menu-item active">
+            <span class="menu-item-icon">📊</span>
+            <span class="menu-item-text">Dashboard</span>
+          </a>
+          <a href="/admin/admission" class="menu-item">
+            <span class="menu-item-icon">📝</span>
+            <span class="menu-item-text">Admissions</span>
+            <span class="menu-item-badge" id="admissionBadge">0</span>
+          </a>
+          <a href="/admin/hiring" class="menu-item">
+            <span class="menu-item-icon">💼</span>
+            <span class="menu-item-text">Job Applications</span>
+            <span class="menu-item-badge" id="hiringBadge">0</span>
+          </a>
+          <a href="/admin/alumni" class="menu-item">
+            <span class="menu-item-icon">🎓</span>
+            <span class="menu-item-text">Alumni</span>
+            <span class="menu-item-badge" id="alumniBadge">0</span>
+          </a>
+        </div>
+        
+        <div class="menu-section">
+          <div class="menu-section-title">Administration</div>
+          <a href="/admin/super-admin" class="menu-item" id="superAdminLink">
+            <span class="menu-item-icon">👑</span>
+            <span class="menu-item-text">Super Admin</span>
+          </a>
+        </div>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Loading...</div>
+            <div class="user-role" id="userRole">Admin</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="AdminUtils.logout()">
+          🚪 Logout
+        </button>
+      </div>
+    </aside>
+    
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-toggle">☰</button>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <h1>📊 Dashboard</h1>
+          <div class="breadcrumb">Home / Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-btn" onclick="loadDashboard()">
+            🔄 Refresh
+          </button>
+        </div>
+      </div>
+      
+      <!-- Content Area -->
+      <div class="content-area">
+        
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+          
+          <!-- Admission Stats -->
+          <div class="stat-card" id="statCardTotalAdmissions">
+            <div class="stat-header">
+              <div>
+                <div class="stat-value" id="totalAdmissions">0</div>
+                <div class="stat-label">Total Admissions</div>
+              </div>
+              <div class="stat-icon">📝</div>
+            </div>
+            <div class="stat-details">
+              <div class="stat-change positive" id="admissionChange">
+                ↑ 0 this month
+              </div>
+            </div>
+          </div>
+          
+          <!-- Pending Admissions -->
+          <div class="stat-card" id="statCardPendingAdmissions">
+            <div class="stat-header">
+              <div>
+                <div class="stat-value" id="pendingAdmissions">0</div>
+                <div class="stat-label">Pending Review</div>
+              </div>
+              <div class="stat-icon">⏳</div>
+            </div>
+            <div class="stat-details">
+              <div class="stat-change" id="pendingChange">
+                Awaiting action
+              </div>
+            </div>
+          </div>
+          
+          <!-- Job Applications -->
+          <div class="stat-card" id="statCardTotalApplications">
+            <div class="stat-header">
+              <div>
+                <div class="stat-value" id="totalApplications">0</div>
+                <div class="stat-label">Job Applications</div>
+              </div>
+              <div class="stat-icon">💼</div>
+            </div>
+            <div class="stat-details">
+              <div class="stat-change positive" id="applicationChange">
+                ↑ 0 this month
+              </div>
+            </div>
+          </div>
+          
+          <!-- New Applications -->
+          <div class="stat-card" id="statCardNewApplications">
+            <div class="stat-header">
+              <div>
+                <div class="stat-value" id="newApplications">0</div>
+                <div class="stat-label">New Applications</div>
+              </div>
+              <div class="stat-icon">🆕</div>
+            </div>
+            <div class="stat-details">
+              <div class="stat-change" id="newChange">
+                To be reviewed
+              </div>
+            </div>
+          </div>
+          
+          <!-- Alumni -->
+          <div class="stat-card" id="statCardTotalAlumni">
+            <div class="stat-header">
+              <div>
+                <div class="stat-value" id="totalAlumni">0</div>
+                <div class="stat-label">Alumni Registered</div>
+              </div>
+              <div class="stat-icon">🎓</div>
+            </div>
+            <div class="stat-details">
+              <div class="stat-change positive" id="alumniChange">
+                ↑ 0 approved
+              </div>
+            </div>
+          </div>
+          
+          <!-- Pending Alumni -->
+          <div class="stat-card" id="statCardPendingAlumni">
+            <div class="stat-header">
+              <div>
+                <div class="stat-value" id="pendingAlumni">0</div>
+                <div class="stat-label">Pending Approval</div>
+              </div>
+              <div class="stat-icon">✋</div>
+            </div>
+            <div class="stat-details">
+              <div class="stat-change" id="alumniPendingChange">
+                Awaiting review
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="table-container">
+          <div class="table-header">
+            <div class="table-title">📋 Recent Activity</div>
+          </div>
+          
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Admin</th>
+                <th>Action</th>
+                <th>Module</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="recentActivityBody">
+              <tr>
+                <td colspan="5" style="text-align: center; padding: 40px;">
+                  <div class="spinner"></div>
+                  <div style="margin-top: 10px;">Loading activity...</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="stats-grid">
+          <div class="table-container">
+            <div class="table-header">
+              <div class="table-title">⚡ Quick Actions</div>
+            </div>
+            <div style="padding: 20px;">
+              <div style="display: grid; gap: 15px;" id="quickActionsContainer">
+                <!-- JS se fill hoga role ke mutabiq -->
+              </div>
+            </div>
+          </div>
+          
+          <div class="table-container">
+            <div class="table-header">
+              <div class="table-title">📊 Export Reports</div>
+            </div>
+            <div style="padding: 20px;">
+              <div style="display: grid; gap: 15px;" id="exportReportsContainer">
+                <!-- JS se fill hoga role ke mutabiq -->
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/admin-utils.js"></script>
+  <script>
+    let currentAdmin = null;
+
+    // ✅ Role ke mutabiq Stats, Quick Actions, Export Reports filter karo
+    function applyRoleFilter(role) {
+
+      // ── Stats Cards ──────────────────────────────
+      if (role === 'teacher') {
+        // Teacher: sirf admission cards
+        document.getElementById('statCardTotalApplications').style.display = 'none';
+        document.getElementById('statCardNewApplications').style.display   = 'none';
+        document.getElementById('statCardTotalAlumni').style.display       = 'none';
+        document.getElementById('statCardPendingAlumni').style.display     = 'none';
+      } else if (role === 'committee') {
+        // Committee: sirf hiring cards
+        document.getElementById('statCardTotalAdmissions').style.display   = 'none';
+        document.getElementById('statCardPendingAdmissions').style.display = 'none';
+        document.getElementById('statCardTotalAlumni').style.display       = 'none';
+        document.getElementById('statCardPendingAlumni').style.display     = 'none';
+      }
+      // super_admin: sab dikhte hain
+
+      // ── Quick Actions ────────────────────────────
+      let quickHTML = '';
+      if (role === 'teacher' || role === 'super_admin') {
+        quickHTML += `<a href="/admin/admission" class="btn btn-primary" style="text-decoration: none;">📝 View All Admissions</a>`;
+      }
+      if (role === 'committee' || role === 'super_admin') {
+        quickHTML += `<a href="/admin/hiring" class="btn btn-primary" style="text-decoration: none;">💼 Review Job Applications</a>`;
+      }
+      if (role === 'super_admin') {
+        quickHTML += `<a href="/admin/alumni" class="btn btn-primary" style="text-decoration: none;">🎓 Manage Alumni</a>`;
+      }
+      document.getElementById('quickActionsContainer').innerHTML = quickHTML;
+
+      // ── Export Reports ───────────────────────────
+      let exportHTML = '';
+      if (role === 'teacher' || role === 'super_admin') {
+        exportHTML += `<button class="btn btn-secondary" onclick="AdminUtils.exportToExcel('/api/admission/export/excel', 'admissions.xlsx')">📥 Export Admissions</button>`;
+      }
+      if (role === 'committee' || role === 'super_admin') {
+        exportHTML += `<button class="btn btn-secondary" onclick="AdminUtils.exportToExcel('/api/hiring/export/excel', 'applications.xlsx')">📥 Export Job Applications</button>`;
+      }
+      if (role === 'super_admin') {
+        exportHTML += `<button class="btn btn-secondary" onclick="AdminUtils.exportToExcel('/api/alumni/export/excel', 'alumni.xlsx')">📥 Export Alumni</button>`;
+      }
+      document.getElementById('exportReportsContainer').innerHTML = exportHTML;
+    }
+    
+    // Load Dashboard Data
+    async function loadDashboard() {
+      try {
+        AdminUtils.showLoading();
+        
+        // Get dashboard stats
+        const stats = await AdminUtils.apiCall('/api/dashboard/stats');
+        
+        if (stats.success) {
+          updateStats(stats.data);
+        }
+        
+        // IMPORTANT FIX: Load activity separately if not in stats
+        if (!stats.data.recentActivity || stats.data.recentActivity.length === 0) {
+          loadRecentActivity();
+        }
+        
+        AdminUtils.hideLoading();
+      } catch (error) {
+        AdminUtils.hideLoading();
+        console.error('Dashboard error:', error);
+        
+        // Try to load activity even if stats fail
+        loadRecentActivity();
+      }
+    }
+    
+    // ADDED: Separate function to load recent activity
+    async function loadRecentActivity() {
+      try {
+        const response = await AdminUtils.apiCall('/api/dashboard/activity?limit=10');
+        
+        if (response.success && response.data) {
+          displayRecentActivity(response.data);
+        } else {
+          displayRecentActivity([]);
+        }
+      } catch (error) {
+        console.error('Activity loading error:', error);
+        displayRecentActivity([]);
+      }
+    }
+    
+    // Update Statistics
+    function updateStats(data) {
+      // Admission Stats
+      document.getElementById('totalAdmissions').textContent = data.admission.total || 0;
+      document.getElementById('pendingAdmissions').textContent = data.admission.pending || 0;
+      document.getElementById('admissionBadge').textContent = data.admission.pending || 0;
+      
+      // Hiring Stats
+      document.getElementById('totalApplications').textContent = data.hiring.total || 0;
+      document.getElementById('newApplications').textContent = data.hiring.new_apps || 0;
+      document.getElementById('hiringBadge').textContent = data.hiring.new_apps || 0;
+      
+      // Alumni Stats
+      document.getElementById('totalAlumni').textContent = data.alumni.total || 0;
+      document.getElementById('pendingAlumni').textContent = data.alumni.pending_approval || 0;
+      document.getElementById('alumniBadge').textContent = data.alumni.pending_approval || 0;
+      
+      // Recent Activity (if included in stats response)
+      if (data.recentActivity && data.recentActivity.length > 0) {
+        displayRecentActivity(data.recentActivity);
+      }
+    }
+    
+    // Display Recent Activity
+    function displayRecentActivity(activities) {
+      const tbody = document.getElementById('recentActivityBody');
+      
+      if (!activities || activities.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
+              No recent activity found
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      tbody.innerHTML = activities.map(activity => `
+        <tr>
+          <td>${AdminUtils.formatDateTime(activity.created_at)}</td>
+          <td>${activity.admin_full_name || activity.full_name || activity.admin_name || activity.username || 'System'}</td>
+          <td>
+            <span class="status-badge ${getActionClass(activity.action)}">
+              ${activity.action}
+            </span>
+          </td>
+          <td>${activity.module}</td>
+          <td>${activity.description}</td>
+        </tr>
+      `).join('');
+    }
+    
+    function getActionClass(action) {
+      const classes = {
+        'create': 'new',
+        'update': 'pending',
+        'delete': 'rejected',
+        'approve': 'approved',
+        'login': 'approved',
+        'reject': 'rejected'
+      };
+      return classes[action] || 'pending';
+    }
+    
+    // Initialize
+    async function init() {
+      // Check authentication
+      currentAdmin = await AdminUtils.checkAuth();
+      
+      if (!currentAdmin) return;
+      
+      // Update user info
+      document.getElementById('userName').textContent = currentAdmin.name;
+      document.getElementById('userRole').textContent = currentAdmin.role.replace('_', ' ').toUpperCase();
+      document.getElementById('userAvatar').textContent = currentAdmin.name.charAt(0).toUpperCase();
+      
+      // Hide super admin link if not super admin
+      if (currentAdmin.role !== 'super_admin') {
+        document.getElementById('superAdminLink').style.display = 'none';
+      }
+
+      // ✅ Role ke mutabiq cards, actions, exports filter karo
+      applyRoleFilter(currentAdmin.role);
+      
+      // Load dashboard
+      loadDashboard();
+      
+      // Auto refresh every 30 seconds
+      setInterval(loadDashboard, 30000);
+    }
+    
+    // Start
+    init();
+  </script>
+
+</body>
+</html>

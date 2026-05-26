@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Campuses - Siddeeq Public School</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-green: #006838;
+      --accent-green: #00843d;
+      --light-green: #e8f5e9;
+      --dark-green: #004d2b;
+      --gold: #c9a961;
+      --cream: #f8f6f3;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-gray: #4a4a4a;
+      --border-light: #e0e0e0;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+    
+    /* Navigation */
+    .header {
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.6s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 90px;
+    }
+    
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .logo-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    
+    .school-name {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .school-name h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-green);
+      letter-spacing: -0.5px;
+      margin-bottom: 2px;
+    }
+    
+    .school-name p {
+      font-size: 13px;
+      color: var(--text-gray);
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 8px 0;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary-green);
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .nav-links a.active {
+      color: var(--primary-green);
+    }
+    
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 10px;
+    }
+    
+    .menu-toggle span {
+      width: 28px;
+      height: 3px;
+      background: var(--primary-green);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+      background-size: 50px 50px;
+      opacity: 0.3;
+    }
+    
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: var(--white);
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 1;
+      font-weight: 900;
+    }
+    
+    .page-header p {
+      font-size: 20px;
+      color: rgba(255,255,255,0.95);
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Campuses Section */
+    .campuses-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    
+    /* Exchange Contact Box */
+    .exchange-contact {
+      background: linear-gradient(135deg, var(--gold), #d4b879);
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 60px;
+      box-shadow: 0 10px 40px rgba(201, 169, 97, 0.3);
+    }
+    
+    .exchange-contact h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--white);
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.2);
+      padding: 12px 25px;
+      border-radius: 10px;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 16px;
+    }
+    
+    .contact-item svg {
+      width: 20px;
+      height: 20px;
+    }
+    
+    /* Campus Cards */
+    .campus-card {
+      background: var(--white);
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+      margin-bottom: 50px;
+      border: 3px solid var(--light-green);
+    }
+    
+    .campus-header {
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      padding: 35px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .campus-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+      border-radius: 50%;
+    }
+    
+    .campus-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      color: var(--white);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+      font-weight: 900;
+    }
+    
+    .campus-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.9);
+      position: relative;
+      z-index: 1;
+      font-weight: 500;
+    }
+    
+    .campus-body {
+      padding: 40px;
+    }
+    
+    /* Wing Section */
+    .wing-section {
+      margin-bottom: 40px;
+    }
+    
+    .wing-section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .wing-header {
+      background: var(--light-green);
+      padding: 20px 25px;
+      border-radius: 15px;
+      border-left: 5px solid var(--primary-green);
+      margin-bottom: 25px;
+    }
+    
+    .wing-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--primary-green);
+      margin-bottom: 8px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .wing-icon {
+      font-size: 32px;
+    }
+    
+    .wing-classes {
+      font-size: 16px;
+      color: var(--text-gray);
+      font-weight: 600;
+    }
+    
+    .wing-details {
+      display: grid;
+      gap: 20px;
+    }
+    
+    .detail-card {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 15px;
+      border: 2px solid var(--border-light);
+      transition: all 0.3s ease;
+    }
+    
+    .detail-card:hover {
+      border-color: var(--primary-green);
+      box-shadow: 0 5px 20px rgba(0, 104, 56, 0.1);
+      transform: translateY(-3px);
+    }
+    
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    
+    .detail-row:last-child {
+      margin-bottom: 0;
+    }
+    
+    .detail-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    
+    .detail-content {
+      flex: 1;
+    }
+    
+    .detail-label {
+      font-size: 13px;
+      color: var(--text-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    
+    .detail-value {
+      font-size: 16px;
+      color: var(--text-dark);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    
+    .phone-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .phone-badge {
+      background: var(--primary-green);
+      color: var(--white);
+      padding: 6px 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    
+    .admin-section {
+      background: var(--light-green);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+    
+    .admin-section h4 {
+      font-size: 16px;
+      color: var(--primary-green);
+      margin-bottom: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .admin-list {
+      list-style: none;
+    }
+    
+    .admin-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0, 104, 56, 0.1);
+      font-size: 15px;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+    
+    .admin-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .admin-title {
+      color: var(--text-gray);
+      font-size: 13px;
+      display: block;
+      margin-top: 3px;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+      color: var(--white);
+      padding: 80px 0 0;
+      position: relative;
+      overflow: hidden;
+      margin-top: 80px;
+    }
+    
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,0.03)"/></svg>');
+      background-size: 30px 30px;
+    }
+    
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+    
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--white);
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .footer-logo .logo-circle {
+      width: 60px;
+      height: 60px;
+    }
+    
+    .footer-logo h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0;
+    }
+    
+    .footer-desc {
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.7;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .social-links a {
+      width: 42px;
+      height: 42px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .social-links a:hover {
+      background: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(201, 169, 97, 0.4);
+      border-color: var(--gold);
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .footer-links a::before {
+      content: '→';
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: var(--white);
+      padding-left: 10px;
+    }
+    
+    .footer-links a:hover::before {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .footer-contact {
+      list-style: none;
+    }
+    
+    .footer-contact li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    
+    .footer-contact svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      opacity: 0.7;
+    }
+    
+    .footer-contact li:hover svg {
+      opacity: 1;
+      fill: var(--gold);
+    }
+    
+    .footer-dates {
+      list-style: none;
+    }
+    
+    .footer-dates li {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border-left: 3px solid var(--gold);
+      transition: all 0.3s ease;
+    }
+    
+    .footer-dates li:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(5px);
+    }
+    
+    .date-label {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .date-value {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    
+    .footer-divider {
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255,255,255,0.3) 20%, 
+        rgba(255,255,255,0.3) 80%, 
+        transparent
+      );
+      margin: 30px 0;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding: 30px 0;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+    
+    .footer-bottom p {
+      margin-bottom: 15px;
+    }
+    
+    .footer-bottom-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .footer-bottom-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-bottom-links a:hover {
+      color: var(--gold);
+    }
+    
+    .footer-bottom-links span {
+      color: rgba(255, 255, 255, 0.4);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .nav-container {
+        padding: 0 30px;
+      }
+      
+      .campuses-section {
+        padding: 60px 30px;
+      }
+      
+      .contact-info {
+        gap: 20px;
+      }
+      
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+      
+      .footer-content {
+        padding: 0 30px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-container {
+        min-height: 70px;
+        padding: 0 20px;
+      }
+      
+      .logo-circle {
+        width: 55px;
+        height: 55px;
+      }
+      
+      .school-name h1 {
+        font-size: 20px;
+      }
+      
+      .school-name p {
+        font-size: 11px;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--white);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 40px 20px;
+        gap: 25px;
+        transition: left 0.4s ease;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .nav-links a {
+        font-size: 18px;
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 10px;
+        background: var(--light-green);
+        text-align: center;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+      }
+      
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+      
+      .page-header {
+        padding: 50px 20px;
+      }
+      
+      .page-header h1 {
+        font-size: 36px;
+      }
+      
+      .page-header p {
+        font-size: 16px;
+      }
+      
+      .campuses-section {
+        padding: 50px 20px;
+      }
+      
+      .exchange-contact {
+        padding: 25px 20px;
+      }
+      
+      .exchange-contact h3 {
+        font-size: 22px;
+      }
+      
+      .contact-info {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .campus-header {
+        padding: 30px 25px;
+      }
+      
+      .campus-header h2 {
+        font-size: 32px;
+      }
+      
+      .campus-body {
+        padding: 30px 20px;
+      }
+      
+      .wing-header h3 {
+        font-size: 22px;
+      }
+      
+      .detail-card {
+        padding: 20px;
+      }
+      
+      .phone-numbers {
+        flex-direction: column;
+      }
+      
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+      
+      .footer-content {
+        padding: 0 20px;
+      }
+      
+      footer {
+        padding: 60px 0 0;
+      }
+      
+      .footer-bottom-links {
+        font-size: 12px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .logo-section {
+        gap: 12px;
+      }
+      
+      .school-name h1 {
+        font-size: 16px;
+      }
+      
+      .school-name p {
+        font-size: 9px;
+      }
+      
+      .page-header h1 {
+        font-size: 28px;
+      }
+      
+      .campus-header h2 {
+        font-size: 26px;
+      }
+      
+      .footer-logo .logo-circle {
+        width: 50px;
+        height: 50px;
+      }
+      
+      .footer-logo h3 {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav-container">
+      <div class="logo-section">
+        <div class="logo-circle">
+          <img src="image/logo.webp" alt="Siddeeq Public School Logo">
+        </div>
+        <div class="school-name">
+          <h1>SIDDEEQ PUBLIC SCHOOL</h1>
+          <p>Excellence in Education</p>
+        </div>
+      </div>
+      
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="AdmissionPoliciy.html">Admission Policy</a></li>
+        <!-- <li><a href="preparation-kit.html">Preparation Kit</a></li> -->
+        <li><a href="scholarship.html">Scholarships</a></li>
+        <li><a href="campuses.html">Campuses</a></li>
+        <li><a href="FeeStructre.html">Fee Structure</a></li>
+      </ul>
+      
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Our Campuses</h1>
+    <p>Excellence in Education Across Locations</p>
+  </div>
+
+  <!-- Campuses Section -->
+  <section class="campuses-section">
+    
+    <!-- Exchange Contact -->
+    <div class="exchange-contact">
+      <h3>School Exchange</h3>
+      <div class="contact-info">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+          <span>(051) 4841494-8</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>School Office: (051) 4844350</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAWALPINDI CAMPUS -->
+    <div class="campus-card">
+      <div class="campus-header">
+        <h2>🏫 Rawalpindi Campus</h2>
+        <p class="campus-subtitle">Satellite Town</p>
+      </div>
+      
+      <div class="campus-body">
+        
+        <!-- Girls Wing -->
+        <div class="wing-section">
+          <div class="wing-header">
+            <h3>
+              <span class="wing-icon">👧</span>
+              Girls Wing
+            </h3>
+            <p class="wing-classes">Grade 6 to Grade 12</p>
+          </div>
+          
+          <div class="wing-details">
+            <!-- Grades 6-10 -->
+            <div class="detail-card">
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Location (Grade 6-10)</div>
+                  <div class="detail-value">D-15, D-16 6th Road, Satellite Town</div>
+                </div>
+              </div>
+              
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Contact Numbers</div>
+                  <div class="phone-numbers">
+                    <span class="phone-badge">4844351</span>
+                    <span class="phone-badge">4844353</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="admin-section">
+                <h4>Administrative Team</h4>
+                <ul class="admin-list">
+                  <li>
+                    <strong>Syeda Afsheen Zehra (Mrs Hammad)</strong>
+                    <span class="admin-title">Head Mistress</span>
+                  </li>
+                  <li>
+                    <strong>Ms Ambreen Riaz (Mrs Azhar)</strong>
+                    <span class="admin-title">Assistant Head Mistress - Grade 8</span>
+                  </li>
+                  <li>
+                    <strong>Ms Asma Riaz (Mrs Amjad)</strong>
+                    <span class="admin-title">Assistant Head Mistress - Grade 9</span>
+                  </li>
+                  <li>
+                    <strong>Ms Ayesha Rafiq (Mrs Kamran)</strong>
+                    <span class="admin-title">Assistant Head Mistress - Grade 10</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Grades 11-12 -->
+            <div class="detail-card">
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Location (Grade 11-12)</div>
+                  <div class="detail-value">Same Campus (D-15, D-16)</div>
+                </div>
+              </div>
+              
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Contact Number</div>
+                  <div class="phone-numbers">
+                    <span class="phone-badge">4844352</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="admin-section">
+                <h4>Administrative Team</h4>
+                <ul class="admin-list">
+                  <li>
+                    <strong>Dr Wajiha Naz (Mrs Asad)</strong>
+                    <span class="admin-title">Principal</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boys Wing -->
+        <div class="wing-section">
+          <div class="wing-header">
+            <h3>
+              <span class="wing-icon">👦</span>
+              Boys Wing
+            </h3>
+            <p class="wing-classes">Grade 6 to Grade 12</p>
+          </div>
+          
+          <div class="wing-details">
+            <!-- Grade 6 -->
+            <div class="detail-card">
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Location (Grade 6)</div>
+                  <div class="detail-value">D-10, 6th Road, Satellite Town</div>
+                </div>
+              </div>
+              
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Contact Numbers</div>
+                  <div class="phone-numbers">
+                    <span class="phone-badge">4844355</span>
+                    <span class="phone-badge">4419480</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="admin-section">
+                <h4>Administrative Team</h4>
+                <ul class="admin-list">
+                  <li>
+                    <strong>Ms Hifza Pazeer (Mrs Ahmed)</strong>
+                    <span class="admin-title">Assistant Head Mistress - Grade 6</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Grade 7 -->
+            <div class="detail-card">
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Location (Grade 7)</div>
+                  <div class="detail-value">D-718 Off 6th Road, Satellite Town</div>
+                </div>
+              </div>
+              
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Contact Number</div>
+                  <div class="phone-numbers">
+                    <span class="phone-badge">4932161</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="admin-section">
+                <h4>Administrative Team</h4>
+                <ul class="admin-list">
+                  <li>
+                    <strong>Ms Farrah Maqbool (Mrs Gohar)</strong>
+                    <span class="admin-title">Head Mistress</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Grades 8-12 -->
+            <div class="detail-card">
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Location (Grade 8-12)</div>
+                  <div class="detail-value">F-819 5th Road, Satellite Town</div>
+                </div>
+              </div>
+              
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Contact Numbers</div>
+                  <div class="phone-numbers">
+                    <span class="phone-badge">4840283</span>
+                    <span class="phone-badge">4410988</span>
+                    <span class="phone-badge">4840153</span>
+                    <span class="phone-badge">4840284</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="admin-section">
+                <h4>Administrative Team</h4>
+                <ul class="admin-list">
+                  <li>
+                    <strong>Syed Sheharyar Anwar</strong>
+                    <span class="admin-title">Principal</span>
+                  </li>
+                  <li>
+                    <strong>Mr Muhammad Saim Butt</strong>
+                    <span class="admin-title">Assistant Head Master - Grade 8</span>
+                  </li>
+                  <li>
+                    <strong>Mr Gauher Rehman Qureshi</strong>
+                    <span class="admin-title">Assistant Head Master - Grade 9</span>
+                  </li>
+                  <li>
+                    <strong>Syed Saad Ahmad</strong>
+                    <span class="admin-title">Assistant Head Master - Grade 10</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- ISLAMABAD CAMPUS -->
+    <div class="campus-card">
+      <div class="campus-header">
+        <h2>🏫 Islamabad Campus</h2>
+        <p class="campus-subtitle">PWD Housing Society</p>
+      </div>
+      
+      <div class="campus-body">
+        
+        <!-- Girls Wing -->
+        <div class="wing-section">
+          <div class="wing-header">
+            <h3>
+              <span class="wing-icon">👧</span>
+              Girls Wing
+            </h3>
+            <p class="wing-classes">Grade 6 to Grade 12</p>
+          </div>
+          
+          <div class="wing-details">
+            <div class="detail-card">
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Location</div>
+                  <div class="detail-value">'A' 247 – 250 Boulevard of PWD Housing Society</div>
+                </div>
+              </div>
+              
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Contact Numbers</div>
+                  <div class="phone-numbers">
+                    <span class="phone-badge">2712715</span>
+                    <span class="phone-badge">5155600</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="admin-section">
+                <h4>Administrative Team</h4>
+                <ul class="admin-list">
+                  <li>
+                    <strong>Syeda Nurjis Hashmi (Mrs Hasnain)</strong>
+                    <span class="admin-title">Head Mistress</span>
+                  </li>
+                  <li>
+                    <strong>Ms Ariba Irum</strong>
+                    <span class="admin-title">Admin</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boys Wing -->
+        <div class="wing-section">
+          <div class="wing-header">
+            <h3>
+              <span class="wing-icon">👦</span>
+              Boys Wing
+            </h3>
+            <p class="wing-classes">Grade 6 to Grade 12</p>
+          </div>
+          
+          <div class="wing-details">
+            <!-- Grades 6-7 -->
+            <div class="detail-card">
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Location (Grade 6-7)</div>
+                  <div class="detail-value">'D' 22, Boulevard of PWD Housing Society</div>
+                </div>
+              </div>
+              
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Contact Numbers</div>
+                  <div class="phone-numbers">
+                    <span class="phone-badge">2712716</span>
+                    <span class="phone-badge">2712717</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="admin-section">
+                <h4>Administrative Team</h4>
+                <ul class="admin-list">
+                  <li>
+                    <strong>Ms Mussarrat Jahan (Mrs Raza)</strong>
+                    <span class="admin-title">Assistant Head Mistress</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Grades 8-12 -->
+            <div class="detail-card">
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Location (Grade 8-12)</div>
+                  <div class="detail-value">Madina Town, Expressway</div>
+                </div>
+              </div>
+              
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="#006838"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+                <div class="detail-content">
+                  <div class="detail-label">Contact Number</div>
+                  <div class="phone-numbers">
+                    <span class="phone-badge">2246004</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="admin-section">
+                <h4>Administrative Team</h4>
+                <ul class="admin-list">
+                  <li>
+                    <strong>Mr Shahid Hussain</strong>
+                    <span class="admin-title">Head Master</span>
+                  </li>
+                  <li>
+                    <strong>Mr Ehsan-e-Haq</strong>
+                    <span class="admin-title">Admin</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <div class="logo-circle">
+              <img src="image/logo.webp" alt="Logo">
+            </div>
+            <h3>Siddeeq Public School</h3>
+          </div>
+          <p class="footer-desc">Committed to providing world-class education rooted in Islamic values. Nurturing tomorrow's leaders today.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></a>
+          </div>
+        </div>
+
+              <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Documents/SPS-Admission Policy-49 (31 Jan 2026) website.pdf">Admission Policy</a></li>
+            <li><a href="#">Preparation Kit</a></li>
+            <li><a href="Documents/SPS-SCHOLARSHIPS 2026-27 (website).pdf">Scholarships</a></li>
+            <li><a href="Documents/SPS-SCHOLARSHIPS 2026-27 (website).pdf">Fee Structure</a></li>
+            <li><a href="Documents/SPS-Campuses-Contact Avenues (01 Feb 2026) website.pdf">Our Campuses</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Information</h4>
+          <ul class="footer-contact">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-4.198 0-8 3.403-8 7.602 0 4.198 3.469 9.21 8 16.398 4.531-7.188 8-12.2 8-16.398 0-4.199-3.801-7.602-8-7.602zm0 11c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z"/></svg>
+              <span>Main Campus, Islamabad, Pakistan</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/></svg>
+              <span>+92 51 4841494-98</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+              <span>hr@siddeeqeen.edu.pk</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm1 16.057v1.943h-2v-1.943c-1.668-.165-3-1.524-3-3.057h2c0 .552.448 1 1 1h2c.552 0 1-.448 1-1s-.448-1-1-1h-2c-1.657 0-3-1.343-3-3s1.343-3 3-3v-1.943h2v1.943c1.668.165 3 1.524 3 3.057h-2c0-.552-.448-1-1-1h-2c-.552 0-1 .448-1 1s.448 1 1 1h2c1.657 0 3 1.343 3 3s-1.343 3-3 3z"/></svg>
+              <span>www.siddeeqeen.edu.pk</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Important Dates</h4>
+          <ul class="footer-dates">
+            <li>
+              <span class="date-label">Application Start</span>
+              <span class="date-value">January 15, 2026</span>
+            </li>
+            <li>
+              <span class="date-label">Application End</span>
+              <span class="date-value">March 31, 2026</span>
+            </li>
+            <li>
+              <span class="date-label">Entrance Test</span>
+              <span class="date-value">April 15, 2026</span>
+            </li>
+            <li>
+              <span class="date-label">Result Declaration</span>
+              <span class="date-value">April 30, 2026</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Siddeeq Public School. All Rights Reserved | Designed with ❤️ for Excellence in Education</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <span>•</span>
+          <a href="#">Terms & Conditions</a>
+          <span>•</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

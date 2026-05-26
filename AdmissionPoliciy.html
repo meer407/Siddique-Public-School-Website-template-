@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admission Policy - Siddeeq Public School</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-green: #006838;
+      --accent-green: #00843d;
+      --light-green: #e8f5e9;
+      --dark-green: #004d2b;
+      --gold: #c9a961;
+      --cream: #f8f6f3;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-gray: #4a4a4a;
+      --border-light: #e0e0e0;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+    
+    /* Navigation */
+    .header {
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.6s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 90px;
+    }
+    
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .logo-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    
+    .school-name {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .school-name h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-green);
+      letter-spacing: -0.5px;
+      margin-bottom: 2px;
+    }
+    
+    .school-name p {
+      font-size: 13px;
+      color: var(--text-gray);
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 8px 0;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary-green);
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 10px;
+    }
+    
+    .menu-toggle span {
+      width: 28px;
+      height: 3px;
+      background: var(--primary-green);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    
+    /* Hero Section */
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-green) 100%);
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+      background-size: 50px 50px;
+      opacity: 0.3;
+    }
+    
+    .page-hero-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 15px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .page-hero p {
+      font-size: 20px;
+      color: rgba(255,255,255,0.95);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Main Content */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    
+    .policy-section {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 50px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      border-left: 5px solid var(--primary-green);
+    }
+    
+    .policy-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: var(--primary-green);
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid var(--light-green);
+    }
+    
+    .policy-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--accent-green);
+      margin-top: 35px;
+      margin-bottom: 20px;
+    }
+    
+    .policy-section p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-gray);
+      margin-bottom: 20px;
+    }
+    
+    .policy-section ul,
+    .policy-section ol {
+      margin-left: 25px;
+      margin-bottom: 25px;
+    }
+    
+    .policy-section li {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text-gray);
+      margin-bottom: 12px;
+    }
+    
+    .policy-section strong {
+      color: var(--primary-green);
+      font-weight: 700;
+    }
+    
+    .highlight-box {
+      background: var(--light-green);
+      border-left: 4px solid var(--primary-green);
+      padding: 25px;
+      margin: 30px 0;
+      border-radius: 10px;
+    }
+    
+    .highlight-box h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--primary-green);
+      margin-bottom: 15px;
+    }
+    
+    .note-box {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 10px;
+    }
+    
+    .note-box strong {
+      color: #856404;
+    }
+    
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 30px 0;
+    
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+    }
+    
+    table th {
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      color: var(--white);
+      padding: 15px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    
+    table td {
+      padding: 15px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 15px;
+      color: var(--text-gray);
+    }
+    
+    table tr:hover {
+      background: var(--light-green);
+    }
+    
+    /* CTA Button */
+    .cta-section {
+      text-align: center;
+      margin: 60px 0;
+    }
+    
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+      color: var(--white);
+      padding: 22px 50px;
+      border-radius: 50px;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 104, 56, 0.3);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .cta-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(0, 104, 56, 0.4);
+    }
+    
+    .cta-button span {
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+      color: var(--white);
+      padding: 60px 0 30px;
+      text-align: center;
+    }
+    
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    
+    footer p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 10px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .page-hero h1 {
+        font-size: 46px;
+      }
+      
+      .policy-section {
+        padding: 40px 35px;
+      }
+      
+      .policy-section h2 {
+        font-size: 32px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-container {
+        min-height: 70px;
+        padding: 0 20px;
+      }
+      
+      .logo-circle {
+        width: 55px;
+        height: 55px;
+      }
+      
+      .school-name h1 {
+        font-size: 20px;
+      }
+      
+      .school-name p {
+        font-size: 11px;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--white);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 40px 20px;
+        gap: 25px;
+        transition: left 0.4s ease;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .nav-links a {
+        font-size: 18px;
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 10px;
+        background: var(--light-green);
+        text-align: center;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+      }
+      
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+      
+      .page-hero {
+        padding: 60px 0;
+      }
+      
+      .page-hero h1 {
+        font-size: 36px;
+      }
+      
+      .page-hero p {
+        font-size: 16px;
+      }
+      
+      .main-content {
+        padding: 50px 20px;
+      }
+      
+      .policy-section {
+        padding: 30px 25px;
+      }
+      
+      .policy-section h2 {
+        font-size: 28px;
+      }
+      
+      .policy-section h3 {
+        font-size: 22px;
+      }
+      
+      .cta-button {
+        padding: 18px 35px;
+        font-size: 18px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .page-hero h1 {
+        font-size: 28px;
+      }
+      
+      .policy-section h2 {
+        font-size: 24px;
+      }
+      
+      .policy-section h3 {
+        font-size: 20px;
+      }
+      
+      .policy-section p,
+      .policy-section li {
+        font-size: 15px;
+      }
+    }
+        .half {
+            font-size: 1.3em;   /* thora bara */
+            font-weight: 650;   /* clear aur bold */
+        }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav-container">
+      <div class="logo-section">
+        <div class="logo-circle">
+          <img src="image/logo.webp" alt="Siddeeq Public School Logo">
+        </div>
+        <div class="school-name">
+          <h1>SIDDEEQ PUBLIC SCHOOL</h1>
+          <p>Excellence in Education</p>
+        </div>
+      </div>
+      
+      <ul class="nav-links" id="navLinks">
+       <li><a href="index.html">Home</a></li>
+        <li><a href="AdmissionPolicy.html" class="active">Admission Policy</a></li>
+        <!-- <li><a href="preparation-kit.html">Preparation Kit</a></li> -->
+        <li><a href="scholarship.html">Scholarships</a></li>
+        <li><a href="campuses.html">Campuses</a></li>
+        <li><a href="FeeStructre.html">Fee Structure</a></li>
+      </ul>
+      
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <h1>Admission Policy</h1>
+      <p>Academic Session 2026-27</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Eligibility Criteria Section -->
+    <section class="policy-section">
+      <h2>Eligibility Criteria</h2>
+      
+      <h3>Age Requirement</h3>
+      <p>Candidates seeking admission must meet the following age criteria as of <strong>31st March 2026</strong>:</p>
+      
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Minimum Age</th>
+              <th>Maximum Age</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Grade 6</td>
+              <td>10<span class="half"> ½ </span> years</td>
+              <td>12<span class="half"> ½ </span> years</td>
+            </tr>
+            <tr>
+              <td>Grade 7</td>
+              <td>11<span class="half"> ½ </span> years</td>
+              <td>13<span class="half"> ½ </span> years</td>
+            </tr>
+            <tr>
+              <td>Grade 8</td>
+              <td>12<span class="half"> ½ </span> years</td>
+              <td>14<span class="half"> ½ </span> years</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Academic Requirements</h3>
+      <ul>
+        <li>Candidates must have completed the previous grade from a recognized educational institution</li>
+        <li>Minimum 60% marks in the final examination of the previous class</li>
+        <li>Good conduct certificate from the previous school</li>
+        <li>No outstanding disciplinary issues in previous academic records</li>
+      </ul>
+
+      <div class="note-box">
+        <p><strong>Note:</strong> Age relaxation of up to 6 months may be considered in exceptional cases, subject to approval by the Principal.</p>
+      </div>
+    </section>
+
+    <!-- Admission Process Section -->
+    <section class="policy-section">
+      <h2>Admission Process</h2>
+      
+      <h3>Step 1: Application Submission</h3>
+      <ul>
+        <li>Download the admission form from the school website or obtain it from the school office</li>
+        <li>Fill the form completely with accurate information</li>
+        <li>Attach all required documents (listed below)</li>
+        <!-- <li>Submit the form along with the application fee of <strong>Rs. 1,000/-</strong> (non-refundable)</li> -->
+        <li>Application deadline: <strong>31st March 2026</strong></li>
+      </ul>
+
+      <h3>Step 2: Entrance Test</h3>
+      <p>All applicants must appear in the entrance test which will be conducted on:</p>
+      <div class="highlight-box">
+        <h4>Test Date: 15th April 2026</h4>
+        <p><strong>Test Subjects:</strong></p>
+        <ul>
+          <li><strong>Grade 6:</strong> English, Mathematics</li>
+          <li><strong>Grade 7:</strong> English, Mathematics, Science</li>
+          <li><strong>Grade 8:</strong> English, Mathematics, Science</li>
+        </ul>
+        <p><strong>Test Duration:</strong> 2 hours</p>
+        <p><strong>Total Marks:</strong> 100</p>
+      </div>
+
+      <h3>Step 3: Interview (if required)</h3>
+      <p>Shortlisted candidates may be called for an interview with the Principal or admissions committee. Parents/guardians are required to accompany the candidate.</p>
+
+      <h3>Step 4: Result Declaration</h3>
+      <p>Results will be announced on <strong>30th April 2026</strong> and will be available on:</p>
+      <ul>
+        <li>School website</li>
+        <li>School notice board</li>
+        <li>Email to registered candidates</li>
+      </ul>
+
+      <h3>Step 5: Fee Payment & Admission Confirmation</h3>
+      <p>Selected candidates must complete the admission by:</p>
+      <ul>
+        <li>Paying the admission fee within 7 days of result declaration</li>
+        <li>Submitting all original documents for verification</li>
+        <li>Completing medical examination (if required)</li>
+      </ul>
+
+      <div class="note-box">
+        <p><strong>Important:</strong> Failure to complete admission formalities within the specified time will result in the seat being offered to the next candidate on the waiting list.</p>
+      </div>
+    </section>
+
+    <!-- Required Documents Section -->
+    <section class="policy-section">
+      <h2>Required Documents</h2>
+      
+      <p>The following documents must be submitted along with the admission form:</p>
+      
+      <ol>
+        <li><strong>Birth Certificate</strong> - Original and one photocopy (attested by a Gazetted Officer)</li>
+        <li><strong>Previous School Report Card</strong> - Last two years' academic records</li>
+        <li><strong>Transfer Certificate</strong> - From the previous school (original)</li>
+        <li><strong>Character Certificate</strong> - From the previous school</li>
+        <li><strong>CNIC Copies</strong> - Both parents/guardians (attested)</li>
+        <li><strong>Passport Size Photographs</strong> - 4 recent photographs of the student</li>
+        <li><strong>Medical Certificate</strong> - Issued by a registered medical practitioner</li>
+        <li><strong>Domicile Certificate</strong> - Original and one photocopy</li>
+        <li><strong>Family Registration Certificate (FRC)</strong> - Copy (if applicable)</li>
+      </ol>
+
+      <div class="highlight-box">
+        <h4>For Foreign Students</h4>
+        <p>Additional documents required:</p>
+        <ul>
+          <li>Valid passport and visa documents</li>
+          <li>Academic records duly attested by the relevant embassy</li>
+          <li>Proof of legal guardianship (if applicable)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Important Rules Section -->
+    <section class="policy-section">
+      <h2>Important Rules & Regulations</h2>
+      
+      <h3>General Rules</h3>
+      <ul>
+        <li>Admission is purely based on merit and performance in the entrance test</li>
+        <li>The school reserves the right to reject any application without assigning any reason</li>
+        <li>Incomplete applications or applications received after the deadline will not be entertained</li>
+        <li>Once paid, the application fee is non-refundable under any circumstances</li>
+        <li>Submission of false information or forged documents will lead to immediate cancellation of admission</li>
+      </ul>
+
+      <h3>Sibling Policy</h3>
+      <p>While siblings of current students are given preference, they must still meet the minimum eligibility criteria and pass the entrance test. A relaxation of 5% in the qualifying marks may be granted.</p>
+
+      <h3>Scholarship Students</h3>
+      <p>Students applying for scholarships must:</p>
+      <ul>
+        <li>Submit scholarship application form separately</li>
+        <li>Provide income certificate of parents/guardians</li>
+        <li>Score a minimum of 85% in the entrance test</li>
+        <li>Meet all other admission requirements</li>
+      </ul>
+
+      <h3>Transfer Students</h3>
+      <ul>
+        <li>Students from other schools must provide a No Objection Certificate (NOC) from their previous school</li>
+        <li>All transfer certificates must be submitted within 15 days of admission</li>
+        <li>Academic records will be verified with the previous institution</li>
+      </ul>
+
+      <h3>Special Cases</h3>
+      <p>For the following cases, special consideration may be given:</p>
+      <ul>
+        <li>Children of armed forces personnel</li>
+        <li>Children of school faculty members</li>
+        <li>Students with exceptional achievements in academics, sports, or co-curricular activities</li>
+      </ul>
+
+      <div class="note-box">
+        <p><strong>Disclaimer:</strong> The school management reserves the right to modify these admission policies as deemed necessary. Any changes will be communicated through the official school website and notice board.</p>
+      </div>
+    </section>
+
+    <!-- Withdrawal & Refund Section -->
+    <section class="policy-section">
+      <h2>Withdrawal & Refund Policy</h2>
+      
+      <h3>Withdrawal Before Session Starts</h3>
+      <p>If a student withdraws before the commencement of the academic session:</p>
+      <ul>
+        <li>Admission fee: 50% refundable</li>
+        <li>Security deposit: 100% refundable</li>
+        <li>Tuition fee: 100% refundable (if paid)</li>
+      </ul>
+
+      <h3>Withdrawal After Session Starts</h3>
+      <ul>
+        <li>Within first month: 25% of annual tuition fee will be charged</li>
+        <li>After first month: No refund of tuition fee</li>
+        <li>Security deposit: Refundable after clearance of all dues</li>
+        <li>One month's notice required for withdrawal</li>
+      </ul>
+
+      <h3>Refund Process</h3>
+      <p>All refunds will be processed within 30 working days from the date of submission of withdrawal application. Refunds will be made through bank transfer or cheque as per the payment method used during admission.</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="policy-section">
+      <h2>Contact Information</h2>
+      
+      <p>For any queries regarding admissions, please contact:</p>
+      
+      <div class="highlight-box">
+        <h4>Admissions Office</h4>
+        <p><strong>Phone:</strong> +92 51 4841494-98</p>
+        <p><strong>Email:</strong> admissions@siddeeqeen.edu.pk</p>
+        <p><strong>Office Hours:</strong> Monday to Friday, 8:00 AM - 3:00 PM</p>
+        <p><strong>Saturday:</strong> 9:00 AM - 1:00 PM (During admission season only)</p>
+      </div>
+
+      <p>You can also visit our campus at:</p>
+      <p><strong>Main Campus:</strong> Siddeeq Public School, Islamabad, Pakistan</p>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <a href="Form.html" class="cta-button">
+        <span>Apply Now</span>
+        <span>→</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2026 Siddeeq Public School. All Rights Reserved</p>
+      <p>Designed with ❤️ for Excellence in Education</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Smooth scroll to sections
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

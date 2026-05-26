@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Portal - Siddeeq Public School</title>
+    <link rel="icon" type="image/webp" href="/image/logo.webp">
+    <link rel="shortcut icon" href="/image/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+        --primary-green: #006838;
+        --accent-green: #00843d;
+        --light-green: #e8f5e9;
+        --dark-green: #004d2b;
+        --gold: #c9a961;
+        --cream: #f8f6f3;
+        --white: #ffffff;
+        --text-dark: #1a1a1a;
+        --text-gray: #4a4a4a;
+        --border-light: #e0e0e0;
+        }
+        
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        }
+        
+        body {
+        font-family: 'Raleway', sans-serif;
+        color: var(--text-dark);
+        background: var(--cream);
+        overflow-x: hidden;
+        }
+        
+        /* Main Header */
+        .main-header {
+        background: var(--white);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        }
+        
+        .header-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 90px;
+        }
+        
+        .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        }
+        
+        .logo-circle {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: transparent;
+        }
+        
+        .logo-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        }
+        
+        .school-name h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--primary-green);
+        margin-bottom: 2px;
+        }
+        
+        .school-name p {
+        font-size: 13px;
+        color: var(--text-gray);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        }
+        
+        /* Alumni Navigation */
+        .alumni-nav {
+        background: var(--light-green);
+        border-bottom: 1px solid var(--border-light);
+        }
+        
+        .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 60px;
+        }
+        
+        .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 5px;
+        align-items: center;
+        }
+        
+        .nav-menu a {
+        display: block;
+        padding: 12px 24px;
+        color: var(--text-gray);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        }
+        
+        .nav-menu a:hover,
+        .nav-menu a.active {
+        background: var(--white);
+        color: var(--primary-green);
+        }
+        
+        .nav-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        }
+        
+        .search-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        }
+        
+        .search-icon:hover {
+        background: var(--white);
+        }
+        
+        .btn-signin {
+        padding: 10px 24px;
+        border: 2px solid var(--primary-green);
+        background: var(--white);
+        color: var(--primary-green);
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 14px;
+        }
+        
+        .btn-signin:hover {
+        background: var(--primary-green);
+        color: var(--white);
+        }
+        
+        .btn-register {
+        padding: 10px 24px;
+        background: var(--primary-green);
+        color: var(--white);
+        border: 2px solid var(--primary-green);
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 14px;
+        }
+        
+        .btn-register:hover {
+        background: var(--dark-green);
+        border-color: var(--dark-green);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,104,56,0.3);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+        background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+        padding: 80px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        }
+        
+        .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+        background-size: 50px 50px;
+        opacity: 0.3;
+        }
+        
+        .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+        }
+        
+        .hero-content h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 56px;
+        font-weight: 900;
+        color: var(--white);
+        margin-bottom: 20px;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .hero-content p {
+        font-size: 20px;
+        color: rgba(255,255,255,0.95);
+        line-height: 1.6;
+        }
+        
+        /* Registration Form Modal */
+        .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        z-index: 2000;
+        overflow-y: auto;
+        padding: 40px 20px;
+        }
+        
+        .modal.active {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+        }
+        
+        .modal-content {
+        background: var(--white);
+        border-radius: 25px;
+        max-width: 1000px;
+        width: 100%;
+        margin: auto;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        }
+        
+        .modal-header {
+        background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+        padding: 40px;
+        border-radius: 25px 25px 0 0;
+        text-align: center;
+        position: relative;
+        }
+        
+        .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.2);
+        border: none;
+        border-radius: 50%;
+        color: var(--white);
+        font-size: 24px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+        background: rgba(255,255,255,0.3);
+        transform: rotate(90deg);
+        }
+        
+        .modal-header h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 36px;
+        color: var(--white);
+        margin-bottom: 10px;
+        }
+        
+        .modal-header p {
+        color: rgba(255,255,255,0.9);
+        font-size: 16px;
+        }
+        
+        .modal-body {
+        padding: 50px 50px 40px;
+        max-height: calc(100vh - 300px);
+        overflow-y: auto;
+        }
+        
+        /* Form Styles */
+        .form-section {
+        margin-bottom: 40px;
+        }
+        
+        .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        color: var(--primary-green);
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid var(--light-green);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        }
+        
+        .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        }
+        
+        .form-group {
+        display: flex;
+        flex-direction: column;
+        }
+        
+        .form-group.full {
+        grid-column: 1/3;
+        }
+        
+        .form-group label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        }
+        
+        .required {
+        color: #dc2626;
+        font-size: 16px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+        padding: 14px 16px;
+        border: 2px solid var(--border-light);
+        border-radius: 10px;
+        font-size: 15px;
+        font-family: 'Raleway', sans-serif;
+        transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary-green);
+        box-shadow: 0 0 0 3px rgba(0,104,56,0.1);
+        }
+        
+        .form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+        }
+        
+        /* Photo Upload */
+        .photo-upload {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        padding: 25px;
+        background: var(--light-green);
+        border-radius: 15px;
+        border: 2px dashed var(--primary-green);
+        }
+        
+        .photo-preview {
+        width: 150px;
+        height: 150px;
+        border-radius: 15px;
+        background: var(--white);
+        border: 3px solid var(--primary-green);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        }
+        
+        .photo-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        }
+        
+        .photo-placeholder {
+        font-size: 60px;
+        color: var(--primary-green);
+        opacity: 0.3;
+        }
+        
+        .photo-upload-info {
+        flex: 1;
+        }
+        
+        .photo-upload-info h4 {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        color: var(--primary-green);
+        margin-bottom: 10px;
+        }
+        
+        .photo-upload-info p {
+        font-size: 13px;
+        color: var(--text-gray);
+        margin-bottom: 15px;
+        }
+        
+        .upload-btn {
+        padding: 12px 30px;
+        background: var(--primary-green);
+        color: var(--white);
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 14px;
+        }
+        
+        .upload-btn:hover {
+        background: var(--dark-green);
+        transform: translateY(-2px);
+        }
+        
+        input[type="file"] {
+        display: none;
+        }
+        
+        /* Social Links */
+        .social-links-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        }
+        
+        .social-input {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        }
+        
+        .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+        }
+        
+        .social-icon.facebook {
+        background: #1877f2;
+        color: white;
+        }
+        
+        .social-icon.linkedin {
+        background: #0077b5;
+        color: white;
+        }
+        
+        .social-icon.twitter {
+        background: #1da1f2;
+        color: white;
+        }
+        
+        .social-icon.instagram {
+        background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        color: white;
+        }
+        
+        /* Form Actions */
+        .form-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid var(--border-light);
+        }
+        
+        .btn {
+        padding: 16px 50px;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Raleway', sans-serif;
+        }
+        
+        .btn-primary {
+        background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+        color: var(--white);
+        box-shadow: 0 8px 20px rgba(0,104,56,0.3);
+        }
+        
+        .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0,104,56,0.4);
+        }
+        
+        .btn-secondary {
+        background: var(--white);
+        color: var(--primary-green);
+        border: 2px solid var(--primary-green);
+        }
+        
+        .btn-secondary:hover {
+        background: var(--light-green);
+        }
+        
+        /* Notable Alumni Section */
+        .notable-alumni-section {
+        background: var(--white);
+        padding: 80px 40px;
+        }
+        
+        .notable-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        }
+        
+        .notable-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 48px;
+        color: var(--primary-green);
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: 900;
+        }
+        
+        .notable-subtitle {
+        text-align: center;
+        font-size: 18px;
+        color: var(--text-gray);
+        margin-bottom: 60px;
+        }
+        
+        .alumni-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 35px;
+        }
+        
+        .alumni-card {
+        background: var(--cream);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        transition: all 0.4s ease;
+        cursor: pointer;
+        }
+        
+        .alumni-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+        
+        .alumni-photo {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+        }
+        
+        .alumni-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+        }
+        
+        .alumni-card:hover .alumni-photo img {
+        transform: scale(1.1);
+        }
+        
+        .alumni-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--primary-green);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .alumni-details {
+        padding: 30px;
+        }
+        
+        .alumni-details h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        color: var(--primary-green);
+        margin-bottom: 8px;
+        font-weight: 700;
+        }
+        
+        .alumni-position {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 5px;
+        }
+        
+        .alumni-company {
+        font-size: 14px;
+        color: var(--gold);
+        margin-bottom: 15px;
+        font-weight: 500;
+        }
+        
+        .alumni-bio {
+        font-size: 14px;
+        color: var(--text-gray);
+        line-height: 1.7;
+        margin-bottom: 20px;
+        }
+        
+        .see-more-btn {
+        background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+        color: var(--white);
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        }
+        
+        .see-more-btn:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 20px rgba(0,104,56,0.3);
+        }
+        
+        .alumni-detail-content {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 40px;
+        margin-bottom: 30px;
+        }
+        
+        .detail-photo {
+        width: 300px;
+        height: 380px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .detail-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        }
+        
+        .detail-info h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 32px;
+        color: var(--primary-green);
+        margin-bottom: 10px;
+        }
+        
+        .detail-info .position {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 5px;
+        }
+        
+        .detail-info .company {
+        font-size: 16px;
+        color: var(--gold);
+        margin-bottom: 20px;
+        }
+        
+        .info-section {
+        margin-bottom: 25px;
+        }
+        
+        .info-section h4 {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+        color: var(--primary-green);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        }
+        
+        .info-section p {
+        font-size: 15px;
+        color: var(--text-gray);
+        line-height: 1.8;
+        }
+        
+        .info-section ul {
+        list-style: none;
+        padding-left: 0;
+        }
+        
+        .info-section ul li {
+        padding: 8px 0;
+        padding-left: 25px;
+        position: relative;
+        color: var(--text-gray);
+        font-size: 15px;
+        }
+        
+        .info-section ul li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--primary-green);
+        font-weight: 700;
+        }
+        
+        .social-links-display {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        }
+        
+        .social-link-btn {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 20px;
+        }
+        
+        .social-link-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .social-link-btn.facebook {
+        background: #1877f2;
+        }
+        
+        .social-link-btn.linkedin {
+        background: #0077b5;
+        }
+        
+        .social-link-btn.twitter {
+        background: #1da1f2;
+        }
+
+        /* ===== NEW: Alumni ID Hint Style ===== */
+        .alumni-id-hint {
+        font-size: 12px;
+        margin-top: 6px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border-left: 3px solid #006838;
+        background: #e8f5e9;
+        color: #4a4a4a;
+        transition: all 0.3s ease;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+        .header-container,
+        .nav-container {
+            padding: 0 20px;
+        }
+        
+        .nav-menu {
+            display: none;
+        }
+        
+        .hero-content h1 {
+            font-size: 36px;
+        }
+        
+        .modal-body {
+            padding: 30px 25px;
+        }
+        
+        .form-grid,
+        .social-links-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-group.full {
+            grid-column: 1/2;
+        }
+        
+        .photo-upload {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .form-actions {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+        }
+        
+        .notable-alumni-section {
+            padding: 60px 20px;
+        }
+        
+        .notable-title {
+            font-size: 36px;
+        }
+        
+        .alumni-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .alumni-detail-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .detail-photo {
+            width: 100%;
+            margin: 0 auto;
+        }
+        }
+    </style>
+    </head>
+    <body>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-container">
+        <div class="logo-section">
+            <div class="logo-circle">
+            <img src="image/logo.webp" alt="Siddeeq Public School Logo">
+            </div>
+            <div class="school-name">
+            <h1>SIDDEEQ PUBLIC SCHOOL</h1>
+            <p>Alumni Network</p>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <!-- Alumni Navigation -->
+    <nav class="alumni-nav">
+        <div class="nav-container">
+        <ul class="nav-menu">
+            <li><a href="#announcements">Announcements</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#cabinet">Alumni Cabinet</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <div class="search-icon">🔍</div>
+            <button class="btn-signin" onclick="openSignIn()">Sign In</button>
+            <button class="btn-register" onclick="openRegister()">Register</button>
+        </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+        <h1>Welcome to Alumni Network</h1>
+        <p>Connect with fellow Siddeeqeen, share your success stories, and stay engaged with your alma mater</p>
+        </div>
+    </section>
+
+    <!-- Notable Alumni Section -->
+    <section class="notable-alumni-section">
+        <div class="notable-container">
+        <h2 class="notable-title">Our Distinguished Alumni</h2>
+        <p class="notable-subtitle">Celebrating the achievements of our talented graduates making a difference worldwide</p>
+        
+        <div class="alumni-grid">
+            
+            <!-- Alumni Card 1 -->
+            <div class="alumni-card">
+            <div class="alumni-photo">
+                <img src="image/dr ahmed.jpg" alt="Dr. Ahmed Hassan" onerror="this.src='https://via.placeholder.com/400x500/006838/ffffff?text=Dr.+Ahmed+Hassan'">
+                <div class="alumni-badge">Class of 2010</div>
+            </div>
+            <div class="alumni-details">
+                <h3>Dr. Ahmed Hassan</h3>
+                <p class="alumni-position">Medical Director</p>
+                <p class="alumni-company">Mayo Hospital, Lahore</p>
+                <p class="alumni-bio">Distinguished cardio surgeon with 12+ years of experience. Recipient of President's Pride of Performance Award 2023.</p>
+                <button class="see-more-btn" onclick="showAlumniDetails(0)">See More →</button>
+            </div>
+            </div>
+            
+            <!-- Alumni Card 2 -->
+            <div class="alumni-card">
+            <div class="alumni-photo">
+                <img src="image/sar.jpg" alt="Sara Khan" onerror="this.src='https://via.placeholder.com/400x500/00843d/ffffff?text=Sara+Khan'">
+                <div class="alumni-badge">Class of 2012</div>
+            </div>
+            <div class="alumni-details">
+                <h3>Sara Khan</h3>
+                <p class="alumni-position">Senior Software Engineer</p>
+                <p class="alumni-company">Google, Mountain View, USA</p>
+                <p class="alumni-bio">Leading AI/ML projects at Google. Featured in Forbes 30 Under 30 list for Technology innovation.</p>
+                <button class="see-more-btn" onclick="showAlumniDetails(1)">See More →</button>
+            </div>
+            </div>
+            
+            <!-- Alumni Card 3 -->
+            <div class="alumni-card">
+            <div class="alumni-photo">
+                <img src="image/MEER.jpg" alt="Meer Ahmad" onerror="this.src='https://via.placeholder.com/400x500/004d2b/ffffff?text=Meer+Ahmad'">
+                <div class="alumni-badge">Class of 2021</div>
+            </div>
+            <div class="alumni-details">
+                <h3>Meer Ahmad</h3>
+                <p class="alumni-position">BS Computer Science Student</p>
+                <p class="alumni-company">FAST-NUCES, Islamabad</p>
+                <p class="alumni-bio">Top performer in class. Leading university's robotics team. Completed internship at National IT Board.</p>
+                <button class="see-more-btn" onclick="showAlumniDetails(2)">See More →</button>
+            </div>
+            </div>
+            
+            <!-- Alumni Card 4 -->
+            <div class="alumni-card">
+            <div class="alumni-photo">
+                <img src="image/hamza.jpg" alt="Col. Hamza Siddiq" onerror="this.src='https://via.placeholder.com/400x500/c9a961/ffffff?text=Col.+Hamza'">
+                <div class="alumni-badge">Class of 2008</div>
+            </div>
+            <div class="alumni-details">
+                <h3>Col. Hamza Siddiq</h3>
+                <p class="alumni-position">Commanding Officer</p>
+                <p class="alumni-company">Pakistan Army</p>
+                <p class="alumni-bio">Decorated military officer serving the nation. Awarded Sitara-e-Imtiaz for exceptional service.</p>
+                <button class="see-more-btn" onclick="showAlumniDetails(3)">See More →</button>
+            </div>
+            </div>
+            
+            <!-- Alumni Card 5 -->
+            <div class="alumni-card">
+            <div class="alumni-photo">
+                <img src="image/fatima.jpg" alt="Fatima Malik" onerror="this.src='https://via.placeholder.com/400x500/006838/ffffff?text=Fatima+Malik'">
+                <div class="alumni-badge">Class of 2014</div>
+            </div>
+            <div class="alumni-details">
+                <h3>Fatima Malik</h3>
+                <p class="alumni-position">CEO & Founder</p>
+                <p class="alumni-company">EduTech Solutions</p>
+                <p class="alumni-bio">Pioneering digital education in Pakistan. Successfully raised $2M funding. Featured in Business Today.</p>
+                <button class="see-more-btn" onclick="showAlumniDetails(4)">See More →</button>
+            </div>
+            </div>
+            
+            <!-- Alumni Card 6 -->
+            <div class="alumni-card">
+            <div class="alumni-photo">
+                <img src="image/bilal.jpg" alt="Bilal Ahmed" onerror="this.src='https://via.placeholder.com/400x500/00843d/ffffff?text=Bilal+Ahmed'">
+                <div class="alumni-badge">Class of 2016</div>
+            </div>
+            <div class="alumni-details">
+                <h3>Bilal Ahmed</h3>
+                <p class="alumni-position">Senior Civil Engineer</p>
+                <p class="alumni-company">National Highway Authority</p>
+                <p class="alumni-bio">Leading infrastructure development projects. Managed CPEC road construction worth PKR 5B.</p>
+                <button class="see-more-btn" onclick="showAlumniDetails(5)">See More →</button>
+            </div>
+            </div>
+            <!-- Alumni Card 7 -->
+            <div class="alumni-card">
+            <div class="alumni-photo">
+                <img src="image/mir.jpg" alt="Meer Ahmed" onerror="this.src='https://via.placeholder.com/400x500/00843d/ffffff?text=Meer+Ahmed'">
+                <div class="alumni-badge">Class of 2016</div>
+            </div>
+            <div class="alumni-details">
+                <h3>Meer  Ahmed</h3>
+                <p class="alumni-position"> Civil Engineer</p>
+                <p class="alumni-company">National Highway Authority</p>
+                <p class="alumni-bio">Leading infrastructure development projects. Managed CPEC road construction worth PKR 5B.</p>
+                <button class="see-more-btn" onclick="showAlumniDetails(6)">See More →</button>
+            </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Alumni Detail Modal -->
+    <div id="alumniDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+        <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-green), var(--accent-green));">
+            <button class="close-btn" onclick="closeAlumniDetail()">&times;</button>
+            <h2 id="detailName">Alumni Profile</h2>
+        </div>
+        
+        <div class="modal-body" id="alumniDetailContent">
+            <!-- Content will be dynamically inserted -->
+        </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>Alumni Registration</h2>
+            <p>Join the Siddeeq Public School Alumni Network</p>
+        </div>
+        
+        <div class="modal-body">
+            <form id="alumniForm">
+            
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3 class="section-title">
+                <span>👤</span> Personal Information
+                </h3>
+                
+                <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Father's Name <span class="required">*</span></label>
+                    <input type="text" placeholder="Enter father's name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Date of Birth <span class="required">*</span></label>
+                    <input type="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>CNIC Number <span class="required">*</span></label>
+                    <input type="text" placeholder="12345-1234567-1" required>
+                </div>
+
+                <!-- ✅ NEW: SPS Admission ID Field - CNIC ke baad add kiya -->
+                <div class="form-group">
+                    <label>SPS Admission ID <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="alumniIdInput"
+                        name="alumniId"
+                        placeholder="e.g. SPS-2026-001"
+                        required
+                        oninput="formatAlumniId(this)"
+                    >
+                    <div class="alumni-id-hint" id="alumniIdHint">
+                        📋 Enter your Admission ID here when you join the school (format: SPS-YYYY-XXX)
+                    </div>
+                </div>
+                <!-- ✅ END NEW FIELD -->
+                
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number <span class="required">*</span></label>
+                    <input type="tel" placeholder="03XX-XXXXXXX" required>
+                </div>
+                
+                <div class="form-group full">
+                    <label>Current Address <span class="required">*</span></label>
+                    <input type="text" placeholder="Enter your complete address" required>
+                </div>
+                </div>
+            </div>
+
+            <!-- Profile Photo -->
+            <div class="form-section">
+                <h3 class="section-title">
+                <span>📸</span> Profile Photo
+                </h3>
+                
+                <div class="photo-upload">
+                <div class="photo-preview" id="photoPreview">
+                    <span class="photo-placeholder">👤</span>
+                </div>
+                <div class="photo-upload-info">
+                    <h4>Upload Your Photo</h4>
+                    <p>Professional photo preferred (JPG, PNG - Max 5MB)</p>
+                    <label for="photoInput" class="upload-btn">Choose Photo</label>
+                    <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
+                </div>
+                </div>
+            </div>
+
+            <!-- Academic Information -->
+            <div class="form-section">
+                <h3 class="section-title">
+                <span>🎓</span> Academic Information
+                </h3>
+                
+                <div class="form-grid">
+                <div class="form-group">
+                    <label>Admission Year <span class="required">*</span></label>
+                    <select required>
+                    <option value="">Select Year</option>
+                    <option value="2000">2000</option>
+                    <option value="2001">2001</option>
+                    <option value="2002">2002</option>
+                    <option value="2003">2003</option>
+                    <option value="2004">2004</option>
+                    <option value="2005">2005</option>
+                    <option value="2006">2006</option>
+                    <option value="2007">2007</option>
+                    <option value="2008">2008</option>
+                    <option value="2009">2009</option>
+                    <option value="2010">2010</option>
+                    <option value="2011">2011</option>
+                    <option value="2012">2012</option>
+                    <option value="2013">2013</option>
+                    <option value="2014">2014</option>
+                    <option value="2015">2015</option>
+                    <option value="2016">2016</option>
+                    <option value="2017">2017</option>
+                    <option value="2018">2018</option>
+                    <option value="2019">2019</option>
+                    <option value="2020">2020</option>
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Class When Joined <span class="required">*</span></label>
+                    <select required>
+                    <option value="">Select Class</option>
+                    <option value="Nursery">Nursery</option>
+                    <option value="KG">KG</option>
+                    <option value="Class 1">Class 1</option>
+                    <option value="Class 2">Class 2</option>
+                    <option value="Class 3">Class 3</option>
+                    <option value="Class 4">Class 4</option>
+                    <option value="Class 5">Class 5</option>
+                    <option value="Class 6">Class 6</option>
+                    <option value="Class 7">Class 7</option>
+                    <option value="Class 8">Class 8</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Graduation Year <span class="required">*</span></label>
+                    <select required>
+                    <option value="">Select Year</option>
+                    <option value="2005">2005</option>
+                    <option value="2006">2006</option>
+                    <option value="2007">2007</option>
+                    <option value="2008">2008</option>
+                    <option value="2009">2009</option>
+                    <option value="2010">2010</option>
+                    <option value="2011">2011</option>
+                    <option value="2012">2012</option>
+                    <option value="2013">2013</option>
+                    <option value="2014">2014</option>
+                    <option value="2015">2015</option>
+                    <option value="2016">2016</option>
+                    <option value="2017">2017</option>
+                    <option value="2018">2018</option>
+                    <option value="2019">2019</option>
+                    <option value="2020">2020</option>
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Last Class Passed <span class="required">*</span></label>
+                    <select required>
+                    <option value="">Select Class</option>
+                    <option value="Class 8">Class 8</option>
+                    <option value="Class 10">Class 10 (Matric)</option>
+                    <option value="Class 12">Class 12 (F.Sc/FA)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full">
+                    <label>Campus Studied At</label>
+                    <select>
+                    <option value="">Select Campus</option>
+                    <option value="Main Campus">Main Campus</option>
+                    <option value="City Campus">City Campus</option>
+                    <option value="Branch Campus">Branch Campus</option>
+                    </select>
+                </div>
+                </div>
+            </div>
+
+            <!-- Higher Education -->
+            <div class="form-section">
+                <h3 class="section-title">
+                <span>📚</span> Higher Education
+                </h3>
+                
+                <div class="form-grid">
+                <div class="form-group">
+                    <label>Highest Degree</label>
+                    <select>
+                    <option value="">Select Degree</option>
+                    <option value="Matric">Matric</option>
+                    <option value="Intermediate">Intermediate (F.Sc/FA)</option>
+                    <option value="Bachelors">Bachelor's Degree</option>
+                    <option value="Masters">Master's Degree</option>
+                    <option value="MPhil">M.Phil</option>
+                    <option value="PhD">PhD</option>
+                    <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Field of Study</label>
+                    <input type="text" placeholder="e.g., Computer Science, Medicine">
+                </div>
+                
+                <div class="form-group full">
+                    <label>University/Institution</label>
+                    <input type="text" placeholder="Enter university or institution name">
+                </div>
+                </div>
+            </div>
+
+            <!-- Professional Information -->
+            <div class="form-section">
+                <h3 class="section-title">
+                <span>💼</span> Professional Information
+                </h3>
+                
+                <div class="form-grid">
+                <div class="form-group">
+                    <label>Current Status <span class="required">*</span></label>
+                    <select required>
+                    <option value="">Select Status</option>
+                    <option value="Employed">Employed</option>
+                    <option value="Self-Employed">Self-Employed/Business Owner</option>
+                    <option value="Student">Student</option>
+                    <option value="Unemployed">Unemployed</option>
+                    <option value="Freelancer">Freelancer</option>
+                    <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Profession/Occupation</label>
+                    <select>
+                    <option value="">Select Profession</option>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Engineer">Engineer</option>
+                    <option value="Teacher">Teacher</option>
+                    <option value="Software Developer">Software Developer</option>
+                    <option value="Businessman">Businessman</option>
+                    <option value="Lawyer">Lawyer</option>
+                    <option value="Accountant">Accountant</option>
+                    <option value="Architect">Architect</option>
+                    <option value="Government Officer">Government Officer</option>
+                    <option value="Military/Armed Forces">Military/Armed Forces</option>
+                    <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Job Title/Designation</label>
+                    <input type="text" placeholder="e.g., Senior Software Engineer">
+                </div>
+                
+                <div class="form-group">
+                    <label>Company/Organization</label>
+                    <input type="text" placeholder="Enter company or organization name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Years of Experience</label>
+                    <select>
+                    <option value="">Select Experience</option>
+                    <option value="0-1">0-1 years</option>
+                    <option value="1-3">1-3 years</option>
+                    <option value="3-5">3-5 years</option>
+                    <option value="5-10">5-10 years</option>
+                    <option value="10+">10+ years</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Industry/Sector</label>
+                    <select>
+                    <option value="">Select Industry</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Education">Education</option>
+                    <option value="Finance">Finance & Banking</option>
+                    <option value="Manufacturing">Manufacturing</option>
+                    <option value="Retail">Retail</option>
+                    <option value="Consulting">Consulting</option>
+                    <option value="Government">Government</option>
+                    <option value="NGO">NGO/Non-Profit</option>
+                    <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full">
+                    <label>Professional Bio / Achievements</label>
+                    <textarea placeholder="Share your professional journey, achievements, certifications, awards, etc."></textarea>
+                </div>
+                </div>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="form-section">
+                <h3 class="section-title">
+                <span>🌐</span> Social Media Links (Optional)
+                </h3>
+                
+                <div class="social-links-grid">
+                <div class="social-input">
+                    <div class="social-icon facebook">f</div>
+                    <input type="url" placeholder="Facebook Profile URL">
+                </div>
+                
+                <div class="social-input">
+                    <div class="social-icon linkedin">in</div>
+                    <input type="url" placeholder="LinkedIn Profile URL">
+                </div>
+                
+                <div class="social-input">
+                    <div class="social-icon twitter">𝕏</div>
+                    <input type="url" placeholder="Twitter/X Profile URL">
+                </div>
+                
+                <div class="social-input">
+                    <div class="social-icon instagram">📷</div>
+                    <input type="url" placeholder="Instagram Profile URL">
+                </div>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="form-section">
+                <h3 class="section-title">
+                <span>✍️</span> Additional Information
+                </h3>
+                
+                <div class="form-grid">
+                <div class="form-group full">
+                    <label>Why do you want to join the Alumni Network?</label>
+                    <textarea placeholder="Share your motivation for joining..."></textarea>
+                </div>
+                
+                <div class="form-group full">
+                    <label>How would you like to contribute to the school community?</label>
+                    <textarea placeholder="Mentoring, guest lectures, donations, volunteering, etc."></textarea>
+                </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                ✓ Submit Registration
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                Cancel
+                </button>
+            </div>
+            
+            </form>
+        </div>
+        </div>
+    </div>
+     <script src="/js/alumni-form-integration.js"></script>
+    <script>
+        // Open Register Modal
+        function openRegister() {
+        document.getElementById('registerModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+        }
+        
+        // Open Sign In (placeholder)
+        function openSignIn() {
+        alert('Sign In functionality - Would redirect to login page');
+        }
+        
+        // Close Modal
+        function closeModal() {
+        document.getElementById('registerModal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+        }
+        
+        // Close on outside click
+        document.getElementById('registerModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+        });
+        
+        // Photo Preview
+        function previewPhoto(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+            document.getElementById('photoPreview').innerHTML = 
+                `<img src="${e.target.result}" alt="Profile Photo">`;
+            };
+            reader.readAsDataURL(file);
+        }
+        }
+        
+        // Form Submission - YOUR ORIGINAL
+        document.getElementById('alumniForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Registration submitted successfully! You will receive a confirmation email once your application is reviewed by the admin.');
+        closeModal();
+        this.reset();
+        document.getElementById('photoPreview').innerHTML = '<span class="photo-placeholder">👤</span>';
+        // Reset alumni ID hint on form reset
+        document.getElementById('alumniIdHint').innerHTML = '📋 Enter your Admission ID here when you join the school (format: SPS-YYYY-XXX)';
+        document.getElementById('alumniIdHint').style.background = '#e8f5e9';
+        document.getElementById('alumniIdHint').style.borderLeftColor = '#006838';
+        document.getElementById('alumniIdHint').style.color = '#4a4a4a';
+        document.getElementById('alumniIdInput').style.borderColor = '#e0e0e0';
+        document.getElementById('alumniIdInput').style.boxShadow = 'none';
+        });
+
+        // ✅ NEW: Alumni ID Format Function
+        function formatAlumniId(input) {
+        let value = input.value.toUpperCase().replace(/[^A-Z0-9\-]/g, '');
+        input.value = value;
+        const hint = document.getElementById('alumniIdHint');
+        const pattern = /^SPS-\d{4}-\d{3,}$/;
+        if (value.length === 0) {
+            input.style.borderColor = '#e0e0e0';
+            input.style.boxShadow = 'none';
+            hint.innerHTML = '📋 Enter your Admission ID (format: SPS-YYYY-XXX)';
+            hint.style.background = '#e8f5e9';
+            hint.style.borderLeftColor = '#006838';
+            hint.style.color = '#4a4a4a';
+        } else if (pattern.test(value)) {
+            input.style.borderColor = '#006838';
+            input.style.boxShadow = '0 0 0 3px rgba(0,104,56,0.1)';
+            hint.innerHTML = '✅ Valid ID! Admin verifY then Approvedsss.';
+            hint.style.background = '#e8f5e9';
+            hint.style.borderLeftColor = '#006838';
+            hint.style.color = '#006838';
+        } else {
+            input.style.borderColor = '#e0a800';
+            input.style.boxShadow = '0 0 0 3px rgba(224,168,0,0.1)';
+            hint.innerHTML = '⚠️ It should be in proper format: SPS-2026-001';
+            hint.style.background = '#fff8e1';
+            hint.style.borderLeftColor = '#e0a800';
+            hint.style.color = '#856404';
+        }
+        }
+        
+        // Alumni Data - YOUR ORIGINAL
+        const alumniData = [
+        {
+            name: "Dr. Ahmed Hassan",
+            position: "Medical Director",
+            company: "Mayo Hospital, Lahore",
+            class: "2010",
+            photo: "image/dr ahmed.jpg",
+            education: "MBBS from King Edward Medical University, FCPS Cardiology",
+            achievements: [
+            "President's Pride of Performance Award 2023",
+            "Published 15+ research papers in international journals",
+            "Performed 500+ successful cardiac surgeries",
+            "Trained over 50 junior doctors"
+            ],
+            bio: "Dr. Ahmed Hassan is a distinguished cardio surgeon with over 12 years of experience in the medical field. His dedication to patient care and medical innovation has made him one of the leading cardiologists in Pakistan. He continues to mentor young doctors and contribute to medical research.",
+            facebook: "#",
+            linkedin: "#",
+            twitter: "#"
+        },
+        {
+            name: "Sara Khan",
+            position: "Senior Software Engineer",
+            company: "Google, Mountain View, USA",
+            class: "2012",
+            photo: "image/sar.jpg",
+            education: "BS Computer Science from LUMS, MS from Stanford University",
+            achievements: [
+            "Featured in Forbes 30 Under 30 for Technology",
+            "Led development of Google's AI recommendation engine",
+            "Speaker at TEDx and Google I/O conferences",
+            "Mentor to 20+ tech startups in Pakistan"
+            ],
+            bio: "Sara Khan is leading groundbreaking AI/ML projects at Google. Her work on artificial intelligence has impacted millions of users worldwide. She actively mentors aspiring engineers and promotes tech education in Pakistan.",
+            facebook: "#",
+            linkedin: "#",
+            twitter: "#"
+        },
+        {
+            name: "Meer Ahmad",
+            position: "BS Computer Science Student",
+            company: "FAST-NUCES, Islamabad",
+            class: "2021",
+            photo: "image/MEER.jpg",
+            education: "Currently pursuing BS Computer Science at FAST-NUCES",
+            achievements: [
+            "Dean's List for 3 consecutive semesters",
+            "Captain of University Robotics Team",
+            "Completed internship at National IT Board",
+            "Won 1st prize in National Hackathon 2024"
+            ],
+            bio: "Meer Ahmad is a top-performing student at FAST-NUCES, showing exceptional promise in computer science and robotics. His innovative approach to problem-solving and leadership skills make him a standout student.",
+            facebook: "#",
+            linkedin: "#",
+            twitter: "#"
+        },
+        {
+            name: "Col. Hamza Siddiq",
+            position: "Commanding Officer",
+            company: "Pakistan Army",
+            class: "2008",
+            photo: "image/hamza.jpg",
+            education: "Pakistan Military Academy, Command & Staff College",
+            achievements: [
+            "Sitara-e-Imtiaz for exceptional military service",
+            "Led multiple successful counter-terrorism operations",
+            "Trained over 1000 soldiers",
+            "Served in UN Peacekeeping Mission"
+            ],
+            bio: "Col. Hamza Siddiq is a decorated military officer who has served Pakistan with distinction. His leadership in challenging situations and dedication to national security have earned him numerous commendations.",
+            facebook: "#",
+            linkedin: "#",
+            twitter: "#"
+        },
+        {
+            name: "Fatima Malik",
+            position: "CEO & Founder",
+            company: "EduTech Solutions",
+            class: "2014",
+            photo: "image/fatima.jpg",
+            education: "BBA from IBA, MBA from INSEAD",
+            achievements: [
+            "Successfully raised $2M in Series A funding",
+            "Featured in Business Today Magazine",
+            "Serving 50,000+ students across Pakistan",
+            "Young Entrepreneur of the Year 2023"
+            ],
+            bio: "Fatima Malik is pioneering digital education in Pakistan through her innovative EdTech platform. Her vision is to make quality education accessible to every child in Pakistan, regardless of their location or economic background.",
+            facebook: "#",
+            linkedin: "#",
+            twitter: "#"
+        },
+        {
+            name: "Bilal Ahmed",
+            position: "Senior Civil Engineer",
+            company: "National Highway Authority",
+            class: "2016",
+            photo: "image/bilal.jpg",
+            education: "BS Civil Engineering from NUST, MS from AIT Thailand",
+            achievements: [
+            "Managed CPEC road projects worth PKR 5 Billion",
+            "Excellence Award from Prime Minister",
+            "Published research on sustainable infrastructure",
+            "Supervised construction of 150+ km highways"
+            ],
+            bio: "Bilal Ahmed is contributing to Pakistan's infrastructure development through his work on major highway projects. His expertise in sustainable construction and project management has made him a valuable asset to national development.",
+            facebook: "#",
+            linkedin: "#",
+            twitter: "#"
+        },
+        {
+            name: "Meer Ahmad",
+            position: "Civil Engineer ",
+            company: "Google, Mountain View, USA",
+            class: "2012",
+            photo: "image/mir.jpg",
+            education: "BS Computer Science from LUMS, MS from Stanford University",
+            achievements: [
+            "Featured in Forbes 30 Under 30 for Technology",
+            "Led development of Google's AI recommendation engine",
+            "Speaker at TEDx and Google I/O conferences",
+            "Mentor to 20+ tech startups in Pakistan"
+            ],
+            bio: "Meer Khan is leading groundbreaking AI/ML projects at Google. Her work on artificial intelligence has impacted millions of users worldwide. She actively mentors aspiring engineers and promotes tech education in Pakistan.",
+            facebook: "#",
+            linkedin: "#",
+            twitter: "#"
+        }
+        ];
+        
+        // Show Alumni Details - YOUR ORIGINAL
+        function showAlumniDetails(index) {
+        const alumni = alumniData[index];
+        const modal = document.getElementById('alumniDetailModal');
+        const content = document.getElementById('alumniDetailContent');
+        document.getElementById('detailName').textContent = alumni.name;
+        
+        content.innerHTML = `
+            <div class="alumni-detail-content">
+            <div class="detail-photo">
+                <img src="${alumni.photo}" alt="${alumni.name}" 
+                    onerror="this.src='https://via.placeholder.com/300x380/006838/ffffff?text=${encodeURIComponent(alumni.name)}'">
+            </div>
+            
+            <div class="detail-info">
+                <h3>${alumni.name}</h3>
+                <p class="position">${alumni.position}</p>
+                <p class="company">${alumni.company}</p>
+                
+                <div class="info-section">
+                <h4>🎓 Education</h4>
+                <p>${alumni.education}</p>
+                </div>
+                
+                <div class="info-section">
+                <h4>👨‍🎓 Alumni Information</h4>
+                <p><strong>Graduation Year:</strong> ${alumni.class}</p>
+                <p><strong>School:</strong> Siddeeq Public School</p>
+                </div>
+                
+                <div class="info-section">
+                <h4>📖 About</h4>
+                <p>${alumni.bio}</p>
+                </div>
+                
+                <div class="info-section">
+                <h4>🏆 Key Achievements</h4>
+                <ul>
+                    ${alumni.achievements.map(achievement => `<li>${achievement}</li>`).join('')}
+                </ul>
+                </div>
+                
+                <div class="info-section">
+                <h4>🌐 Connect</h4>
+                <div class="social-links-display">
+                    <a href="${alumni.facebook}" class="social-link-btn facebook">f</a>
+                    <a href="${alumni.linkedin}" class="social-link-btn linkedin">in</a>
+                    <a href="${alumni.twitter}" class="social-link-btn twitter">𝕏</a>
+                </div>
+                </div>
+            </div>
+            </div>
+        `;
+        
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        }
+        
+        // Close Alumni Detail Modal - YOUR ORIGINAL
+        function closeAlumniDetail() {
+        document.getElementById('alumniDetailModal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+        }
+        
+        // Close on outside click for alumni detail - YOUR ORIGINAL
+        document.getElementById('alumniDetailModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeAlumniDetail();
+        }
+        });
+
+        // ✅ FETCH APPROVED ALUMNI FROM BACKEND
+     async function loadApprovedAlumni() {
+  try {
+    const response = await fetch('http://localhost:3000/api/alumni?status=approved&limit=20');
+    const result = await response.json();
+    
+    if (result.success && result.data && result.data.length > 0) {
+      const alumniGrid = document.querySelector('.alumni-grid');
+      if (!alumniGrid) return;
+
+      // ✅ Backend cards banao
+      const backendCards = result.data.map((alumni, index) => {
+        const photoUrl = alumni.photo_path 
+          ? 'http://localhost:3000' + alumni.photo_path 
+          : '';
+        const backendIndex = 1000 + index; // static se alag index
+        
+        // ✅ window.alumniData mein add karo taake detail modal kaam kare
+        window.alumniData[backendIndex] = {
+          name: alumni.full_name,
+          position: alumni.profession || 'Alumni Member',
+          company: alumni.company || 'SPS Graduate',
+          class: alumni.graduation_year,
+          photo: photoUrl,
+          education: alumni.highest_degree || 'Not specified',
+          achievements: alumni.achievements 
+            ? alumni.achievements.split('\n').filter(Boolean) 
+            : ['Distinguished alumnus of Siddeeq Public School'],
+          bio: alumni.bio || 'Valued alumni member.',
+          facebook: alumni.facebook_url || '#',
+          linkedin: alumni.linkedin_url || '#',
+          twitter: alumni.twitter_url || '#'
+        };
+
+        return `
+          <div class="alumni-card">
+            <div class="alumni-photo">
+              ${photoUrl 
+                ? `<img src="${photoUrl}" alt="${alumni.full_name}" onerror="this.style.display='none'">`
+                : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:80px;color:white;opacity:0.5;">${alumni.full_name.charAt(0)}</div>`
+              }
+              <div class="alumni-badge">Class of ${alumni.graduation_year}</div>
+            </div>
+            <div class="alumni-details">
+              <h3>${alumni.full_name}</h3>
+              <p class="alumni-position">${alumni.profession || 'Alumni Member'}</p>
+              <p class="alumni-company">${alumni.company || 'SPS Graduate'}</p>
+              <p class="alumni-bio">${alumni.bio ? alumni.bio.substring(0, 150) + '...' : 'Distinguished alumnus.'}</p>
+              <button class="see-more-btn" onclick="showAlumniDetails(${backendIndex})">See More →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // ✅ Static cards bhi rakho, backend wale baad mein add karo
+      alumniGrid.innerHTML = alumniGrid.innerHTML + backendCards;
+    }
+  } catch (error) {
+    console.warn('Backend se alumni nahi aaye, static data show ho raha hai');
+  }
+}
+        if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadApprovedAlumni);
+        } else { loadApprovedAlumni(); }
+
+    </script>
+     <!-- End of existing scripts -->
+<!-- <script src="/js/alumni-form-integration.js"></script> -->
+             
+    </body>
+    </html>

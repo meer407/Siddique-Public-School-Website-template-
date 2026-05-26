@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Siddeeq Public School</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-green: #006838;
+      --accent-green: #00843d;
+      --light-green: #e8f5e9;
+      --dark-green: #004d2b;
+      --gold: #c9a961;
+      --cream: #f8f6f3;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-gray: #4a4a4a;
+      --border-light: #e0e0e0;
+      --tab-active: #3498db;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+    
+    /* Navigation */
+    .header {
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 90px;
+    }
+    
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .logo-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    
+    .school-name {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .school-name h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-green);
+      letter-spacing: -0.5px;
+      margin-bottom: 2px;
+    }
+    
+    .school-name p {
+      font-size: 13px;
+      color: var(--text-gray);
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      padding: 8px 0;
+      position: relative;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary-green);
+    }
+    
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 10px;
+    }
+    
+    .menu-toggle span {
+      width: 28px;
+      height: 3px;
+      background: var(--primary-green);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    
+    /* Hero Section */
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-green) 100%);
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+      background-size: 50px 50px;
+      opacity: 0.3;
+    }
+    
+    .page-hero-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 15px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .page-hero p {
+      font-size: 20px;
+      color: rgba(255,255,255,0.95);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    /* Main Content */
+    .main-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+    
+    /* Gallery Tabs */
+    .gallery-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 50px;
+      background: var(--white);
+      border-radius: 15px;
+      padding: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+      padding: 15px 30px;
+      background: transparent;
+      border: none;
+      color: var(--text-gray);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 10px;
+      font-family: 'Raleway', sans-serif;
+      position: relative;
+    }
+    
+    .tab-btn:hover {
+      color: var(--primary-green);
+      background: var(--light-green);
+    }
+    
+    .tab-btn.active {
+      background: var(--tab-active);
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+    }
+    
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      background: var(--white);
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      padding: 20px;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+    
+    .gallery-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 5px;
+    }
+    
+    .gallery-overlay p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 10px;
+    }
+    
+    .album-count {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    
+    .gallery-item {
+      display: none;
+    }
+    
+    .gallery-item.show {
+      display: block;
+    }
+    
+    /* Album Modal */
+    .album-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 10000;
+      display: none;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    
+    .album-modal.active {
+      display: block;
+    }
+    
+    .album-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px 40px;
+    }
+    
+    .album-header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    
+    .album-close {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: var(--white);
+      cursor: pointer;
+      background: rgba(255,255,255,0.1);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 10001;
+    }
+    
+    .album-close:hover {
+      background: rgba(255,255,255,0.2);
+      transform: rotate(90deg);
+    }
+    
+    .album-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    
+    .album-header p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+    }
+    
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+    }
+    
+    .album-photo {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: var(--white);
+    }
+    
+    .album-photo:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    
+    .album-photo img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .album-photo-desc {
+      padding: 15px;
+      background: var(--white);
+    }
+    
+    .album-photo-desc h4 {
+      font-size: 16px;
+      color: var(--primary-green);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+    
+    .album-photo-desc p {
+      font-size: 13px;
+      color: var(--text-gray);
+      line-height: 1.5;
+    }
+    
+    /* Lightbox for album photos */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.98);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 20000;
+      padding: 20px;
+    }
+    
+    .lightbox.active {
+      display: flex;
+    }
+    
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+    
+    .lightbox img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    
+    .lightbox-caption {
+      background: rgba(0,0,0,0.8);
+      color: var(--white);
+      padding: 15px 20px;
+      border-radius: 0 0 10px 10px;
+      margin-top: -4px;
+    }
+    
+    .lightbox-caption h4 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+    
+    .lightbox-caption p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      font-size: 40px;
+      color: var(--white);
+      cursor: pointer;
+      background: rgba(255,255,255,0.1);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .lightbox-close:hover {
+      background: rgba(255,255,255,0.2);
+      transform: rotate(90deg);
+    }
+    
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      color: var(--white);
+      background: rgba(255,255,255,0.1);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .lightbox-nav:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    
+    .lightbox-prev {
+      left: -70px;
+    }
+    
+    .lightbox-next {
+      right: -70px;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+      color: var(--white);
+      padding: 60px 0 30px;
+      text-align: center;
+    }
+    
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    
+    footer p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 10px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-container {
+        min-height: 70px;
+        padding: 0 20px;
+      }
+      
+      .logo-circle {
+        width: 55px;
+        height: 55px;
+      }
+      
+      .school-name h1 {
+        font-size: 20px;
+      }
+      
+      .school-name p {
+        font-size: 11px;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--white);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 40px 20px;
+        gap: 25px;
+        transition: left 0.4s ease;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        z-index: 999;
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .nav-links a {
+        font-size: 18px;
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 10px;
+        background: var(--light-green);
+        text-align: center;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+      }
+      
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+      
+      .page-hero h1 {
+        font-size: 36px;
+      }
+      
+      .page-hero p {
+        font-size: 16px;
+      }
+      
+      .main-content {
+        padding: 40px 20px 60px;
+      }
+      
+      .gallery-tabs {
+        padding: 5px;
+        gap: 5px;
+      }
+      
+      .tab-btn {
+        padding: 12px 15px;
+        font-size: 14px;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .album-header h2 {
+        font-size: 32px;
+      }
+      
+      .album-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .album-close {
+        top: 10px;
+        right: 10px;
+        font-size: 30px;
+        width: 40px;
+        height: 40px;
+      }
+      
+      .lightbox-close {
+        top: -40px;
+        font-size: 30px;
+        width: 40px;
+        height: 40px;
+      }
+      
+      .lightbox-nav {
+        font-size: 30px;
+        width: 40px;
+        height: 40px;
+      }
+      
+      .lightbox-prev {
+        left: 10px;
+        bottom: 10px;
+        top: auto;
+        transform: none;
+      }
+      
+      .lightbox-next {
+        right: 10px;
+        bottom: 10px;
+        top: auto;
+        transform: none;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .page-hero h1 {
+        font-size: 28px;
+      }
+      
+      .tab-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      
+      .gallery-item img {
+        height: 250px;
+      }
+      
+      .album-header h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav-container">
+      <div class="logo-section">
+        <div class="logo-circle">
+          <img src="image/logo.webp" alt="Siddeeq Public School Logo">
+        </div>
+        <div class="school-name">
+          <h1>SIDDEEQ PUBLIC SCHOOL</h1>
+          <p>Excellence in Education</p>
+        </div>
+      </div>
+      
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="home.html">About Us</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <h1>School Gallery</h1>
+      <p>Capturing moments of excellence, growth, and achievement</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Gallery Tabs -->
+    <div class="gallery-tabs">
+      <button class="tab-btn active" data-category="all">All</button>
+      <button class="tab-btn" data-category="sports">Sports Activities</button>
+      <button class="tab-btn" data-category="events">School Events</button>
+      <button class="tab-btn" data-category="academic">Academic Excellence</button>
+      <button class="tab-btn" data-category="cultural">Cultural Programs</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      
+      <!-- Sports Activities Albums -->
+      <div class="gallery-item show" data-category="sports" data-album="cricket">
+        <img src="image/gallery/sports2.jpg" alt="Cricket Team" onerror="this.src='https://via.placeholder.com/400x300/006838/ffffff?text=Cricket+Team'">
+        <div class="gallery-overlay">
+          <h3>Cricket Championship 2026</h3>
+          <p>District Level Winners - Complete Tournament Coverage</p>
+          <span class="album-count">35 Photos</span>
+        </div>
+      </div>
+
+      <div class="gallery-item show" data-category="sports" data-album="football">
+        <img src="image/gallery/sports1.jpg" alt="Football Team" onerror="this.src='https://via.placeholder.com/400x300/8B0000/ffffff?text=Football+Team'">
+        <div class="gallery-overlay">
+          <h3>Football Tournament</h3>
+          <p>Inter-school Championship - Victory Moments</p>
+          <span class="album-count">32 Photos</span>
+        </div>
+      </div>
+
+      <div class="gallery-item show" data-category="sports" data-album="sportsday">
+        <img src="image/gallery/sports3.jpg" alt="Sports Day" onerror="this.src='https://via.placeholder.com/400x300/FF0000/ffffff?text=Annual+Sports+Day'">
+        <div class="gallery-overlay">
+          <h3>Annual Sports Day 2026</h3>
+          <p>All events, races, and award ceremonies</p>
+          <span class="album-count">40 Photos</span>
+        </div>
+      </div>
+
+      <!-- School Events Albums -->
+      <div class="gallery-item show" data-category="events" data-album="annual">
+        <img src="image/slider.jpg" alt="Annual Day" onerror="this.src='https://via.placeholder.com/400x300/4B0082/ffffff?text=Annual+Day'">
+        <div class="gallery-overlay">
+          <h3>Annual Day Celebration</h3>
+          <p>Performances, speeches, and memorable moments</p>
+          <span class="album-count">45 Photos</span>
+        </div>
+      </div>
+
+      <div class="gallery-item show" data-category="events" data-album="independence">
+        <img src="image/slider2.jpg" alt="Independence Day" onerror="this.src='https://via.placeholder.com/400x300/01411C/ffffff?text=Independence+Day'">
+        <div class="gallery-overlay">
+          <h3>Independence Day 2025</h3>
+          <p>Patriotic celebrations and flag hoisting ceremony</p>
+          <span class="album-count">30 Photos</span>
+        </div>
+      </div>
+
+      <div class="gallery-item show" data-category="events" data-album="prize">
+        <img src="image/slider3.jpg" alt="Prize Distribution" onerror="this.src='https://via.placeholder.com/400x300/00CED1/ffffff?text=Prize+Distribution'">
+        <div class="gallery-overlay">
+          <h3>Prize Distribution</h3>
+          <p>Honoring top performers and achievers</p>
+          <span class="album-count">35 Photos</span>
+        </div>
+      </div>
+
+      <!-- Academic Excellence Albums -->
+      <div class="gallery-item show" data-category="academic" data-album="science">
+        <img src="image/slider4.jpg" alt="Science Lab" onerror="this.src='https://via.placeholder.com/400x300/0066CC/ffffff?text=Science+Lab'">
+        <div class="gallery-overlay">
+          <h3>Science Laboratory</h3>
+          <p>Students conducting experiments and practical work</p>
+          <span class="album-count">28 Photos</span>
+        </div>
+      </div>
+
+      <div class="gallery-item show" data-category="academic" data-album="computer">
+        <img src="image/slider5.jpg" alt="Computer Lab" onerror="this.src='https://via.placeholder.com/400x300/2C3E50/ffffff?text=Computer+Lab'">
+        <div class="gallery-overlay">
+          <h3>Computer Laboratory</h3>
+          <p>Digital learning and coding sessions</p>
+          <span class="album-count">32 Photos</span>
+        </div>
+      </div>
+
+      <div class="gallery-item show" data-category="academic" data-album="library">
+        <img src="image/gallery/academic3.jpg" alt="Library" onerror="this.src='https://via.placeholder.com/400x300/8B4513/ffffff?text=Library'">
+        <div class="gallery-overlay">
+          <h3>School Library</h3>
+          <p>Reading sessions and book collection</p>
+          <span class="album-count">25 Photos</span>
+        </div>
+      </div>
+
+      <!-- Cultural Programs Albums -->
+      <div class="gallery-item show" data-category="cultural" data-album="naat">
+        <img src="image/gallery/cultural1.jpg" alt="Naat Competition" onerror="this.src='https://via.placeholder.com/400x300/FFD700/333333?text=Naat+Competition'">
+        <div class="gallery-overlay">
+          <h3>Naat Competition</h3>
+          <p>Inter-class Islamic event highlights</p>
+          <span class="album-count">30 Photos</span>
+        </div>
+      </div>
+
+      <div class="gallery-item show" data-category="cultural" data-album="art">
+        <img src="image/gallery/cultural2.jpg" alt="Art Exhibition" onerror="this.src='https://via.placeholder.com/400x300/FF1493/ffffff?text=Art+Exhibition'">
+        <div class="gallery-overlay">
+          <h3>Art Exhibition 2026</h3>
+          <p>Student artwork and creative displays</p>
+          <span class="album-count">35 Photos</span>
+        </div>
+      </div>
+
+      <div class="gallery-item show" data-category="cultural" data-album="quran">
+        <img src="image/gallery/cultural4.jpg" alt="Quran Competition" onerror="this.src='https://via.placeholder.com/400x300/228B22/ffffff?text=Quran+Recitation'">
+        <div class="gallery-overlay">
+          <h3>Quran Recitation Competition</h3>
+          <p>Annual Islamic event - All participants</p>
+          <span class="album-count">32 Photos</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Album Modal -->
+  <div class="album-modal" id="albumModal">
+    <span class="album-close" onclick="closeAlbum()">×</span>
+    <div class="album-container">
+      <div class="album-header">
+        <h2 id="albumTitle">Album Title</h2>
+        <p id="albumDesc">Album Description</p>
+      </div>
+      <div class="album-grid" id="albumGrid">
+        <!-- Photos will be dynamically loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <span class="lightbox-close" onclick="closeLightbox()">×</span>
+      <span class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</span>
+      <img src="" alt="" id="lightboxImg">
+      <div class="lightbox-caption">
+        <h4 id="lightboxTitle">Photo Title</h4>
+        <p id="lightboxDesc">Photo Description</p>
+      </div>
+      <span class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2026 Siddeeq Public School. All Rights Reserved</p>
+      <p>Designed with ❤️ for Excellence in Education</p>
+    </div>
+  </footer>
+
+  <script>
+    // Album Data - Each album has 30+ photos with descriptions
+    const albums = {
+      cricket: {
+        title: "Cricket Championship 2026",
+        description: "Complete coverage of District Level Cricket Tournament - From practice sessions to victory celebration",
+        photos: [
+          { title: "Team Photo", desc: "Complete cricket team before the tournament - Class 8 players ready for championship" },
+          { title: "Opening Ceremony", desc: "Tournament inauguration with chief guest and team captains" },
+          { title: "Practice Session", desc: "Team practicing batting techniques one day before the tournament" },
+          { title: "First Match - Toss", desc: "Captain winning the toss against rival school team" },
+          { title: "Opening Batsmen", desc: "Our opening pair walking to the crease with confidence" },
+          { title: "Boundary Shot", desc: "Ahmed hitting a magnificent four to the boundary" },
+          { title: "Partnership", desc: "50-run partnership between our top scorers" },
+          { title: "Century Celebration", desc: "Captain celebrating his century with team cheers" },
+          { title: "Bowling Attack", desc: "Fast bowler taking crucial wicket in semi-final" },
+          { title: "Fielding Excellence", desc: "Spectacular catch that changed the game" },
+          { title: "Team Strategy", desc: "Coach discussing tactics during drinks break" },
+          { title: "Wicket Keeper Action", desc: "Lightning fast stumping behind the wickets" },
+          { title: "Semi-Final Victory", desc: "Team celebrating semi-final win - on to finals!" },
+          { title: "Final Match Preparation", desc: "Team huddle before the championship final" },
+          { title: "Final - First Innings", desc: "Batting first in the final match pressure" },
+          { title: "Crucial Partnership", desc: "Match-winning 80-run stand in final" },
+          { title: "Final Over Tension", desc: "Last over of first innings - setting winning total" },
+          { title: "Bowling in Final", desc: "Our bowlers defending the total with precision" },
+          { title: "Key Wicket", desc: "Opponent's top scorer dismissed - game turning point" },
+          { title: "Final Wicket", desc: "Last wicket falls - We are champions!" },
+          { title: "Victory Moment", desc: "Team running on field celebrating championship win" },
+          { title: "Trophy Presentation", desc: "Captain receiving the winner's trophy" },
+          { title: "Team with Trophy", desc: "Champions posing with the district championship trophy" },
+          { title: "Best Player Award", desc: "Man of the tournament receiving special award" },
+          { title: "Best Bowler Award", desc: "Highest wicket-taker awarded" },
+          { title: "Best Batsman Award", desc: "Highest run scorer trophy presentation" },
+          { title: "Coach Celebration", desc: "Coach being lifted by team in celebration" },
+          { title: "Victory Lap", desc: "Team doing victory lap around the ground" },
+          { title: "Medal Ceremony", desc: "All players receiving participation medals" },
+          { title: "Group Celebration", desc: "Entire team with parents and principal celebrating" },
+          { title: "Trophy at School", desc: "Trophy displayed at school entrance" },
+          { title: "Morning Assembly", desc: "Team felicitated in school assembly next day" },
+          { title: "Certificate Distribution", desc: "Certificates of achievement given to all players" },
+          { title: "Local News Coverage", desc: "Team featured in local newspaper" },
+          { title: "Forever Champions", desc: "Final group photo - District Champions 2026" }
+        ]
+      },
+      
+      football: {
+        title: "Football Tournament 2026",
+        description: "Inter-school Football Championship - Journey from group stage to finals",
+        photos: [
+          { title: "Team Formation", desc: "Football squad selected for inter-school tournament" },
+          { title: "Training Session", desc: "Intense training before tournament begins" },
+          { title: "Jersey Distribution", desc: "New team jerseys distributed to all players" },
+          { title: "Group Stage Match 1", desc: "First match - Warming up before kick-off" },
+          { title: "Kick-off", desc: "Match starts with our team in red jerseys" },
+          { title: "First Goal", desc: "Striker scores opening goal in first 10 minutes" },
+          { title: "Goal Celebration", desc: "Team celebrating first goal together" },
+          { title: "Defensive Play", desc: "Defenders blocking opponent's attack" },
+          { title: "Goalkeeper Save", desc: "Spectacular save by our goalkeeper" },
+          { title: "Corner Kick", desc: "Taking a corner kick - strategic play" },
+          { title: "Header Goal", desc: "Amazing header from corner results in goal" },
+          { title: "Half Time", desc: "Coach giving instructions during break" },
+          { title: "Second Half", desc: "Players ready for second half action" },
+          { title: "Counter Attack", desc: "Quick counter-attack leading to goal" },
+          { title: "Hat-trick", desc: "Star player completing hat-trick - 3 goals" },
+          { title: "Substitution", desc: "Fresh players brought on field" },
+          { title: "Free Kick", desc: "Direct free kick just outside penalty box" },
+          { title: "Free Kick Goal", desc: "Free kick curves into top corner - amazing!" },
+          { title: "Match Win", desc: "Final whistle - 5-1 victory in opening match" },
+          { title: "Quarter Final", desc: "Quarter final match - tougher competition" },
+          { title: "Penalty Save", desc: "Goalkeeper saves penalty in crucial moment" },
+          { title: "Extra Time", desc: "Match goes to extra time - 1-1 draw" },
+          { title: "Penalty Shootout", desc: "Tense penalty shootout to decide winner" },
+          { title: "Winning Penalty", desc: "Final penalty scored - through to semi-finals!" },
+          { title: "Semi-Final", desc: "Semi-final match against defending champions" },
+          { title: "Leading 1-0", desc: "Our team takes lead in semi-final" },
+          { title: "Final Moments", desc: "Defending the lead in final minutes" },
+          { title: "Semi-Final Win", desc: "2-1 victory - We're in the finals!" },
+          { title: "Final Match", desc: "Championship final - biggest game of season" },
+          { title: "Champions!", desc: "Winning the final 3-2 - We are champions!" },
+          { title: "Trophy Lift", desc: "Captain lifting the championship trophy" },
+          { title: "Team Celebration", desc: "Entire squad celebrating historic win" }
+        ]
+      },
+      
+      sportsday: {
+        title: "Annual Sports Day 2026",
+        description: "Complete coverage of Annual Sports Day including all races, field events, and ceremonies",
+        photos: [
+          { title: "Sports Day Banner", desc: "Main entrance decorated for annual sports day" },
+          { title: "Opening Ceremony", desc: "Principal inaugurating the sports day" },
+          { title: "Torch Relay", desc: "Students carrying sports torch around ground" },
+          { title: "March Past", desc: "All houses marching in colorful uniforms" },
+          { title: "Red House March", desc: "Red house students in formation" },
+          { title: "Blue House March", desc: "Blue house students marching proudly" },
+          { title: "Green House March", desc: "Green house in perfect synchronization" },
+          { title: "Yellow House March", desc: "Yellow house completing march past" },
+          { title: "National Anthem", desc: "Everyone standing for national anthem" },
+          { title: "100m Sprint Start", desc: "Sprinters at starting blocks" },
+          { title: "100m Finish", desc: "Close finish in 100 meter race" },
+          { title: "200m Race", desc: "Students running 200 meter race" },
+          { title: "400m Championship", desc: "Tough 400 meter race in progress" },
+          { title: "800m Start", desc: "Long distance runners at start" },
+          { title: "1500m Race", desc: "Students showing endurance in 1500m" },
+          { title: "Relay Race", desc: "Exciting 4x100 relay race" },
+          { title: "Relay Baton Pass", desc: "Perfect baton exchange in relay" },
+          { title: "Long Jump", desc: "Athlete performing long jump" },
+          { title: "Long Jump Winner", desc: "Record breaking long jump" },
+          { title: "High Jump", desc: "Students clearing high jump bar" },
+          { title: "Shot Put", desc: "Athletes competing in shot put" },
+          { title: "Discus Throw", desc: "Discus competition in progress" },
+          { title: "Javelin Throw", desc: "Javelin throw championship" },
+          { title: "Hurdles Race", desc: "110m hurdles race excitement" },
+          { title: "Sack Race", desc: "Fun sack race for younger students" },
+          { title: "Three-Legged Race", desc: "Partners in three-legged race" },
+          { title: "Tug of War", desc: "Houses competing in tug of war" },
+          { title: "Parents Race", desc: "Parents participating in special race" },
+          { title: "Teachers Race", desc: "Teachers vs students fun race" },
+          { title: "Prize Distribution", desc: "Winners receiving medals and trophies" },
+          { title: "Gold Medalists", desc: "All gold medal winners on stage" },
+          { title: "House Champions", desc: "Overall house championship trophy" },
+          { title: "Record Breakers", desc: "Students who broke school records" },
+          { title: "Best Athlete", desc: "Best athlete of the year award" },
+          { title: "Closing Ceremony", desc: "Sports day ends with national anthem" },
+          { title: "Group Photo", desc: "All participants in final group photo" },
+          { title: "Trophy Display", desc: "All trophies displayed at school" },
+          { title: "Medal Winners", desc: "Students with all medals won" },
+          { title: "Memories", desc: "Smiling faces - Sports day memories" },
+          { title: "Sports Day 2026", desc: "Successful completion of annual sports day" }
+        ]
+      },
+      
+      annual: {
+        title: "Annual Day Celebration 2026",
+        description: "Grand annual day function with performances, speeches, and awards",
+        photos: [
+          { title: "Venue Decoration", desc: "Beautifully decorated auditorium for annual day" },
+          { title: "Stage Setup", desc: "Grand stage with lighting and props" },
+          { title: "Welcome Banner", desc: "Welcome sign for chief guest and parents" },
+          { title: "Chief Guest Arrival", desc: "Distinguished chief guest arriving at school" },
+          { title: "Flower Bouquet", desc: "Students presenting flowers to chief guest" },
+          { title: "Lamp Lighting", desc: "Traditional lamp lighting ceremony" },
+          { title: "Principal's Speech", desc: "Principal addressing the gathering" },
+          { title: "School Achievements", desc: "Presentation of school's yearly achievements" },
+          { title: "Quran Recitation", desc: "Beautiful Quran recitation to begin program" },
+          { title: "Naat Shareef", desc: "Students reciting Naat Shareef" },
+          { title: "Welcome Song", desc: "Choir singing welcome song" },
+          { title: "Classical Dance", desc: "Traditional dance performance" },
+          { title: "Drama Performance", desc: "Students performing educational drama" },
+          { title: "Comedy Skit", desc: "Funny skit making everyone laugh" },
+          { title: "Patriotic Song", desc: "National songs performance" },
+          { title: "Group Dance", desc: "Colorful group dance performance" },
+          { title: "Tabla Performance", desc: "Musical instrument demonstration" },
+          { title: "Puppet Show", desc: "Creative puppet show for young ones" },
+          { title: "Mime Performance", desc: "Silent mime act with message" },
+          { title: "Fashion Show", desc: "Cultural dress fashion show" },
+          { title: "Science Demo", desc: "Amazing science demonstration on stage" },
+          { title: "Magic Show", desc: "Professional magician entertaining all" },
+          { title: "Quiz Competition", desc: "On-stage quiz with audience" },
+          { title: "Talent Show", desc: "Students showcasing various talents" },
+          { title: "Poetry Recitation", desc: "Students reciting famous poems" },
+          { title: "Urdu Mushaira", desc: "Urdu poetry session" },
+          { title: "English Debate", desc: "Debate competition on stage" },
+          { title: "Award Ceremony Start", desc: "Beginning of award distribution" },
+          { title: "Academic Excellence", desc: "Top students receiving awards" },
+          { title: "Position Holders", desc: "1st, 2nd, 3rd position students" },
+          { title: "Sports Champions", desc: "Sports achievers getting trophies" },
+          { title: "Best Discipline", desc: "Best disciplined students awarded" },
+          { title: "Perfect Attendance", desc: "100% attendance awards" },
+          { title: "Special Achievements", desc: "Outstanding achievement awards" },
+          { title: "Teacher Awards", desc: "Best teachers being honored" },
+          { title: "Chief Guest Speech", desc: "Motivational speech by chief guest" },
+          { title: "Vote of Thanks", desc: "Student giving vote of thanks" },
+          { title: "National Anthem", desc: "Everyone standing for national anthem" },
+          { title: "Group Photo", desc: "All participants with chief guest" },
+          { title: "Refreshments", desc: "Dinner arrangements for all" },
+          { title: "Parent Feedback", desc: "Happy parents with their children" },
+          { title: "Students Celebration", desc: "Students celebrating successful event" },
+          { title: "Trophy Display", desc: "All trophies and awards displayed" },
+          { title: "Memorable Evening", desc: "Memories of wonderful annual day" },
+          { title: "Annual Day 2026", desc: "Success of Annual Function 2026" }
+        ]
+      },
+      
+      // Add similar detailed photo arrays for other albums...
+      independence: {
+        title: "Independence Day Celebration 2025",
+        description: "14th August celebrations with flag hoisting, parade, and patriotic activities",
+        photos: generatePatrioticPhotos()
+      },
+      
+      prize: {
+        title: "Prize Distribution Ceremony",
+        description: "Honoring academic toppers, sports champions, and outstanding performers",
+        photos: generatePrizePhotos()
+      },
+      
+      science: {
+        title: "Science Laboratory Activities",
+        description: "Students conducting experiments and practical work in science lab",
+        photos: generateSciencePhotos()
+      },
+      
+      computer: {
+        title: "Computer Lab Sessions",
+        description: "Digital learning, programming, and technology education",
+        photos: generateComputerPhotos()
+      },
+      
+      library: {
+        title: "School Library",
+        description: "Reading sessions, book collection, and study areas",
+        photos: generateLibraryPhotos()
+      },
+      
+      naat: {
+        title: "Naat Competition 2026",
+        description: "Inter-class Islamic event with beautiful Naat recitations",
+        photos: generateNaatPhotos()
+      },
+      
+      art: {
+        title: "Art Exhibition 2026",
+        description: "Display of creative artwork by talented students",
+        photos: generateArtPhotos()
+      },
+      
+      quran: {
+        title: "Quran Recitation Competition",
+        description: "Annual Islamic event showcasing Quranic recitation skills",
+        photos: generateQuranPhotos()
+      }
+    };
+    
+    // Helper functions to generate photo arrays for remaining albums
+    function generatePatrioticPhotos() {
+      const titles = [
+        "Flag Hoisting", "Chief Guest Arrival", "Students in Green", "March Past",
+        "National Anthem", "Patriotic Songs", "Flag Distribution", "Speeches",
+        "Cultural Show", "Independence Quiz", "Drawing Competition", "Essay Writing",
+        "Debate Competition", "Face Painting", "Green Decorations", "Principal Speech",
+        "Student Performances", "Drama on Independence", "Poetry Recitation", "Awards",
+        "Refreshments", "Group Photos", "Balloons Release", "Fireworks", "Cake Cutting",
+        "Students Pledge", "Teachers Participation", "Parents Presence", "Media Coverage",
+        "Celebration Moments"
+      ];
+      return titles.map((title, i) => ({
+        title: title,
+        desc: `${title} during Independence Day celebration - memorable moment ${i+1}/30`
+      }));
+    }
+    
+    function generatePrizePhotos() {
+      const titles = [
+        "Prize Ceremony Start", "Chief Guest Welcome", "Top 3 Students", "Class Toppers",
+        "Subject Champions", "Science Winners", "Math Excellence", "English Stars",
+        "Urdu Excellence", "Islamiat Awards", "Computer Winners", "Arts Champions",
+        "Sports Trophies", "Best Athlete", "Cricket Champions", "Football Winners",
+        "100% Attendance", "Best Discipline", "Leadership Awards", "Service Awards",
+        "Extra-Curricular", "Debate Winners", "Quiz Champions", "Art Competition",
+        "Calligraphy Awards", "Photography Winners", "Video Competition", "Essay Writing",
+        "Teachers Awards", "Memorable Evening"
+      ];
+      return titles.map((title, i) => ({
+        title: title,
+        desc: `${title} - Recognizing excellence and achievement, photo ${i+1}/30`
+      }));
+    }
+    
+    function generateSciencePhotos() {
+      const titles = [
+        "Science Lab", "Chemistry Experiments", "Physics Practical", "Biology Dissection",
+        "Microscope Work", "Test Tubes", "Bunsen Burner", "Chemical Reactions",
+        "Safety Equipment", "Lab Coats", "Measuring Liquids", "pH Testing",
+        "Titration", "Distillation", "Crystallization", "Spectrum Analysis",
+        "Circuit Building", "Magnet Experiments", "Pendulum", "Lever Demonstration",
+        "Plant Study", "Cell Observation", "DNA Model", "Solar System",
+        "Rock Collection", "Mineral Testing", "Water Cycle", "Soil Analysis",
+        "Science Fair", "Project Display"
+      ];
+      return titles.map((title, i) => ({
+        title: title,
+        desc: `${title} - Students learning through hands-on experience, image ${i+1}/28`
+      }));
+    }
+    
+    function generateComputerPhotos() {
+      const titles = [
+        "Computer Lab", "Programming Class", "Typing Practice", "MS Office",
+        "PowerPoint", "Excel Formulas", "Word Processing", "Internet Research",
+        "Email Writing", "Coding Basics", "Scratch Programming", "HTML CSS",
+        "Python Introduction", "Game Design", "Animation", "Graphics Design",
+        "Photo Editing", "Video Editing", "3D Modeling", "App Development",
+        "Database", "Networking", "Cyber Security", "Digital Citizenship",
+        "Online Safety", "Touch Typing", "Computer Hardware", "Troubleshooting",
+        "Group Projects", "Presentations", "Tech Competition", "IT Quiz"
+      ];
+      return titles.map((title, i) => ({
+        title: title,
+        desc: `${title} - Digital literacy and technology education, photo ${i+1}/32`
+      }));
+    }
+    
+    function generateLibraryPhotos() {
+      const titles = [
+        "Library Hall", "Book Shelves", "Reading Area", "Study Tables",
+        "Silent Reading", "Story Time", "Book Selection", "Librarian Help",
+        "Reference Section", "Fiction Corner", "Non-Fiction Area", "Magazines",
+        "Newspapers", "Digital Catalog", "Book Borrowing", "Book Return",
+        "New Arrivals", "Classic Collection", "Islamic Books", "Quran Section",
+        "Encyclopedia", "Dictionaries", "Atlas Collection", "Science Books",
+        "History Section"
+      ];
+      return titles.map((title, i) => ({
+        title: title,
+        desc: `${title} - Fostering love for reading and knowledge, image ${i+1}/25`
+      }));
+    }
+    
+    function generateNaatPhotos() {
+      const titles = [
+        "Naat Competition", "Stage Setup", "Participants", "Opening Ceremony",
+        "First Reciter", "Beautiful Voice", "Emotional Naat", "Standing Ovation",
+        "Second Round", "Semi Finals", "Junior Category", "Senior Category",
+        "Solo Performance", "Group Naat", "Arabic Naat", "Urdu Naat",
+        "Punjabi Naat", "Judges Panel", "Scoring", "Audience",
+        "Parents Present", "Teachers Support", "Prize Distribution", "Winners",
+        "Trophies", "Certificates", "Best Reciter", "Group Photo",
+        "Blessings", "Memories"
+      ];
+      return titles.map((title, i) => ({
+        title: title,
+        desc: `${title} - Celebrating love for Prophet Muhammad (PBUH), photo ${i+1}/30`
+      }));
+    }
+    
+    function generateArtPhotos() {
+      const titles = [
+        "Art Exhibition", "Gallery Setup", "Student Artwork", "Paintings",
+        "Sketches", "Portraits", "Landscapes", "Still Life",
+        "Abstract Art", "Watercolor", "Oil Painting", "Acrylic",
+        "Charcoal Drawing", "Pencil Sketches", "Color Pencils", "Pastels",
+        "Calligraphy", "Islamic Art", "3D Art", "Clay Modeling",
+        "Sculpture", "Craft Work", "Origami", "Paper Art",
+        "Collage", "Mixed Media", "Digital Art", "Photography",
+        "Cartoon Drawing", "Comic Strip", "Mural", "Installation",
+        "Art Awards", "Winners", "Exhibition Success"
+      ];
+      return titles.map((title, i) => ({
+        title: title,
+        desc: `${title} - Showcasing creativity and artistic talent, image ${i+1}/35`
+      }));
+    }
+    
+    function generateQuranPhotos() {
+      const titles = [
+        "Quran Competition", "Opening Dua", "Tilawat Start", "First Participant",
+        "Beautiful Recitation", "Tarteel Style", "Tajweed Excellence", "Young Qari",
+        "Senior Category", "Memorization Round", "Tafsir Round", "Translation Test",
+        "Judges Listening", "Score Cards", "Audience", "Parents Pride",
+        "Teachers Support", "Principal Present", "Semi Finals", "Final Round",
+        "Top 3 Participants", "Champion Qari", "Runner Up", "Third Position",
+        "Special Awards", "Tajweed Award", "Memorization Award", "Best Voice",
+        "Prize Distribution", "Trophy Ceremony", "Certificates", "Group Photo"
+      ];
+      return titles.map((title, i) => ({
+        title: title,
+        desc: `${title} - Honoring the Holy Quran and its reciters, photo ${i+1}/32`
+      }));
+    }
+
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Gallery Tab Filtering
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const category = btn.getAttribute('data-category');
+        
+        galleryItems.forEach(item => {
+          if (category === 'all' || item.getAttribute('data-category') === category) {
+            item.classList.add('show');
+          } else {
+            item.classList.remove('show');
+          }
+        });
+      });
+    });
+
+    // Open Album
+    let currentAlbumPhotos = [];
+    
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const albumId = item.getAttribute('data-album');
+        const album = albums[albumId];
+        
+        if (album) {
+          currentAlbumPhotos = album.photos;
+          document.getElementById('albumTitle').textContent = album.title;
+          document.getElementById('albumDesc').textContent = album.description;
+          
+          const albumGrid = document.getElementById('albumGrid');
+          albumGrid.innerHTML = '';
+          
+          album.photos.forEach((photo, index) => {
+            const photoDiv = document.createElement('div');
+            photoDiv.className = 'album-photo';
+            photoDiv.innerHTML = `
+              <img src="image/gallery/${albumId}/${index + 1}.jpg" 
+                   alt="${photo.title}" 
+                   onerror="this.src='https://via.placeholder.com/300x250/006838/ffffff?text=${encodeURIComponent(photo.title)}'"
+                   data-index="${index}">
+              <div class="album-photo-desc">
+                <h4>${photo.title}</h4>
+                <p>${photo.desc}</p>
+              </div>
+            `;
+            
+            photoDiv.addEventListener('click', () => {
+              openLightbox(index);
+            });
+            
+            albumGrid.appendChild(photoDiv);
+          });
+          
+          document.getElementById('albumModal').classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    function closeAlbum() {
+      document.getElementById('albumModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Lightbox
+    let currentPhotoIndex = 0;
+    
+    function openLightbox(index) {
+      currentPhotoIndex = index;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('active');
+    }
+    
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+    
+    function navigateLightbox(direction) {
+      currentPhotoIndex += direction;
+      if (currentPhotoIndex < 0) currentPhotoIndex = currentAlbumPhotos.length - 1;
+      if (currentPhotoIndex >= currentAlbumPhotos.length) currentPhotoIndex = 0;
+      updateLightbox();
+    }
+    
+    function updateLightbox() {
+      const photo = currentAlbumPhotos[currentPhotoIndex];
+      const albumId = document.querySelector('.gallery-item.show').getAttribute('data-album');
+      
+      document.getElementById('lightboxImg').src = `image/gallery/${albumId}/${currentPhotoIndex + 1}.jpg`;
+      document.getElementById('lightboxImg').onerror = function() {
+        this.src = `https://via.placeholder.com/800x600/006838/ffffff?text=${encodeURIComponent(photo.title)}`;
+      };
+      document.getElementById('lightboxTitle').textContent = photo.title;
+      document.getElementById('lightboxDesc').textContent = photo.desc;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('lightbox').classList.contains('active')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+      }
+      if (document.getElementById('albumModal').classList.contains('active')) {
+        if (e.key === 'Escape') closeAlbum();
+      }
+    });
+
+    // Close on background click
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+    
+    document.getElementById('albumModal').addEventListener('click', (e) => {
+      if (e.target.id === 'albumModal') closeAlbum();
+    });
+  </script>
+
+</body>
+</html>

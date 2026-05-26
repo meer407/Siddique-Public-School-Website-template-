@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admissions - Siddeeq Public School Admin</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <link rel="stylesheet" href="/css/admin.css">
+  <style>
+    .bulk-actions-toolbar {
+      display: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      padding: 15px 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(245,158,11,0.3);
+    }
+    .bulk-actions-toolbar.active { display: flex; }
+    .bulk-info { color: white; font-weight: 600; font-size: 15px; }
+    .bulk-actions-buttons { display: flex; gap: 10px; }
+    .btn-bulk { padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-size: 14px; }
+    .btn-bulk-delete { background: #dc2626; color: white; }
+    .btn-bulk-delete:hover { background: #b91c1c; transform: translateY(-2px); }
+    .btn-bulk-cancel { background: white; color: #666; }
+    .btn-bulk-cancel:hover { background: #f3f4f6; }
+    .select-checkbox { width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary-green); }
+    #selectAll { width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary-green); }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box; }
+      body > *:not(#printArea) { display: none !important; }
+      .admin-container { display: none !important; }
+      .sidebar-toggle  { display: none !important; }
+      .modal           { display: none !important; }
+      html, body { width: 210mm; height: 297mm; margin: 0 !important; padding: 0 !important; background: white !important; }
+      #printArea { display: block !important; width: 210mm; min-height: 297mm; margin: 0; padding: 0; }
+      .print-slip { width: 210mm !important; min-height: 270mm !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; page-break-inside: avoid; }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
+
+    /* Marks modal styles */
+    .marks-subject-row { display: grid; grid-template-columns: 140px 1fr 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+    .marks-subject-row:last-of-type { border-bottom: none; }
+
+    /* Screen preview (hidden on screen) */
+    #printArea { display: none; }
+
+    /* SLIP DESIGN */
+    .print-slip { width: 210mm; min-height: 270mm; margin: 0 auto; background: white; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #1a1a1a; }
+    .slip-header { background: #006838; padding: 20px 28px; display: flex; align-items: center; gap: 16px; }
+    .slip-logo { width: 60px; height: 60px; object-fit: contain; filter: brightness(0) invert(1); }
+    .slip-school-info { flex: 1; }
+    .slip-school-name { color: white; font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+    .slip-school-sub { color: rgba(255,255,255,0.75); font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 3px; }
+    .slip-reg-badge { background: #C9A84C; color: white; padding: 10px 18px; border-radius: 8px; text-align: center; min-width: 110px; }
+    .slip-reg-badge .label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; }
+    .slip-reg-badge .value { font-size: 17px; font-weight: 800; margin-top: 3px; letter-spacing: 0.5px; }
+    .slip-statusbar { background: #f0f9f4; border-left: 5px solid #006838; padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .slip-statusbar .meta-item .meta-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 2px; }
+    .slip-statusbar .meta-item .meta-value { font-size: 13px; font-weight: 700; color: #006838; }
+    .status-stamp { padding: 6px 16px; border-radius: 5px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; border: 2px solid; white-space: nowrap; }
+    .status-stamp.approved  { color: #006838; border-color: #006838; background: #f0f9f4; }
+    .status-stamp.pending   { color: #b45309; border-color: #b45309; background: #fffbeb; }
+    .status-stamp.rejected  { color: #dc2626; border-color: #dc2626; background: #fef2f2; }
+    .slip-body { padding: 18px 28px; }
+    .slip-section-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #006838; border-bottom: 1.5px solid #006838; padding-bottom: 5px; margin: 18px 0 12px; }
+    .slip-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 20px; }
+    .slip-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 20px; }
+    .slip-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 20px; }
+    .slip-field label { display: block; font-size: 9px; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+    .slip-field span { font-size: 13px; font-weight: 600; color: #1a1a1a; display: block; border-bottom: 1px dashed #e5e7eb; padding-bottom: 4px; }
+    .slip-field.full { grid-column: 1 / -1; }
+    .slip-divider { border: none; border-top: 1px solid #e5e7eb; margin: 14px 0 0; }
+    .slip-footer { background: #f9fafb; border-top: 1.5px solid #e5e7eb; padding: 14px 28px; display: flex; align-items: flex-end; justify-content: space-between; margin-top: 24px; }
+    .slip-footer-note { font-size: 9px; color: #aaa; line-height: 1.6; }
+    .slip-signatures { display: flex; gap: 50px; }
+    .slip-sign { text-align: center; min-width: 130px; }
+    .slip-sign-line { border-top: 1px solid #555; margin-bottom: 5px; margin-top: 30px; }
+    .slip-sign-label { font-size: 9px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+    .slip-wrapper { position: relative; min-height: 270mm; display: flex; flex-direction: column; }
+    .slip-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-35deg); font-size: 100px; font-weight: 900; color: rgba(220,38,38,0.06); pointer-events: none; white-space: nowrap; letter-spacing: 10px; z-index: 0; }
+    .slip-content { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
+
+    /* Manual entry modal header */
+    .manual-modal-header {
+      background: linear-gradient(135deg, #006838, #00843d);
+      padding: 20px 24px;
+      border-radius: 12px 12px 0 0;
+    }
+    .manual-modal-header h2 { color: white; margin: 0; }
+    .manual-modal-header .modal-close { color: white; }
+
+    /* Section divider inside modal */
+    .modal-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #006838;
+      border-bottom: 2px solid #e8f5e9;
+      padding-bottom: 6px;
+      margin: 20px 0 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRINT AREA -->
+  <div id="printArea">
+    <div class="print-slip" id="printSlip"></div>
+  </div>
+
+  <div class="admin-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo"><img src="/image/logo.webp" alt="SPS Logo"></div>
+        <div class="sidebar-title">Admin Panel</div>
+        <div class="sidebar-subtitle">Management System</div>
+      </div>
+      <nav class="sidebar-menu">
+        <div class="menu-section">
+          <div class="menu-section-title">Main Menu</div>
+          <a href="/admin/dashboard" class="menu-item">
+            <span class="menu-item-icon">📊</span><span class="menu-item-text">Dashboard</span>
+          </a>
+          <a href="/admin/admission" class="menu-item active">
+            <span class="menu-item-icon">📝</span><span class="menu-item-text">Admissions</span>
+          </a>
+          <a href="/admin/hiring" class="menu-item">
+            <span class="menu-item-icon">💼</span><span class="menu-item-text">Job Applications</span>
+          </a>
+          <a href="/admin/alumni" class="menu-item">
+            <span class="menu-item-icon">🎓</span><span class="menu-item-text">Alumni</span>
+          </a>
+        </div>
+        <div class="menu-section">
+          <div class="menu-section-title">Administration</div>
+          <a href="/admin/super-admin" class="menu-item" id="superAdminLink">
+            <span class="menu-item-icon">👑</span><span class="menu-item-text">Super Admin</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Loading...</div>
+            <div class="user-role" id="userRole">Admin</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="AdminUtils.logout()">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <button class="sidebar-toggle">☰</button>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div class="topbar-left">
+          <h1>📝 Admission Management</h1>
+          <div class="breadcrumb">Home / Admissions</div>
+        </div>
+        <div class="topbar-right">
+          <!-- ✅ Manual Entry Button -->
+          <button class="topbar-btn primary" onclick="openManualEntryModal()" style="background:#006838;color:white;border:none;">
+            ➕ Add Admission
+          </button>
+          <button class="topbar-btn primary" onclick="exportFilteredExcel()">📥 Export Excel</button>
+          <button class="topbar-btn" onclick="loadAdmissions()">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="bulk-actions-toolbar" id="bulkToolbar">
+          <div class="bulk-info"><span id="selectedCount">0</span> admissions selected</div>
+          <div class="bulk-actions-buttons">
+            <button class="btn-bulk btn-bulk-delete" onclick="bulkDelete()">🗑️ Delete Selected</button>
+            <button class="btn-bulk btn-bulk-cancel" onclick="clearSelection()">✕ Cancel</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-header">
+            <div class="table-title">All Admissions</div>
+            <div class="table-actions">
+              <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search by name, registration ID...">
+              <select class="filter-select" id="classFilter">
+                <option value="">All Classes</option>
+                <option value="Grade 6">Grade 6</option>
+                <option value="Grade 7">Grade 7</option>
+                <option value="Grade 8">Grade 8</option>
+              </select>
+              <select class="filter-select" id="statusFilter">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Father Name</th>
+                <th>Class</th>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>Mobile</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admissionsTableBody">
+              <tr>
+                <td colspan="11" style="text-align:center;padding:40px;">
+                  <div class="spinner"></div>
+                  <div style="margin-top:10px;">Loading admissions...</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- View Modal -->
+  <div class="modal" id="viewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📝 Admission Details</h2>
+        <button class="modal-close" onclick="closeModal('viewModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="viewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ════ EDIT MODAL - FULL FIELDS ════ -->
+  <div class="modal" id="editModal">
+    <div class="modal-content" style="max-width:700px;">
+      <div class="modal-header">
+        <h2>✏️ Edit Admission</h2>
+        <button class="modal-close" onclick="closeModal('editModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editForm">
+          <input type="hidden" id="editId">
+
+          <div class="modal-section-title">Contact & Status</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Mobile <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="editMobile" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">WhatsApp</label>
+              <input type="text" class="form-control" id="editWhatsapp">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="editEmail">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status <span style="color:red">*</span></label>
+              <select class="form-control" id="editStatus" required>
+                <option value="pending">⏳ Pending</option>
+                <option value="approved">✅ Approved</option>
+                <option value="rejected">❌ Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-section-title">Address</div>
+          <div class="form-group">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" id="editAddress" rows="2"></textarea>
+          </div>
+
+          <div class="modal-section-title">Previous Education</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Previous Class</label>
+              <input type="text" class="form-control" id="editPreviousClass">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Previous School</label>
+              <input type="text" class="form-control" id="editPreviousSchool">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ MANUAL ENTRY MODAL ════ -->
+  <div class="modal" id="manualEntryModal">
+    <div class="modal-content" style="max-width:750px;">
+      <div class="modal-header manual-modal-header">
+        <h2>➕ Add New Admission</h2>
+        <button class="modal-close" onclick="closeModal('manualEntryModal')" style="color:white;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="manualEntryForm">
+
+          <div class="modal-section-title">Student Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Student Name <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="manStudentName" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Father Name <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="manFatherName" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">CNIC / B-Form <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="manCnic" placeholder="43504-1234567-8" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date of Birth <span style="color:red">*</span></label>
+              <input type="date" class="form-control" id="manDob" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Gender <span style="color:red">*</span></label>
+              <select class="form-control" id="manGender" required>
+                <option value="">-- Select --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Class Applied <span style="color:red">*</span></label>
+              <select class="form-control" id="manClass" required>
+                <option value="">-- Select --</option>
+                <option value="Grade 6">Grade 6</option>
+                <option value="Grade 7">Grade 7</option>
+                <option value="Grade 8">Grade 8</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Campus</label>
+              <select class="form-control" id="manCampus">
+                <option value="">-- Select --</option>
+                <option value="Main Campus">Main Campus</option>
+                <option value="Branch 1">Branch 1</option>
+                <option value="Branch 2">Branch 2</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-control" id="manStatus">
+                <option value="pending">⏳ Pending</option>
+                <option value="approved">✅ Approved</option>
+                <option value="rejected">❌ Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-section-title">Contact Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Mobile <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="manMobile" placeholder="03001234567" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">WhatsApp</label>
+              <input type="text" class="form-control" id="manWhatsapp" placeholder="03001234567">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="manEmail">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Landline</label>
+              <input type="text" class="form-control" id="manLandline">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address <span style="color:red">*</span></label>
+            <textarea class="form-control" id="manAddress" rows="2" required></textarea>
+          </div>
+
+          <div class="modal-section-title">Previous Education</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Previous Class</label>
+              <input type="text" class="form-control" id="manPrevClass">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Previous School</label>
+              <input type="text" class="form-control" id="manPrevSchool">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('manualEntryModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="background:#006838;">➕ Add Admission</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ MARKS ENTRY MODAL ════ -->
+  <div class="modal" id="marksModal">
+    <div class="modal-content" style="max-width:600px;">
+      <div class="modal-header" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);color:white;border-radius:12px 12px 0 0;">
+        <h2 style="color:white;">📊 Entry Test Marks</h2>
+        <button class="modal-close" onclick="closeModal('marksModal')" style="color:white;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="marksAdmissionId">
+
+        <div id="marksStudentName" style="font-weight:700;font-size:17px;color:#1a1a1a;margin-bottom:20px;
+          padding:12px 16px;background:#f3f0ff;border-radius:8px;border-left:4px solid #7c3aed;"></div>
+
+        <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
+          <thead>
+            <tr style="background:#7c3aed;color:white;">
+              <th style="padding:12px 16px;text-align:left;border-radius:8px 0 0 0;">Subject</th>
+              <th style="padding:12px 16px;text-align:center;">Obtained Marks</th>
+              <th style="padding:12px 16px;text-align:center;">Total Marks</th>
+              <th style="padding:12px 16px;text-align:center;border-radius:0 8px 0 0;">%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #e5e7eb;">
+              <td style="padding:12px 16px;font-weight:600;">📚 English</td>
+              <td style="padding:8px 12px;">
+                <input type="number" id="englishObtained" min="0" max="9999" step="0.5"
+                  style="width:100%;padding:8px;border:2px solid #e0e0e0;border-radius:8px;text-align:center;font-size:15px;"
+                  oninput="calcSubjectPct('english')" placeholder="0">
+              </td>
+              <td style="padding:8px 12px;">
+                <input type="number" id="englishTotal" min="1" max="9999" value="100"
+                  style="width:100%;padding:8px;border:2px solid #e0e0e0;border-radius:8px;text-align:center;font-size:15px;"
+                  oninput="calcSubjectPct('english')">
+              </td>
+              <td style="padding:8px 12px;text-align:center;">
+                <span id="englishPct" style="font-weight:700;color:#7c3aed;">—</span>
+              </td>
+            </tr>
+            <tr style="border-bottom:1px solid #e5e7eb;background:#fafafa;">
+              <td style="padding:12px 16px;font-weight:600;">🔢 Mathematics</td>
+              <td style="padding:8px 12px;">
+                <input type="number" id="mathObtained" min="0" max="9999" step="0.5"
+                  style="width:100%;padding:8px;border:2px solid #e0e0e0;border-radius:8px;text-align:center;font-size:15px;"
+                  oninput="calcSubjectPct('math')" placeholder="0">
+              </td>
+              <td style="padding:8px 12px;">
+                <input type="number" id="mathTotal" min="1" max="9999" value="100"
+                  style="width:100%;padding:8px;border:2px solid #e0e0e0;border-radius:8px;text-align:center;font-size:15px;"
+                  oninput="calcSubjectPct('math')">
+              </td>
+              <td style="padding:8px 12px;text-align:center;">
+                <span id="mathPct" style="font-weight:700;color:#7c3aed;">—</span>
+              </td>
+            </tr>
+            <tr style="border-bottom:2px solid #7c3aed;">
+              <td style="padding:12px 16px;font-weight:600;">🔬 Science</td>
+              <td style="padding:8px 12px;">
+                <input type="number" id="scienceObtained" min="0" max="9999" step="0.5"
+                  style="width:100%;padding:8px;border:2px solid #e0e0e0;border-radius:8px;text-align:center;font-size:15px;"
+                  oninput="calcSubjectPct('science')" placeholder="0">
+              </td>
+              <td style="padding:8px 12px;">
+                <input type="number" id="scienceTotal" min="1" max="9999" value="100"
+                  style="width:100%;padding:8px;border:2px solid #e0e0e0;border-radius:8px;text-align:center;font-size:15px;"
+                  oninput="calcSubjectPct('science')">
+              </td>
+              <td style="padding:8px 12px;text-align:center;">
+                <span id="sciencePct" style="font-weight:700;color:#7c3aed;">—</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Live Total Box -->
+        <div style="background:linear-gradient(135deg,#7c3aed,#6d28d9);color:white;border-radius:12px;
+          padding:20px;display:flex;justify-content:space-around;align-items:center;margin-bottom:20px;">
+          <div style="text-align:center;">
+            <div style="font-size:11px;opacity:0.8;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Total Obtained</div>
+            <div id="liveGrandObtained" style="font-size:28px;font-weight:900;">0</div>
+            <div style="font-size:11px;opacity:0.7;">out of <span id="liveGrandTotal">300</span></div>
+          </div>
+          <div style="width:1px;height:50px;background:rgba(255,255,255,0.3);"></div>
+          <div style="text-align:center;">
+            <div style="font-size:11px;opacity:0.8;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Percentage</div>
+            <div id="livePercentage" style="font-size:28px;font-weight:900;">0%</div>
+          </div>
+          <div style="width:1px;height:50px;background:rgba(255,255,255,0.3);"></div>
+          <div style="text-align:center;">
+            <div style="font-size:11px;opacity:0.8;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Grade</div>
+            <div id="liveGrade" style="font-size:32px;font-weight:900;">—</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:flex-end;">
+          <button class="btn btn-secondary" onclick="closeModal('marksModal')">Cancel</button>
+          <button class="btn btn-primary" onclick="saveMarks()"
+            style="background:linear-gradient(135deg,#7c3aed,#6d28d9);border:none;">
+            💾 Save Marks
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin-utils.js"></script>
+  <script>
+    let currentAdmin = null;
+    let currentPage  = 1;
+    let totalPages   = 1;
+    let selectedIds  = new Set();
+
+    async function loadAdmissions(page = 1) {
+      try {
+        AdminUtils.showLoading();
+        const search       = document.getElementById('searchBox').value;
+        const classFilter  = document.getElementById('classFilter').value;
+        const statusFilter = document.getElementById('statusFilter').value;
+        const params = new URLSearchParams({ page, limit: 50, search, class: classFilter, status: statusFilter });
+        const result = await AdminUtils.apiCall(`/api/admission?${params}`);
+        if (result.success) {
+          displayAdmissions(result.data);
+          currentPage = result.pagination.page;
+          totalPages  = result.pagination.totalPages;
+          AdminUtils.createPagination(document.getElementById('pagination'), currentPage, totalPages, loadAdmissions);
+          clearSelection();
+        }
+        AdminUtils.hideLoading();
+      } catch (error) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to load admissions', 'error');
+      }
+    }
+
+    function displayAdmissions(admissions) {
+      const tbody = document.getElementById('admissionsTableBody');
+      if (!admissions.length) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:40px;color:#999;">No admissions found</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = admissions.map(a => `
+        <tr>
+          <td><input type="checkbox" class="select-checkbox" data-id="${a.id}" onchange="toggleSelection(${a.id})"></td>
+          <td><strong>${a.roll_number || a.registration_id}</strong></td>
+          <td>${a.student_name}</td>
+          <td>${a.father_name}</td>
+          <td>${a.class_applied}</td>
+          <td>${a.gender}</td>
+          <td>${a.age_years} yrs</td>
+          <td>${a.mobile}</td>
+          <td><span class="status-badge ${a.status}">${a.status}</span></td>
+          <td>${AdminUtils.formatDate(a.created_at)}</td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn-icon view"   onclick="viewAdmission(${a.id})"  title="View">👁️</button>
+              <button class="btn-icon edit"   onclick="editAdmission(${a.id})"  title="Edit">✏️</button>
+              <button class="btn-icon" onclick="printAdmission(${a.id})" title="Print"
+                style="border-color:#006838;color:#006838;">🖨️</button>
+              <button class="btn-icon" onclick="openMarksModal(${a.id},'${a.student_name}')" title="Enter Marks"
+                style="border-color:#7c3aed;color:#7c3aed;">📊</button>
+              <button class="btn-icon delete" onclick="deleteAdmission(${a.id},'${a.student_name}')" title="Delete">🗑️</button>
+            </div>
+          </td>
+        </tr>`).join('');
+    }
+
+    function toggleSelectAll() {
+      const all = document.getElementById('selectAll');
+      document.querySelectorAll('.select-checkbox').forEach(cb => {
+        cb.checked = all.checked;
+        const id = parseInt(cb.dataset.id);
+        all.checked ? selectedIds.add(id) : selectedIds.delete(id);
+      });
+      updateBulkToolbar();
+    }
+
+    function toggleSelection(id) {
+      selectedIds.has(id) ? selectedIds.delete(id) : selectedIds.add(id);
+      updateBulkToolbar();
+    }
+
+    function updateBulkToolbar() {
+      document.getElementById('selectedCount').textContent = selectedIds.size;
+      const toolbar = document.getElementById('bulkToolbar');
+      selectedIds.size > 0 ? toolbar.classList.add('active') : toolbar.classList.remove('active');
+      if (!selectedIds.size) document.getElementById('selectAll').checked = false;
+    }
+
+    function clearSelection() {
+      selectedIds.clear();
+      document.querySelectorAll('.select-checkbox').forEach(cb => cb.checked = false);
+      document.getElementById('selectAll').checked = false;
+      updateBulkToolbar();
+    }
+
+    async function bulkDelete() {
+      if (!selectedIds.size) return;
+      const confirmed = await AdminUtils.confirm(
+        `Are you sure you want to delete <strong>${selectedIds.size}</strong> admissions?<br><br>This cannot be undone.`,
+        'Bulk Delete'
+      );
+      if (!confirmed) return;
+      try {
+        AdminUtils.showLoading();
+        await Promise.all(Array.from(selectedIds).map(id => AdminUtils.apiCall(`/api/admission/${id}`, 'DELETE')));
+        AdminUtils.showAlert(`${selectedIds.size} admissions deleted`, 'success');
+        clearSelection();
+        loadAdmissions(currentPage);
+        AdminUtils.hideLoading();
+      } catch (e) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to delete', 'error');
+      }
+    }
+
+    async function exportFilteredExcel() {
+      const search      = document.getElementById('searchBox').value;
+      const classFilter = document.getElementById('classFilter').value;
+      const status      = document.getElementById('statusFilter').value;
+      const params      = new URLSearchParams({ search, class: classFilter, status });
+      AdminUtils.downloadFile(`/api/admission/export/excel?${params}`, `admissions_${Date.now()}.xlsx`);
+    }
+
+    async function viewAdmission(id) {
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall(`/api/admission/${id}`);
+        if (result.success) {
+          const a = result.data;
+          document.getElementById('viewModalBody').innerHTML = `
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Roll Number</label>
+                <div style="font-weight:600;color:var(--primary-green);">${a.roll_number || a.registration_id}</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status</label>
+                <span class="status-badge ${a.status}">${a.status}</span>
+              </div>
+            </div>
+            <h3 style="margin:20px 0 10px;color:var(--primary-green);">Student Information</h3>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Student Name</label><div>${a.student_name}</div></div>
+              <div class="form-group"><label class="form-label">Father Name</label><div>${a.father_name}</div></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Class Applied</label><div>${a.class_applied}</div></div>
+              <div class="form-group"><label class="form-label">Gender</label><div>${a.gender}</div></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Date of Birth</label><div>${AdminUtils.formatDate(a.dob)}</div></div>
+              <div class="form-group"><label class="form-label">Age</label><div>${a.age_years} yrs ${a.age_months} months</div></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">CNIC/B-Form</label><div>${a.cnic_bform}</div></div>
+              <div class="form-group"><label class="form-label">Campus</label><div>${a.campus}</div></div>
+            </div>
+            <h3 style="margin:20px 0 10px;color:var(--primary-green);">Contact Information</h3>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Mobile</label><div>${a.mobile}</div></div>
+              <div class="form-group"><label class="form-label">WhatsApp</label><div>${a.whatsapp}</div></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Email</label><div>${a.email || 'Not provided'}</div></div>
+              <div class="form-group"><label class="form-label">Landline</label><div>${a.landline || 'Not provided'}</div></div>
+            </div>
+            <div class="form-group"><label class="form-label">Address</label><div>${a.address}</div></div>
+            <h3 style="margin:20px 0 10px;color:var(--primary-green);">Previous Education</h3>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Previous Class</label><div>${a.previous_class || 'Not provided'}</div></div>
+              <div class="form-group"><label class="form-label">Previous School</label><div>${a.previous_school || 'Not provided'}</div></div>
+            </div>
+            <div style="margin-top:20px;text-align:right;">
+              <button class="btn btn-primary" onclick="closeModal('viewModal'); printAdmission(${a.id})">
+                🖨️ Print Admission Slip
+              </button>
+            </div>`;
+          document.getElementById('viewModal').classList.add('active');
+        }
+        AdminUtils.hideLoading();
+      } catch (e) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to load details', 'error');
+      }
+    }
+
+    // ════ EDIT - Full Fields ════
+    async function editAdmission(id) {
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall(`/api/admission/${id}`);
+        if (result.success) {
+          const a = result.data;
+          document.getElementById('editId').value             = a.id;
+          document.getElementById('editMobile').value         = a.mobile || '';
+          document.getElementById('editWhatsapp').value       = a.whatsapp || '';
+          document.getElementById('editEmail').value          = a.email || '';
+          document.getElementById('editStatus').value         = a.status || 'pending';
+          document.getElementById('editAddress').value        = a.address || '';
+          document.getElementById('editPreviousClass').value  = a.previous_class || '';
+          document.getElementById('editPreviousSchool').value = a.previous_school || '';
+          document.getElementById('editModal').classList.add('active');
+        }
+        AdminUtils.hideLoading();
+      } catch (e) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to load admission', 'error');
+      }
+    }
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        AdminUtils.showLoading();
+        const id   = document.getElementById('editId').value;
+        const data = {
+          mobile:          document.getElementById('editMobile').value,
+          whatsapp:        document.getElementById('editWhatsapp').value,
+          email:           document.getElementById('editEmail').value,
+          status:          document.getElementById('editStatus').value,
+          address:         document.getElementById('editAddress').value,
+          previous_class:  document.getElementById('editPreviousClass').value,
+          previous_school: document.getElementById('editPreviousSchool').value,
+        };
+        const result = await AdminUtils.apiCall(`/api/admission/${id}`, 'PUT', data);
+        if (result.success) {
+          AdminUtils.showAlert('Admission updated successfully ✅', 'success');
+          closeModal('editModal');
+          loadAdmissions(currentPage);
+        }
+        AdminUtils.hideLoading();
+      } catch (e) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to update', 'error');
+      }
+    });
+
+    // ════ MANUAL ENTRY ════
+    function openManualEntryModal() {
+      document.getElementById('manualEntryForm').reset();
+      document.getElementById('manualEntryModal').classList.add('active');
+    }
+
+    document.getElementById('manualEntryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        AdminUtils.showLoading();
+
+        const dob     = document.getElementById('manDob').value;
+        const today   = new Date();
+        const dobDate = new Date(dob);
+        let ageYears  = today.getFullYear() - dobDate.getFullYear();
+        let ageMonths = today.getMonth() - dobDate.getMonth();
+        if (ageMonths < 0) { ageYears--; ageMonths += 12; }
+
+        const data = {
+          studentName:    document.getElementById('manStudentName').value,
+          fatherName:     document.getElementById('manFatherName').value,
+          cnicBform:      document.getElementById('manCnic').value,
+          dob:            dob,
+          ageYears:       ageYears,
+          ageMonths:      ageMonths,
+          gender:         document.getElementById('manGender').value,
+          classApplied:   document.getElementById('manClass').value,
+          campus:         document.getElementById('manCampus').value,
+          mobile:         document.getElementById('manMobile').value,
+          whatsapp:       document.getElementById('manWhatsapp').value,
+          email:          document.getElementById('manEmail').value,
+          landline:       document.getElementById('manLandline').value,
+          address:        document.getElementById('manAddress').value,
+          previousClass:  document.getElementById('manPrevClass').value,
+          previousSchool: document.getElementById('manPrevSchool').value,
+          status:         document.getElementById('manStatus').value,
+        };
+
+        const result = await AdminUtils.apiCall('/api/admission', 'POST', data);
+        AdminUtils.hideLoading();
+
+        if (result.success) {
+          AdminUtils.showAlert('Admission added successfully! ✅', 'success');
+          closeModal('manualEntryModal');
+          loadAdmissions(1);
+        } else {
+          AdminUtils.showAlert(result.error || 'Failed to add admission', 'error');
+        }
+      } catch (e) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to add admission', 'error');
+      }
+    });
+
+    async function deleteAdmission(id, name) {
+      const confirmed = await AdminUtils.confirm(
+        `Delete admission for <strong>${name}</strong>?<br><br>This cannot be undone.`,
+        'Delete Admission'
+      );
+      if (!confirmed) return;
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall(`/api/admission/${id}`, 'DELETE');
+        if (result.success) {
+          AdminUtils.showAlert('Admission deleted', 'success');
+          loadAdmissions(currentPage);
+        }
+        AdminUtils.hideLoading();
+      } catch (e) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to delete', 'error');
+      }
+    }
+
+    // ════ PRINT ════
+    async function printAdmission(id) {
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall(`/api/admission/${id}`);
+        AdminUtils.hideLoading();
+        if (!result.success) { AdminUtils.showAlert('Failed to load', 'error'); return; }
+        const a         = result.data;
+        const printDate = new Date().toLocaleDateString('en-PK', { day: 'numeric', month: 'long', year: 'numeric' });
+        const appDate   = AdminUtils.formatDate(a.created_at);
+        const dob       = a.dob ? new Date(a.dob).toLocaleDateString('en-PK', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+        const sc        = a.status === 'approved' ? 'approved' : a.status === 'rejected' ? 'rejected' : 'pending';
+        const sl        = a.status === 'approved' ? '✓ Approved' : a.status === 'rejected' ? '✗ Rejected' : '⏳ Pending';
+        const watermark = a.status === 'rejected' ? '<div class="slip-watermark">REJECTED</div>' : '';
+        document.getElementById('printSlip').innerHTML = `
+          <div class="slip-wrapper">
+            ${watermark}
+            <div class="slip-content">
+              <div class="slip-header">
+                <img src="/image/logo.webp" alt="Logo" class="slip-logo" onerror="this.style.display='none'">
+                <div class="slip-school-info">
+                  <div class="slip-school-name">SIDDEEQ PUBLIC SCHOOL</div>
+                  <div class="slip-school-sub">Excellence in Education</div>
+                </div>
+                <div class="slip-reg-badge">
+                  <div class="label">Roll Number</div>
+                  <div class="value">${a.roll_number || a.registration_id}</div>
+                </div>
+              </div>
+              <div class="slip-statusbar">
+                <div class="meta-item"><div class="meta-label">Document Type</div><div class="meta-value">Admission Application Slip</div></div>
+                <div class="meta-item"><div class="meta-label">Application Date</div><div class="meta-value">${appDate}</div></div>
+                <div class="meta-item"><div class="meta-label">Print Date</div><div class="meta-value">${printDate}</div></div>
+                <div><span class="status-stamp ${sc}">${sl}</span></div>
+              </div>
+              <div class="slip-body">
+                <div class="slip-section-title">Student Information</div>
+                <div class="slip-grid-3">
+                  <div class="slip-field"><label>Student Name</label><span>${a.student_name}</span></div>
+                  <div class="slip-field"><label>Father Name</label><span>${a.father_name}</span></div>
+                  <div class="slip-field"><label>Class Applied</label><span>${a.class_applied}</span></div>
+                  <div class="slip-field"><label>Gender</label><span>${a.gender}</span></div>
+                  <div class="slip-field"><label>Date of Birth</label><span>${dob}</span></div>
+                  <div class="slip-field"><label>Age</label><span>${a.age_years} yrs ${a.age_months} mo</span></div>
+                  <div class="slip-field"><label>CNIC / B-Form</label><span>${a.cnic_bform}</span></div>
+                  <div class="slip-field"><label>Campus</label><span>${a.campus || '—'}</span></div>
+                </div>
+                <div class="slip-section-title">Contact Information</div>
+                <div class="slip-grid-4">
+                  <div class="slip-field"><label>Mobile</label><span>${a.mobile}</span></div>
+                  <div class="slip-field"><label>WhatsApp</label><span>${a.whatsapp || '—'}</span></div>
+                  <div class="slip-field"><label>Email</label><span>${a.email || '—'}</span></div>
+                  <div class="slip-field"><label>Landline</label><span>${a.landline || '—'}</span></div>
+                  <div class="slip-field full"><label>Address</label><span>${a.address}</span></div>
+                </div>
+                <div class="slip-section-title">Previous Education</div>
+                <div class="slip-grid-2">
+                  <div class="slip-field"><label>Previous Class</label><span>${a.previous_class || '—'}</span></div>
+                  <div class="slip-field"><label>Previous School</label><span>${a.previous_school || '—'}</span></div>
+                </div>
+              </div>
+              <div class="slip-footer">
+                <div class="slip-footer-note">This is a computer-generated document.<br>Siddeeq Public School — Administration Office</div>
+                <div class="slip-signatures">
+                  <div class="slip-sign"><div class="slip-sign-line"></div><div class="slip-sign-label">Parent / Guardian</div></div>
+                  <div class="slip-sign"><div class="slip-sign-line"></div><div class="slip-sign-label">Admission Officer</div></div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        setTimeout(() => window.print(), 300);
+      } catch (error) {
+        AdminUtils.hideLoading();
+        AdminUtils.showAlert('Failed to print', 'error');
+      }
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    const searchDebounced = AdminUtils.debounce(() => loadAdmissions(1), 500);
+    document.getElementById('searchBox').addEventListener('input', searchDebounced);
+    document.getElementById('classFilter').addEventListener('change', () => loadAdmissions(1));
+    document.getElementById('statusFilter').addEventListener('change', () => loadAdmissions(1));
+
+    // Close modals on outside click
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); });
+    });
+
+    // ════ MARKS SYSTEM ════
+    function calcSubjectPct(subject) {
+      const obtained = parseFloat(document.getElementById(subject + 'Obtained').value) || 0;
+      const total    = parseFloat(document.getElementById(subject + 'Total').value)    || 0;
+      const pctEl    = document.getElementById(subject + 'Pct');
+      if (total > 0 && obtained >= 0) {
+        const pct = (obtained / total) * 100;
+        pctEl.textContent = pct.toFixed(1) + '%';
+        pctEl.style.color = pct >= 60 ? '#006838' : pct >= 40 ? '#b45309' : '#dc2626';
+      } else {
+        pctEl.textContent = '—';
+        pctEl.style.color = '#7c3aed';
+      }
+      updateLiveTotals();
+    }
+
+    function updateLiveTotals() {
+      const eO = parseFloat(document.getElementById('englishObtained').value)  || 0;
+      const eT = parseFloat(document.getElementById('englishTotal').value)      || 100;
+      const mO = parseFloat(document.getElementById('mathObtained').value)      || 0;
+      const mT = parseFloat(document.getElementById('mathTotal').value)         || 100;
+      const sO = parseFloat(document.getElementById('scienceObtained').value)   || 0;
+      const sT = parseFloat(document.getElementById('scienceTotal').value)      || 100;
+      const grandO = eO + mO + sO;
+      const grandT = eT + mT + sT;
+      const pct    = grandT > 0 ? (grandO / grandT) * 100 : 0;
+      const grade  = pct >= 90 ? 'A+' : pct >= 80 ? 'A' : pct >= 70 ? 'B+' : pct >= 60 ? 'B' : pct >= 50 ? 'C' : pct >= 40 ? 'D' : 'F';
+      document.getElementById('liveGrandObtained').textContent = grandO.toFixed(1);
+      document.getElementById('liveGrandTotal').textContent    = grandT.toFixed(0);
+      document.getElementById('livePercentage').textContent    = pct.toFixed(1) + '%';
+      document.getElementById('liveGrade').textContent         = grade;
+    }
+
+    async function openMarksModal(admissionId, studentName) {
+      document.getElementById('marksAdmissionId').value       = admissionId;
+      document.getElementById('marksStudentName').textContent = '👤 ' + studentName;
+      ['englishObtained','mathObtained','scienceObtained'].forEach(id => { document.getElementById(id).value = ''; });
+      ['englishTotal','mathTotal','scienceTotal'].forEach(id => { document.getElementById(id).value = 100; });
+      ['englishPct','mathPct','sciencePct'].forEach(id => { document.getElementById(id).textContent = '—'; document.getElementById(id).style.color = '#7c3aed'; });
+      updateLiveTotals();
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall('/api/marks/' + admissionId);
+        AdminUtils.hideLoading();
+        if (result.success && result.data) {
+          const m = result.data;
+          document.getElementById('englishObtained').value = m.english_obtained;
+          document.getElementById('englishTotal').value    = m.english_total;
+          document.getElementById('mathObtained').value    = m.math_obtained;
+          document.getElementById('mathTotal').value       = m.math_total;
+          document.getElementById('scienceObtained').value = m.science_obtained;
+          document.getElementById('scienceTotal').value    = m.science_total;
+          calcSubjectPct('english'); calcSubjectPct('math'); calcSubjectPct('science');
+        }
+      } catch(e) { AdminUtils.hideLoading(); }
+      document.getElementById('marksModal').classList.add('active');
+    }
+
+    async function saveMarks() {
+      const admissionId     = document.getElementById('marksAdmissionId').value;
+      const englishObtained = document.getElementById('englishObtained').value;
+      const englishTotal    = document.getElementById('englishTotal').value;
+      const mathObtained    = document.getElementById('mathObtained').value;
+      const mathTotal       = document.getElementById('mathTotal').value;
+      const scienceObtained = document.getElementById('scienceObtained').value;
+      const scienceTotal    = document.getElementById('scienceTotal').value;
+      if (englishObtained === '' || mathObtained === '' || scienceObtained === '') {
+        AdminUtils.showAlert('Please enter marks for all 3 subjects', 'error'); return;
+      }
+      if (parseFloat(englishObtained) > parseFloat(englishTotal) ||
+          parseFloat(mathObtained)    > parseFloat(mathTotal)    ||
+          parseFloat(scienceObtained) > parseFloat(scienceTotal)) {
+        AdminUtils.showAlert('Obtained marks cannot exceed total marks!', 'error'); return;
+      }
+      try {
+        AdminUtils.showLoading();
+        const result = await AdminUtils.apiCall('/api/marks', 'POST', {
+          admissionId, englishObtained, englishTotal, mathObtained, mathTotal, scienceObtained, scienceTotal
+        });
+        AdminUtils.hideLoading();
+        if (result.success) {
+          AdminUtils.showAlert('Marks saved! ' + result.calculated.percentage + '% — Grade: ' + result.calculated.grade, 'success');
+          closeModal('marksModal');
+          loadAdmissions(currentPage);
+        } else {
+          AdminUtils.showAlert(result.error || 'Failed to save marks', 'error');
+        }
+      } catch(e) { AdminUtils.hideLoading(); AdminUtils.showAlert('Failed to save marks', 'error'); }
+    }
+
+    async function init() {
+      currentAdmin = await AdminUtils.checkAuth();
+      if (!currentAdmin) return;
+      document.getElementById('userName').textContent   = currentAdmin.name;
+      document.getElementById('userRole').textContent   = currentAdmin.role.replace('_', ' ').toUpperCase();
+      document.getElementById('userAvatar').textContent = currentAdmin.name.charAt(0).toUpperCase();
+      if (currentAdmin.role !== 'super_admin') {
+        document.getElementById('superAdminLink').style.display = 'none';
+      }
+      loadAdmissions();
+    }
+
+    init();
+  </script>
+</body>
+</html>

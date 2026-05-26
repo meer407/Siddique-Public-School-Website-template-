@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Result — Siddeeq Public School</title>
+   <link rel="icon" type="image/webp" href="/image/logo.webp">
+  <link rel="shortcut icon" href="/image/logo.webp">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:#006838;--green-dark:#004525;--green-light:#00843d;--green-pale:#e8f5ee;
+      --gold:#C9A84C;--gold-light:#e8c96e;--gold-pale:#fdf8ec;
+      --white:#ffffff;--bg:#f6f5f0;--gray-100:#eeece6;--gray-300:#c0bdb4;
+      --gray-500:#8a8680;--gray-700:#4a4744;--gray-900:#1e1c1a;
+      --red:#dc2626;--red-pale:#fef2f2;--blue:#1d4ed8;--blue-pale:#eff6ff;
+      --amber:#b45309;--amber-pale:#fffbeb;--purple:#7c3aed;--purple-pale:#f5f3ff;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;color:var(--gray-900);}
+
+    .hero{background:var(--green-dark);position:relative;overflow:hidden;padding:60px 20px 100px;text-align:center;}
+    .hero-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(201,168,76,.08) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,104,56,.3) 0%,transparent 40%),repeating-linear-gradient(-45deg,transparent,transparent 30px,rgba(201,168,76,.03) 30px,rgba(201,168,76,.03) 31px);}
+    .hero-content{position:relative;z-index:2;}
+    .school-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.35);color:var(--gold-light);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:7px 18px;border-radius:100px;margin-bottom:24px;}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4rem);color:var(--white);line-height:1.15;margin-bottom:16px;font-weight:700;}
+    .hero h1 em{font-style:italic;color:var(--gold-light);}
+    .hero p{color:rgba(255,255,255,.6);font-size:15px;font-weight:300;max-width:440px;margin:0 auto;line-height:1.7;}
+
+    .tabs-float{display:flex;justify-content:center;margin-top:-30px;position:relative;z-index:20;}
+    .tabs-pill{background:var(--white);border-radius:16px;padding:6px;box-shadow:0 8px 32px rgba(0,0,0,.12);display:flex;gap:4px;}
+    .tab-btn{padding:13px 28px;border:none;border-radius:11px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;background:transparent;color:var(--gray-500);display:flex;align-items:center;gap:8px;white-space:nowrap;}
+    .tab-btn.active{background:var(--green);color:var(--white);box-shadow:0 3px 14px rgba(0,104,56,.3);}
+
+    .search-wrap{max-width:560px;margin:40px auto 0;padding:0 20px;}
+    .search-box{background:var(--white);border-radius:20px;padding:32px 36px;box-shadow:0 4px 24px rgba(0,0,0,.06);border:1px solid var(--gray-100);}
+    .field-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-500);margin-bottom:10px;display:block;}
+    .input-group{position:relative;margin-bottom:12px;}
+    .input-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--gray-300);}
+    .cnic-input{width:100%;padding:15px 15px 15px 46px;border:2px solid var(--gray-100);border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--gray-900);background:var(--bg);outline:none;transition:all .2s;letter-spacing:1.5px;}
+    .cnic-input:focus{border-color:var(--green);background:var(--white);box-shadow:0 0 0 4px rgba(0,104,56,.07);}
+    .cnic-input::placeholder{color:var(--gray-300);font-family:'DM Sans',sans-serif;letter-spacing:0;font-size:14px;}
+    .hint-text{font-size:12px;color:var(--gray-300);margin-bottom:20px;}
+    .search-btn{width:100%;padding:15px;background:var(--green);color:var(--white);border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:10px;}
+    .search-btn:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,104,56,.3);}
+    .search-btn.loading{opacity:.7;pointer-events:none;}
+    .spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+    .result-area{max-width:720px;margin:32px auto 80px;padding:0 20px;}
+
+    /* NOT FOUND */
+    .nf-card{background:var(--white);border-radius:20px;padding:52px 32px;text-align:center;animation:fadeUp .4s ease;border:1px solid var(--gray-100);}
+    .nf-icon{width:80px;height:80px;background:var(--bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px;}
+    .nf-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--gray-900);margin-bottom:10px;}
+    .nf-text{color:var(--gray-500);font-size:14px;line-height:1.75;max-width:360px;margin:0 auto;}
+
+    /* ══════════════════════════════
+       HEC-Style Result Card
+    ══════════════════════════════ */
+    .rc-wrap{animation:fadeUp .4s ease;}
+    .rc-print-btn{display:flex;justify-content:flex-end;margin-bottom:14px;}
+    .rc-print-btn button{background:var(--green);color:#fff;border:none;padding:10px 22px;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s;}
+    .rc-print-btn button:hover{background:var(--green-dark);}
+
+    .rc{background:#fff;border:2px solid #1a1a1a;max-width:700px;margin:0 auto;box-shadow:0 8px 40px rgba(0,0,0,.12);}
+    .rc-stripe{height:8px;background:linear-gradient(90deg,var(--green) 0%,var(--green-light) 50%,var(--gold) 100%);}
+
+    .rc-header{display:grid;grid-template-columns:85px 1fr 90px;align-items:center;padding:18px 24px 14px;border-bottom:2px solid #1a1a1a;gap:12px;}
+    .rc-logo{width:78px;height:78px;object-fit:contain;}
+    .rc-logo-box{width:78px;height:78px;border:2px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:#aaa;text-align:center;}
+    .rc-school-info{text-align:center;}
+    .rc-school-name{font-size:19px;font-weight:900;color:#1a1a1a;text-transform:uppercase;letter-spacing:.8px;line-height:1.2;}
+    .rc-school-sub{font-size:11px;color:#666;margin-top:3px;}
+    .rc-card-title{font-size:15px;font-weight:800;color:var(--green);text-transform:uppercase;margin-top:7px;letter-spacing:.8px;}
+    .rc-card-sub{font-size:11px;color:#999;margin-top:2px;}
+    .rc-stamp{border:3px solid;padding:6px 10px;border-radius:4px;font-weight:900;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;text-align:center;line-height:1.4;}
+    .rc-stamp.approved,.rc-stamp.selected{border-color:var(--green);color:var(--green);}
+    .rc-stamp.pending{border-color:var(--amber);color:var(--amber);}
+    .rc-stamp.rejected{border-color:var(--red);color:var(--red);}
+
+    .rc-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ddd;}
+    .rc-cell{padding:10px 20px;border-right:1px solid #ddd;}
+    .rc-cell:last-child{border-right:none;}
+    .rc-lbl{font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px;}
+    .rc-val{font-size:14px;font-weight:700;color:#1a1a1a;}
+    .rc-val.mono{font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;}
+    .rc-val.lg{font-size:17px;}
+
+    .rc-tbl-head{background:#1a1a1a;color:#fff;padding:9px 20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+    .rc-tbl{width:100%;border-collapse:collapse;}
+    .rc-tbl th{background:#f0f0f0;border:1px solid #ccc;padding:9px 14px;font-size:11px;font-weight:700;text-align:center;color:#333;text-transform:uppercase;letter-spacing:.5px;}
+    .rc-tbl td{border:1px solid #ccc;padding:10px 14px;font-size:13px;text-align:center;color:#1a1a1a;}
+    .rc-tbl td.sn{text-align:left;font-weight:600;}
+    .rc-tbl .tot td{background:#e8f5ee;font-weight:800;font-size:14px;}
+
+    .rc-summary{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #1a1a1a;}
+    .rcs-cell{padding:14px 20px;text-align:center;border-right:1px solid #ddd;}
+    .rcs-cell:last-child{border-right:none;}
+    .rcs-lbl{font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+    .rcs-val{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:#1a1a1a;}
+    .rcs-val.green{color:var(--green);}
+    .rcs-val.amber{color:var(--amber);}
+    .rcs-val.red{color:var(--red);}
+    .rcs-val.grade{font-family:'Playfair Display',serif;font-style:italic;font-size:28px;}
+
+    .rc-msg{padding:14px 20px;border-top:1px solid #ddd;display:flex;align-items:flex-start;gap:12px;}
+    .rc-msg.approved,.rc-msg.selected{background:#e8f5ee;}
+    .rc-msg.pending{background:var(--amber-pale);}
+    .rc-msg.rejected{background:var(--red-pale);}
+    .rc-msg-icon{font-size:22px;flex-shrink:0;}
+    .rc-msg-text{font-size:13px;line-height:1.6;font-weight:500;}
+    .rc-msg.approved .rc-msg-text,.rc-msg.selected .rc-msg-text{color:#004525;}
+    .rc-msg.pending .rc-msg-text{color:#78350f;}
+    .rc-msg.rejected .rc-msg-text{color:#7f1d1d;}
+
+    .rc-foot{background:#f8f8f8;border-top:2px solid #1a1a1a;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+    .rc-foot-name{font-size:11px;font-weight:700;color:#555;text-transform:uppercase;}
+    .rc-foot-contact{font-size:11px;color:#888;}
+    .rc-foot-date{font-size:10px;color:#bbb;font-style:italic;}
+    .rc-bot-stripe{height:6px;background:linear-gradient(90deg,var(--gold) 0%,var(--green-light) 50%,var(--green) 100%);}
+
+    /* JOB CARDS */
+    .job-card{background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.10);animation:fadeUp .4s ease;margin-bottom:16px;}
+    .job-header{padding:28px 32px;position:relative;overflow:hidden;}
+    .job-header.selected,.job-header.approved{background:linear-gradient(135deg,#004525,#006838,#008a4a);}
+    .job-header.shortlisted{background:linear-gradient(135deg,#1e3a8a,#1d4ed8,#3b82f6);}
+    .job-header.interview{background:linear-gradient(135deg,#4c1d95,#7c3aed,#8b5cf6);}
+    .job-header.screening{background:linear-gradient(135deg,#78350f,#b45309,#f59e0b);}
+    .job-header::before{content:'';position:absolute;bottom:-40px;right:-40px;width:160px;height:160px;background:rgba(255,255,255,.06);border-radius:50%;}
+    .job-status-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;z-index:1;}
+    .job-status-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:white;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;border-radius:100px;}
+    .job-app-id{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.5);background:rgba(0,0,0,.2);padding:5px 12px;border-radius:8px;}
+    .job-name{font-family:'Playfair Display',serif;font-size:26px;color:white;font-weight:700;margin-bottom:4px;position:relative;z-index:1;}
+    .job-position{color:rgba(255,255,255,.65);font-size:14px;position:relative;z-index:1;}
+    .sib{padding:18px 32px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--gray-100);}
+    .sib.selected,.sib.approved{background:var(--green-pale);border-left:4px solid var(--green);}
+    .sib.shortlisted{background:var(--blue-pale);border-left:4px solid var(--blue);}
+    .sib.interview{background:var(--purple-pale);border-left:4px solid var(--purple);}
+    .sib.screening{background:var(--amber-pale);border-left:4px solid var(--amber);}
+    .sib-icon{font-size:26px;flex-shrink:0;}
+    .sib-text h4{font-size:14px;font-weight:700;margin-bottom:3px;}
+    .sib-text h4.selected,.sib-text h4.approved{color:var(--green);}
+    .sib-text h4.shortlisted{color:var(--blue);}
+    .sib-text h4.interview{color:var(--purple);}
+    .sib-text h4.screening{color:var(--amber);}
+    .sib-text p{font-size:13px;color:var(--gray-500);line-height:1.6;}
+    .job-info{padding:24px 32px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .ji-item label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-300);display:block;margin-bottom:4px;}
+    .ji-item span{font-size:14px;font-weight:600;color:var(--gray-900);}
+    .job-footer{background:var(--bg);padding:14px 32px;font-size:11px;color:var(--gray-300);text-align:center;border-top:1px solid var(--gray-100);}
+
+    @media print{
+      body{background:#fff;}
+      .hero,.tabs-float,.search-wrap,.rc-print-btn{display:none!important;}
+      .result-area{margin:0;padding:0;max-width:100%;}
+      .rc{border:2px solid #000;box-shadow:none;}
+    }
+    @media(max-width:560px){
+      .rc-header{grid-template-columns:60px 1fr 70px;padding:12px 14px;}
+      .rc-school-name{font-size:14px;}
+      .rc-row{grid-template-columns:1fr;}
+      .rc-cell{border-right:none;border-bottom:1px solid #ddd;}
+      .rc-summary{grid-template-columns:1fr;}
+      .rcs-cell{border-right:none;border-bottom:1px solid #ddd;}
+      .job-header,.job-info,.job-footer,.sib{padding-left:16px;padding-right:16px;}
+      .job-info{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="school-badge">🏫 Siddeeq Public School</div>
+    <h1>Check Your <em>Result</em></h1>
+    <p>Enter your CNIC or B-Form number to instantly view your result, marks, and status.</p>
+  </div>
+</section>
+
+<div class="tabs-float">
+  <div class="tabs-pill">
+    <button class="tab-btn active" onclick="setTab('admission')" id="tab-admission">📝 Admission Result</button>
+    <button class="tab-btn" onclick="setTab('job')" id="tab-job">💼 Job Application</button>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <label class="field-label" for="cnicInput">CNIC / B-Form Number</label>
+    <div class="input-group">
+      <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+      </svg>
+      <input type="text" id="cnicInput" class="cnic-input"
+        placeholder="43504-0537457-9 or 43504053745"
+        maxlength="17"
+        oninput="this.value=this.value.replace(/[^0-9-]/g,'')"
+        onkeydown="if(event.key==='Enter')checkResult()">
+    </div>
+    <p class="hint-text">✅ with or without dashes — both will work</p>
+    <button class="search-btn" onclick="checkResult()" id="searchBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      Check Result
+    </button>
+  </div>
+</div>
+
+<div class="result-area" id="resultArea"></div>
+
+<script>
+  let currentTab = 'admission';
+
+  function setTab(t){
+    currentTab=t;
+    document.getElementById('tab-admission').classList.toggle('active',t==='admission');
+    document.getElementById('tab-job').classList.toggle('active',t==='job');
+    document.getElementById('resultArea').innerHTML='';
+  }
+
+  function cleanCnic(v){return v.replace(/-/g,'').trim();}
+  function fmt(d){if(!d)return'—';return new Date(d).toLocaleDateString('en-PK',{day:'numeric',month:'long',year:'numeric'});}
+  function pctColor(p){return p>=70?'green':p>=50?'amber':'red';}
+  function gradeColor(g){return['A+','A','B+'].includes(g)?'green':['B','C'].includes(g)?'amber':'red';}
+
+  async function checkResult(){
+    const cnic=cleanCnic(document.getElementById('cnicInput').value.trim());
+    if(!cnic||cnic.length<10){showError('Please enter a valid CNIC or B-Form number.');return;}
+    const btn=document.getElementById('searchBtn');
+    btn.classList.add('loading');
+    btn.innerHTML='<div class="spinner"></div> Checking....';
+    try{
+      const ep=currentTab==='job'?'/api/result/job?cnic='+cnic:'/api/result/admission?cnic='+cnic;
+      const data=await fetch(ep).then(r=>r.json());
+      if(data.success&&data.data&&data.data.length>0){
+        currentTab==='admission'?renderAdmission(data.data):renderJobs(data.data);
+      }else{showNotFound();}
+    }catch(e){showError('Something went wrong. Please try again');}
+    finally{
+      btn.classList.remove('loading');
+      btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> Check Result';
+    }
+  }
+
+  function renderAdmission(records){
+    document.getElementById('resultArea').innerHTML=
+      '<div class="rc-wrap">'+
+      '<div class="rc-print-btn"><button onclick="window.print()">🖨️ Print Result Card</button></div>'+
+      records.map(buildAdmissionCard).join('<br>')+
+      '</div>';
+    document.getElementById('resultArea').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function buildAdmissionCard(r){
+    const st=(r.status||'pending').toLowerCase();
+    const isOk=st==='approved'||st==='selected';
+    const isPend=st==='pending';
+    const stampLabel=isOk?'✓ APPROVED':isPend?'⏳ PENDING':'✗ REJECTED';
+
+    // Marks
+    const hasMarks=r.percentage!==null&&r.percentage!==undefined&&r.grade!==null&&r.grade!==undefined;
+    let marksRows='',summaryHtml='';
+
+    if(hasMarks){
+      const pct=parseFloat(r.percentage);
+      const subs=[
+        {name:'English',    obt:r.english_obtained,  tot:r.english_total},
+        {name:'Mathematics',obt:r.math_obtained,     tot:r.math_total},
+        {name:'Science',    obt:r.science_obtained,  tot:r.science_total},
+      ];
+      marksRows=subs.map(s=>{
+        const sp=s.tot>0?(s.obt/s.tot*100):0;
+        return`<tr><td class="sn">${s.name}</td><td>${s.tot}</td><td>${s.obt}</td><td>${s.tot-s.obt}</td><td>${sp.toFixed(1)}%</td></tr>`;
+      }).join('');
+      marksRows+=`<tr class="tot"><td class="sn">TOTAL</td><td>${r.grand_total}</td><td>${r.grand_obtained}</td><td>${r.grand_total-r.grand_obtained}</td><td>${pct.toFixed(1)}%</td></tr>`;
+      summaryHtml=`
+        <div class="rc-summary">
+          <div class="rcs-cell"><div class="rcs-lbl">Marks Obtained</div><div class="rcs-val">${r.grand_obtained} / ${r.grand_total}</div></div>
+          <div class="rcs-cell"><div class="rcs-lbl">Percentage</div><div class="rcs-val ${pctColor(pct)}">${pct.toFixed(1)}%</div></div>
+          <div class="rcs-cell"><div class="rcs-lbl">Grade</div><div class="rcs-val grade ${gradeColor(r.grade)}">${r.grade}</div></div>
+        </div>`;
+    }else{
+      marksRows=`<tr><td colspan="5" style="text-align:center;padding:18px;color:#999;font-style:italic;">Marks not available yet — please check again later.</td></tr>`;
+    }
+
+    // Status message
+    const msgs={
+      approved:{icon:'🎉',text:'Congratulations! Your admission has been <strong>approved</strong>. Please visit the school office with your original documents (CNIC/B-Form, 2 photos, Fee Voucher). Office hours: Mon–Fri, 8:00 AM – 2:00 PM.'},
+      selected:{icon:'🎉',text:'Congratulations! Your admission has been <strong>approved</strong>. Please visit the school office with your original documents. Office hours: Mon–Fri, 8:00 AM – 2:00 PM.'},
+      pending:{icon:'⏳',text:'Your application is <strong>under review</strong>. Please wait for the official result announcement. The school will contact you if required.'},
+      rejected:{icon:'ℹ️',text:'We regret to inform you that your admission could <strong>not be approved</strong> this time. For further information, please contact the school office.'},
+    };
+    const msg=msgs[st]||msgs.pending;
+
+    // Mask CNIC
+    const rawCnic=(r.cnic||'').replace(/-/g,'');
+    const fmtCnic=rawCnic.length>=13
+      ?rawCnic.slice(0,5)+'-'+rawCnic.slice(5,12)+'-'+rawCnic.slice(12)
+      :r.cnic||'—';
+    const maskedCnic=fmtCnic.replace(/\d(?=\d{4}-|\d{4}$)/g,'●');
+
+    return`
+      <div class="rc">
+        <div class="rc-stripe"></div>
+        <div class="rc-header">
+          <img src="/image/logo.webp" alt="SPS" class="rc-logo"
+            onerror="this.outerHTML='<div class=\\'rc-logo-box\\'>SPS LOGO</div>'">
+          <div class="rc-school-info">
+            <div class="rc-school-name">Siddeeq Public School</div>
+            <div class="rc-school-sub">Excellence in Education · Rawalpindi, Pakistan</div>
+            <div class="rc-card-title">Admission Result Card</div>
+            <div class="rc-card-sub">Academic Year 2025–2026</div>
+          </div>
+          <div><div class="rc-stamp ${st}">${stampLabel}</div></div>
+        </div>
+
+        <div class="rc-row">
+          <div class="rc-cell">
+            <div class="rc-lbl">Roll Number</div>
+            <div class="rc-val mono lg">${r.roll_number||r.registration_id||'—'}</div>
+          </div>
+          <div class="rc-cell">
+            <div class="rc-lbl">Class Applied</div>
+            <div class="rc-val lg">${r.class_applied||'—'}</div>
+          </div>
+        </div>
+        <div class="rc-row">
+          <div class="rc-cell">
+            <div class="rc-lbl">Student Name</div>
+            <div class="rc-val lg">${r.student_name||'—'}</div>
+          </div>
+          <div class="rc-cell">
+            <div class="rc-lbl">Father's Name</div>
+            <div class="rc-val">${r.father_name||'—'}</div>
+          </div>
+        </div>
+        <div class="rc-row">
+          <div class="rc-cell">
+            <div class="rc-lbl">CNIC / B-Form</div>
+            <div class="rc-val mono">${maskedCnic}</div>
+          </div>
+          <div class="rc-cell">
+            <div class="rc-lbl">Campus</div>
+            <div class="rc-val">${r.campus||'—'}</div>
+          </div>
+        </div>
+        <div class="rc-row">
+          <div class="rc-cell">
+            <div class="rc-lbl">Gender</div>
+            <div class="rc-val">${r.gender||'—'}</div>
+          </div>
+          <div class="rc-cell">
+            <div class="rc-lbl">Date Applied</div>
+            <div class="rc-val">${fmt(r.created_at)}</div>
+          </div>
+        </div>
+
+        <div class="rc-tbl-head">📊 Entry Test — Score Detail</div>
+        <table class="rc-tbl">
+          <thead>
+            <tr>
+              <th style="text-align:left">Subject</th>
+              <th>Total Marks</th>
+              <th>Marks Obtained</th>
+              <th>Marks Lost</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>${marksRows}</tbody>
+        </table>
+
+        ${summaryHtml}
+
+        <div class="rc-msg ${st}">
+          <div class="rc-msg-icon">${msg.icon}</div>
+          <div class="rc-msg-text">${msg.text}</div>
+        </div>
+
+        <div class="rc-foot">
+          <div class="rc-foot-name">Siddeeq Public School · Rawalpindi</div>
+          <div class="rc-foot-contact">📞 051-4844355 &nbsp;|&nbsp; 051-4841494-98</div>
+          <div class="rc-foot-date">Generated: ${new Date().toLocaleDateString('en-PK')}</div>
+        </div>
+        <div class="rc-bot-stripe"></div>
+      </div>`;
+  }
+
+  function renderJobs(records){
+    const area=document.getElementById('resultArea');
+    area.innerHTML=records.map(buildJobCard).join('');
+    area.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function buildJobCard(r){
+    const st=(r.status||'').toLowerCase();
+    const info={
+      selected:   {label:'✓ Selected',       icon:'🎉',title:'Congratulations! You Have Been Selected',  msg:'You have been selected for this position. The HR department will contact you soon.'},
+      approved:   {label:'✓ Approved',        icon:'🎉',title:'Congratulations! Application Approved',   msg:'Your application has been approved. Please visit the office to know the next steps.'},
+      shortlisted:{label:'📋 Shortlisted',    icon:'⭐',title:'You Have Been Shortlisted!',               msg:'You have been shortlisted. The next step will be informed soon.'},
+      interview:  {label:'🎙️ Interview Call',icon:'📞',title:'Called for Interview',                     msg:'Your interview has been scheduled. Contact the office for date and time.'},
+      screening:  {label:'✏️ Screening Test', icon:'📝',title:'Selected for Screening Test',             msg:'You have been selected for the screening test. Call the office for the test date.'},
+    }[st]||{label:st,icon:'📋',title:'Status Update',msg:'For further information, please contact the office.'};
+    return`
+      <div class="job-card">
+        <div class="job-header ${st}">
+          <div class="job-status-row">
+            <span class="job-status-badge">${info.label}</span>
+            <span class="job-app-id">${r.application_id||'—'}</span>
+          </div>
+          <div class="job-name">${r.full_name}</div>
+          <div class="job-position">Applied for: <strong style="color:rgba(255,255,255,.9);">${r.position||'—'}</strong></div>
+        </div>
+        <div class="sib ${st}">
+          <div class="sib-icon">${info.icon}</div>
+          <div class="sib-text">
+            <h4 class="${st}">${info.title}</h4>
+            <p>${info.msg}</p>
+          </div>
+        </div>
+        <div class="job-info">
+          <div class="ji-item"><label>Position Applied</label><span>${r.position||'—'}</span></div>
+          <div class="ji-item"><label>Subject / Department</label><span>${r.subject_department||'—'}</span></div>
+          <div class="ji-item"><label>Preferred Campus</label><span>${r.preferred_campus||'—'}</span></div>
+          <div class="ji-item"><label>Applied On</label><span>${fmt(r.created_at)}</span></div>
+        </div>
+        <div class="job-footer">Siddeeq Public School — HR Department &nbsp;|&nbsp; 📞 051-4844355</div>
+      </div>`;
+  }
+
+  function showNotFound(){
+    document.getElementById('resultArea').innerHTML=`
+      <div class="nf-card">
+        <div class="nf-icon">🔍</div>
+        <div class="nf-title">No Record Found</div>
+        <p class="nf-text">Is CNIC se koi <strong>${currentTab==='job'?'job application':'admission'}</strong> record nahi mila. Number check kar ke dobara try karein۔</p>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--gray-100);">
+          <p style="font-size:13px;color:var(--gray-500);">📞 <strong>051-4844355</strong></p>
+        </div>
+      </div>`;
+  }
+
+  function showError(msg){
+    document.getElementById('resultArea').innerHTML=`
+      <div class="nf-card">
+        <div class="nf-icon">⚠️</div>
+        <div class="nf-title">Something went wrong.</div>
+        <p class="nf-text">${msg}</p>
+      </div>`;
+  }
+</script>
+</body>
+</html>
